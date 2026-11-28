@@ -68,6 +68,50 @@
     };
   })();
 
+
+  /* ── 金箔星屑：淺色模式下滑鼠經過選單／互動元素時，冒出幾顆清晰的小四芒星（深色版是發光的螢火蟲，淺底看不見，所以換成這個） ── */
+  var sparks = (function () {
+    var can = false, reduce = false, hov = false;
+    try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; hov = window.matchMedia('(hover: hover)').matches; } catch (e) {}
+    function deep(v) { // 把 --acc 的粉彩 RGB 壓成同色相的深色（亮度 ×0.5）
+      var m = /^\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*$/.exec(v || ''); if (!m) return '166,118,28';
+      var r = m[1] / 255, g = m[2] / 255, b = m[3] / 255, mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, h = 0, sat = 0;
+      if (mx !== mn) { var d = mx - mn; sat = l > .5 ? d / (2 - mx - mn) : d / (mx + mn); h = mx === r ? (g - b) / d + (g < b ? 6 : 0) : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h *= 60; }
+      l *= .5; sat = Math.min(1, sat * .9);
+      var A = sat * Math.min(l, 1 - l), f = function (n) { var k = (n + h / 30) % 12; return Math.round(255 * (l - A * Math.max(-1, Math.min(k - 3, 9 - k, 1)))); };
+      return f(0) + ',' + f(8) + ',' + f(4);
+    }
+    function one(el, col) {
+      var r = el.getBoundingClientRect(); if (r.width < 4) return;
+      var s = document.createElement('i'); s.className = 'lt-spark'; s.style.setProperty('--sc', 'rgb(' + col + ')');
+      var sz = 10 + Math.random() * 9; s.style.width = s.style.height = sz + 'px';
+      var x = r.left + Math.random() * r.width, y = r.top + (Math.random() < .5 ? .15 : .85) * r.height;
+      document.body.appendChild(s);
+      var dy = -(10 + Math.random() * 20), dur = 900 + Math.random() * 600, rot = (Math.random() < .5 ? -1 : 1) * (60 + Math.random() * 60);
+      var a = s.animate([
+        { transform: 'translate(' + x + 'px,' + y + 'px) scale(.2) rotate(0deg)', opacity: 0 },
+        { transform: 'translate(' + x + 'px,' + (y + dy * .5) + 'px) scale(1) rotate(' + rot * .5 + 'deg)', opacity: 1, offset: .4 },
+        { transform: 'translate(' + x + 'px,' + (y + dy) + 'px) scale(.3) rotate(' + rot + 'deg)', opacity: 0 }
+      ], { duration: dur, easing: 'ease-out', fill: 'forwards' });
+      a.onfinish = function () { s.remove(); };
+    }
+    var cur = null, timer = 0, n = 0;
+    function stop() { if (timer) { clearInterval(timer); timer = 0; } cur = null; }
+    function over(e) {
+      if (cur0() !== 'light' || reduce || !hov) return;
+      var el = e.target.closest && e.target.closest('.royal-nav .nav-item, .royal-nav .nav-subitem, .ih'); if (!el || el === cur) return;
+      stop(); cur = el; n = 0;
+      var col = deep(getComputedStyle(el).getPropertyValue('--acc'));
+      one(el, col); one(el, col); one(el, col);
+      timer = setInterval(function () { if (++n > 6 || !document.body.contains(el)) { stop(); return; } one(el, col); }, 300);
+    }
+    function out(e) { if (cur && !cur.contains(e.relatedTarget)) stop(); }
+    function cur0() { return cur_theme(); }
+    function cur_theme() { return root.getAttribute('data-theme') === 'light' ? 'light' : 'dark'; }
+    document.addEventListener('mouseover', over, true); document.addEventListener('mouseout', out, true);
+    return {};
+  })();
+
   function init() {
     if (!/embed=1/.test(location.hash)) {
       var b = document.getElementById('theme-toggle');
