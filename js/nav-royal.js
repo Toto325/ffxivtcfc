@@ -529,26 +529,35 @@
       if (prev && cur) {
         var a = Math.pow(1 - k, 1.7) * COMET_PEAK * edge(cur[0]);
         ctx.beginPath(); ctx.moveTo(prev[0], prev[1]); ctx.lineTo(cur[0], cur[1]);
-        ctx.lineWidth = 4.4 * (1 - k * .55); ctx.strokeStyle = (LT ? 'rgba(226,172,52,' + (a * .34) : 'rgba(197,160,89,' + (a * .24)) + ')'; ctx.stroke();
-        ctx.lineWidth = 1.5 * (1 - k * .5);  ctx.strokeStyle = (LT ? 'rgba(196,138,28,' + Math.min(.95, a * 1.5) : 'rgba(255,238,196,' + a) + ')';        ctx.stroke();
+        if (LT) { ctx.lineCap = 'round'; ctx.lineWidth = 9 * (1 - k * .6); ctx.strokeStyle = 'rgba(222,168,72,' + (a * .12) + ')'; ctx.stroke(); } ctx.lineWidth = 4.4 * (1 - k * .55); ctx.strokeStyle = (LT ? 'rgba(222,168,72,' + (a * .30) : 'rgba(197,160,89,' + (a * .24)) + ')'; ctx.stroke();
+        ctx.lineWidth = 1.5 * (1 - k * .5);  ctx.strokeStyle = (LT ? 'rgba(190,138,48,' + Math.min(.9, a * 1.4) : 'rgba(255,238,196,' + a) + ')';        ctx.stroke();
       }
       prev = cur || prev;
     }
     if (headPt) {
       var hp = COMET_PEAK * .95 * edge(headPt[0]);
-      var hr = LT ? 15 : 10;   // 淺色版光暈半徑加大：柔和暈染＋奶白核心
+      var hr = LT ? 22 : 10;   // 淺色版：大半徑＋高斯衰減（逐步漸淡、沒有硬邊），中心再疊一顆奶白亮核
       var g = ctx.createRadialGradient(headPt[0], headPt[1], 0, headPt[0], headPt[1], hr);
       if (LT) {
-        var lp = Math.min(.95, hp * 1.55);
-        g.addColorStop(0, 'rgba(255,252,238,' + lp + ')');
-        g.addColorStop(.16, 'rgba(226,172,52,' + lp + ')');
-        g.addColorStop(.5, 'rgba(226,172,52,' + (lp * .34) + ')');
-        g.addColorStop(1, 'rgba(226,172,52,0)');
+        var lp = Math.min(.95, hp * 1.5);
+        for (var si = 0; si <= 10; si++) {
+          var rr = si / 10, ga = (Math.exp(-3 * rr * rr) - Math.exp(-3)) / (1 - Math.exp(-3));
+          g.addColorStop(rr, 'rgba(222,168,72,' + (lp * .66 * ga).toFixed(3) + ')');
+        }
       } else {
         g.addColorStop(0, 'rgba(255,246,214,' + hp + ')');
         g.addColorStop(1, 'rgba(255,230,170,0)');
       }
       ctx.fillStyle = g; ctx.beginPath(); ctx.arc(headPt[0], headPt[1], hr, 0, 6.2832); ctx.fill();
+      if (LT) {
+        var g2 = ctx.createRadialGradient(headPt[0], headPt[1], 0, headPt[0], headPt[1], 6);
+        g2.addColorStop(0, 'rgba(255,252,240,' + Math.min(.95, hp * 1.6) + ')');
+        g2.addColorStop(.5, 'rgba(246,222,160,' + (hp * .7).toFixed(3) + ')');
+        g2.addColorStop(1, 'rgba(222,168,72,0)');
+        ctx.fillStyle = g2; ctx.beginPath(); ctx.arc(headPt[0], headPt[1], 6, 0, 6.2832); ctx.fill();
+        ctx.save(); ctx.shadowColor = 'rgba(255,250,236,.9)'; ctx.shadowBlur = 4; ctx.fillStyle = 'rgba(255,253,246,' + Math.min(.85, hp * 1.3) + ')';
+        ctx.beginPath(); ctx.moveTo(headPt[0], headPt[1] - 6); ctx.lineTo(headPt[0] + 2.2, headPt[1]); ctx.lineTo(headPt[0], headPt[1] + 6); ctx.lineTo(headPt[0] - 2.2, headPt[1]); ctx.closePath(); ctx.fill(); ctx.restore();
+      }
     }
   }
   if (!reduce) requestAnimationFrame(frame);

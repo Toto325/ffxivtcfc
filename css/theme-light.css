@@ -1367,7 +1367,7 @@ html:where([data-theme="light"])[data-nav-mode="top"] .nav-subitem:focus-visible
   box-shadow: 0 0 8px rgba(120,86,30,0.075);
 }
 :where(html[data-theme="light"]) .sub-mogship .sub-search-btn:hover {
-  box-shadow: 0 0 14px rgba(226,172,52,0.38);
+  box-shadow: 0 0 14px rgba(222,168,72,0.38);
   background: linear-gradient(135deg,rgba(150,110,40,0.5),rgba(150,110,40,0.2));
 }
 :where(html[data-theme="light"]) .sub-mogship .sub-view-btn,
@@ -2230,14 +2230,14 @@ html:where([data-theme="light"])[data-nav-mode="top"] .nav-subitem:focus-visible
   border: 1px solid #86622a;
   border-radius: 9px;
   background: linear-gradient(135deg,rgba(150,110,40,0.56),rgba(150,110,40,0.18));
-  box-shadow: 0 0 18px rgba(226,172,52,0.18), 0 3px 8px rgba(80,55,18,0.144), inset 0 1px 0 rgba(255,255,255,0.9), inset 0 -2px 0 rgba(90,62,22,0.09);
+  box-shadow: 0 0 18px rgba(222,168,72,0.18), 0 3px 8px rgba(80,55,18,0.144), inset 0 1px 0 rgba(255,255,255,0.9), inset 0 -2px 0 rgba(90,62,22,0.09);
 }
 :where(html[data-theme="light"]) .sub-mogship .sub-search-row .sub-search-btn .ph {
   color: #6f5018;
 }
 :where(html[data-theme="light"]) .sub-mogship .sub-search-row .sub-search-btn:hover {
   background: linear-gradient(135deg,rgba(150,110,40,0.66),rgba(150,110,40,0.25));
-  box-shadow: 0 0 26px rgba(226,172,52,0.38), 0 4px 10px rgba(80,55,18,0.16), inset 0 1px 0 rgba(255,255,255,0.9), inset 0 -2px 0 rgba(90,62,22,0.09);
+  box-shadow: 0 0 26px rgba(222,168,72,0.38), 0 4px 10px rgba(80,55,18,0.16), inset 0 1px 0 rgba(255,255,255,0.9), inset 0 -2px 0 rgba(90,62,22,0.09);
 }
 :where(html[data-theme="light"]) .sub-mogship .sub-search-row .sub-search-btn:focus-visible {
   outline: 2px solid var(--gold-bright,#86622a);
@@ -3542,7 +3542,7 @@ html:where([data-theme="light"])[data-nav-mode="top"] .nav-subitem:focus-visible
 }
 :where(html[data-theme="light"]) .craft-batch-autosuggest-btn:hover:not(:disabled) {
   background: linear-gradient(135deg,rgba(150,110,40,0.5),rgba(150,110,40,0.2));
-  box-shadow: 0 0 14px rgba(226,172,52,0.38), 0 3px 8px rgba(80,55,18,0.12), inset 0 1px 0 rgba(255,255,255,0.7);
+  box-shadow: 0 0 14px rgba(222,168,72,0.38), 0 3px 8px rgba(80,55,18,0.12), inset 0 1px 0 rgba(255,255,255,0.7);
 }
 :where(html[data-theme="light"]) .craft-mat-quickadd {
   border: 1px solid var(--tb);
@@ -5220,7 +5220,7 @@ html:where([data-theme="light"])[data-nav-mode="top"] .nav-subitem:focus-visible
 }
 :where(html[data-theme="light"]) .market-solve-btn:hover:not(:disabled) {
   background: linear-gradient(135deg,rgba(150,110,40,0.5),rgba(150,110,40,0.2));
-  box-shadow: 0 0 14px rgba(226,172,52,0.38);
+  box-shadow: 0 0 14px rgba(222,168,72,0.38);
 }
 :where(html[data-theme="light"]) .market-solve-btn:disabled {
   box-shadow: none;
