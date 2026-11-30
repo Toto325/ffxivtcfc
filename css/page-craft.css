@@ -369,12 +369,12 @@ button.craft-link{background:transparent;border:none;cursor:pointer;padding:0;di
 /* 自動建議：這顆按鈕做的事跟旁邊的「求解」「加入批次」性質不一樣（它是一次幫你重新規劃整批清單），
  * 用漸層底色+外光暈跟其他純線框小按鈕明確做出區隔，讀者掃過去就知道這是個「比較重」的動作。 */
 .craft-batch-autosuggest-btn{
-  background:linear-gradient(135deg,rgba(197,160,89,.35),rgba(122,90,200,.35));
+  background:linear-gradient(135deg,rgba(197,160,89,.25),rgba(197,160,89,.08));
   border:1px solid rgba(197,160,89,.6);color:var(--gold-bright);font-weight:600;
-  box-shadow:0 0 0 1px rgba(197,160,89,.12),0 2px 10px rgba(122,90,200,.25);
+  box-shadow:0 0 8px rgba(197,160,89,.15);
   padding:6px 14px;border-radius:7px;transition:box-shadow .18s ease,transform .12s ease
 }
-.craft-batch-autosuggest-btn:hover:not(:disabled){box-shadow:0 0 0 1px rgba(197,160,89,.3),0 4px 14px rgba(122,90,200,.4);transform:translateY(-1px)}
+.craft-batch-autosuggest-btn:hover:not(:disabled){box-shadow:0 0 14px rgba(197,160,89,.35);transform:translateY(-1px)}
 .craft-batch-autosuggest-btn:disabled{opacity:.6;cursor:default;transform:none}
 .craft-batch-autosuggest-btn i{margin-right:4px}
 .craft-mat-actions{display:flex;align-items:center;gap:6px;margin-left:auto}
