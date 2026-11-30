@@ -112,6 +112,22 @@
     return {};
   })();
 
+  /* 供應鏈圖流光用的 SVG 漸層（淺色版 CSS 以 fill:url(#lt-flow-*) 引用；深色版不使用） */
+  (function () {
+    function mk() {
+      if (document.getElementById('lt-flow-defs') || !document.body) return;
+      var d = document.createElement('div'); d.id = 'lt-flow-defs'; d.setAttribute('aria-hidden', 'true');
+      d.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden;pointer-events:none';
+      d.innerHTML = '<svg width="0" height="0" focusable="false"><defs>' +
+        '<linearGradient id="lt-flow-a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9a22a" stop-opacity=".5"/><stop offset=".7" stop-color="#d9a22a" stop-opacity=".16"/><stop offset="1" stop-color="#d9a22a" stop-opacity="0"/></linearGradient>' +
+        '<linearGradient id="lt-flow-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9c6508" stop-opacity=".95"/><stop offset=".45" stop-color="#c58a1c" stop-opacity=".6"/><stop offset="1" stop-color="#d9a22a" stop-opacity="0"/></linearGradient>' +
+        '<linearGradient id="lt-flow-c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdf2" stop-opacity="1"/><stop offset=".6" stop-color="#fffdf2" stop-opacity=".55"/><stop offset="1" stop-color="#fffdf2" stop-opacity="0"/></linearGradient>' +
+        '</defs></svg>';
+      document.body.appendChild(d);
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mk); else mk();
+  })();
+
   function init() {
     if (!/embed=1/.test(location.hash)) {
       var b = document.getElementById('theme-toggle');
