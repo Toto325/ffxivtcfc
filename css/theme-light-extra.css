@@ -10,7 +10,7 @@
   --dim: #6b5f50;
   --main: #3a3128;
   --c-grn: #0a7d22;
-  --c-red: #b03a2f;
+  --c-red: #b3261e;
   --c-nq: #2f5fb8;
   --c-nq-a: rgba(47,95,184,.4);
   --c-hq: #a26622;
@@ -359,3 +359,52 @@ html[data-theme="light"] .market-sig-chip.down { color: #0a7d22; background: rgb
 :where(html[data-theme="light"]) .cyc-spark-outer { fill: url(#lt-spark-a); opacity: .95; transform: scale(2.6, 2.2); filter: blur(3px) drop-shadow(0 0 5px rgba(216,178,92,.5)); }
 :where(html[data-theme="light"]) .cyc-spark-mid   { fill: url(#lt-spark-b); opacity: 1;   transform: scale(1.15, 1.05); filter: blur(1px); }
 :where(html[data-theme="light"]) .cyc-spark-core  { fill: #fffdf6;          opacity: 1;   transform: scale(1.2, 1.05); filter: blur(.4px) drop-shadow(0 0 2.5px rgba(255,250,228,1)); }
+
+/* ⑩ 選中狀態＆分段切換（淺色版）
+      原本選中態是一塊「平的實心色」，所以看起來像色塊而不是按鈕。這裡讓它跟凸起按鈕同一套材質：
+      實心摩卡緞面＋頂緣高光＋底部內陰影＋淡淡落影，字維持奶白（對比約 4.65）。
+      分段切換的外框（track）改成微凹，讓「凹槽裡的凸起按鈕」一眼可辨。 */
+html[data-theme="light"] .sub-mogship .sub-seg-btn.active,
+html[data-theme="light"] .ld-view .sub-seg-btn.active,
+html[data-theme="light"] .sub-seg-btn.active,
+html[data-theme="light"] .market-tab-mini.active,
+html[data-theme="light"] .craft-toggle button.active,
+html[data-theme="light"] .craft-job-filter-btn.active,
+html[data-theme="light"] .craft-bm-opt.on,
+html[data-theme="light"] .cw-scope-btn.on,
+html[data-theme="light"] .cw-dd-f.on,
+html[data-theme="light"] .pp-btn.on,
+html[data-theme="light"] .wl-seg button.on,
+html[data-theme="light"] .wl-chip.on,
+html[data-theme="light"] .ld-chip.active,
+html[data-theme="light"] .map-modal-tab.active,
+html[data-theme="light"] .market-history-btn.active,
+html[data-theme="light"] .sub-mode-btn.active,
+html[data-theme="light"] .craft-hq-all.on,
+html[data-theme="light"] .market-token-gear.is-active,
+html[data-theme="light"] .craft-explore-tab.active,
+html[data-theme="light"] .craft-batchview-tab.active {
+  background: linear-gradient(180deg, #916a3b, #7c562c);
+  border-color: #6b4a1e;
+  color: #fffaf0;
+  text-shadow: 0 1px 0 rgba(60,35,5,.5);
+  box-shadow: inset 0 1px 0 rgba(255,236,200,.45), inset 0 -1px 0 rgba(50,30,8,.35), 0 2px 4px rgba(60,40,14,.28);
+}
+html[data-theme="light"] .sub-seg,
+html[data-theme="light"] .sub-mogship .sub-seg,
+html[data-theme="light"] .ld-view .sub-seg,
+html[data-theme="light"] .market-tabs-mini,
+html[data-theme="light"] .wl-seg,
+html[data-theme="light"] .craft-toggle {
+  background: rgba(112,77,38,.14);
+  border-color: rgba(124,86,40,.55);
+  box-shadow: inset 0 1px 3px rgba(60,40,14,.2);
+}
+
+/* ⑪ 供應鏈的線與箭頭：深色版是「金棕→淡香檳」的發光細線，光點與線同色系，看起來是同一道光在流動。
+      淺色版沿用的是同一組漸層，終點端是淡香檳色畫在奶白底上幾乎消失，箭頭又是深棕色，三者對不上。
+      這裡只在淺色版覆寫漸層色標：起點淡蜜棕 → 終點深蜜棕（保留深色版「由淡到濃、指向終點」的方向感），並改用蜂蜜色柔光。 */
+:where(html[data-theme="light"]) [id^="mscg"] stop:first-child { stop-color: #c9a45e; stop-opacity: .55; }
+:where(html[data-theme="light"]) [id^="mscg"] stop:last-child  { stop-color: #a2742c; stop-opacity: .95; }
+:where(html[data-theme="light"]) .cyc-arc-line { opacity: .95; filter: drop-shadow(0 0 3px rgba(216,178,92,.5)); }
+:where(html[data-theme="light"]) .cyc-arc-tip  { stroke: #a2742c; }

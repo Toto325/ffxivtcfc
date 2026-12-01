@@ -1,0 +1,120 @@
+/* 深色版按鈕「可操作感」改善（與淺色版同一原則：凸起＝可以按、凹槽＝切換外框）。
+   這個檔案只作用於深色模式，且不修改原本任何深色規則；不想要時，把 index.html 裡對應的 <link> 移除即可。
+   做法比淺色版輕：深色版本來就靠「金色字＋金色邊框」與中性文字區分，所以只補上：邊框加深（約 3:1）、
+   淡金漸層底、頂緣一道細高光、底部暗影；選中態再加亮金漸層與柔光。 */
+html:not([data-theme="light"]) .market-history-btn:not(.active):not(:disabled),
+html:not([data-theme="light"]) .craft-job-filter-btn:not(.active):not(:disabled),
+html:not([data-theme="light"]) .craft-copy-btn:not([data-switch-recipe]):not(:disabled),
+html:not([data-theme="light"]) .wl-btn:not(.danger):not(.ghost):not(:disabled),
+html:not([data-theme="light"]) .sub-owned-mini-btn:not(:disabled),
+html:not([data-theme="light"]) .sub-mode-btn:not(.active):not(:disabled),
+html:not([data-theme="light"]) .sub-view-btn:not(:disabled),
+html:not([data-theme="light"]) .craft-solve-nav-btn:not(:disabled),
+html:not([data-theme="light"]) .market-settings-btn:not(:disabled),
+html:not([data-theme="light"]) .market-token-gear:not(.is-active):not(:disabled),
+html:not([data-theme="light"]) .cw-scope-btn:not(.on):not(:disabled),
+html:not([data-theme="light"]) .craft-mat-showmore:not(:disabled),
+html:not([data-theme="light"]) .ml-mv:not(:disabled),
+html:not([data-theme="light"]) .market-token-more:not(:disabled),
+html:not([data-theme="light"]) .cw-dd-f:not(.on):not(:disabled),
+html:not([data-theme="light"]) .craft-bw-copy:not(:disabled),
+html:not([data-theme="light"]) .craft-mat-quickadd:not(:disabled),
+html:not([data-theme="light"]) .craft-mat-collapse-here:not(:disabled),
+html:not([data-theme="light"]) .craft-hq-all:not(.on):not(:disabled),
+html:not([data-theme="light"]) .craft-batch-morebtn:not(:disabled),
+html:not([data-theme="light"]) .ar-add:not(:disabled),
+html:not([data-theme="light"]) .is-sel-common:not(:disabled),
+html:not([data-theme="light"]) .is-sel-all:not(:disabled),
+html:not([data-theme="light"]) .is-sel-none:not(:disabled),
+html:not([data-theme="light"]) .is-add-cond:not(:disabled),
+html:not([data-theme="light"]) .ml-expand-btn:not(:disabled),
+html:not([data-theme="light"]) .ob-more:not(:disabled),
+html:not([data-theme="light"]) .mk-back-btn:not(:disabled),
+html:not([data-theme="light"]) .mk-recent-btn:not(:disabled),
+html:not([data-theme="light"]) .mk-npc-open:not(:disabled) {
+  background: linear-gradient(180deg, rgba(197,160,89,.14), rgba(197,160,89,.04));
+  border-color: rgba(197,160,89,.55);
+  box-shadow: inset 0 1px 0 rgba(255,238,200,.14), 0 1px 3px rgba(0,0,0,.5);
+}
+html:not([data-theme="light"]) .market-history-btn:not(.active):not(:disabled):hover,
+html:not([data-theme="light"]) .craft-job-filter-btn:not(.active):not(:disabled):hover,
+html:not([data-theme="light"]) .craft-copy-btn:not([data-switch-recipe]):not(:disabled):hover,
+html:not([data-theme="light"]) .wl-btn:not(.danger):not(.ghost):not(:disabled):hover,
+html:not([data-theme="light"]) .sub-owned-mini-btn:not(:disabled):hover,
+html:not([data-theme="light"]) .sub-mode-btn:not(.active):not(:disabled):hover,
+html:not([data-theme="light"]) .sub-view-btn:not(:disabled):hover,
+html:not([data-theme="light"]) .craft-solve-nav-btn:not(:disabled):hover,
+html:not([data-theme="light"]) .market-settings-btn:not(:disabled):hover,
+html:not([data-theme="light"]) .market-token-gear:not(.is-active):not(:disabled):hover,
+html:not([data-theme="light"]) .cw-scope-btn:not(.on):not(:disabled):hover,
+html:not([data-theme="light"]) .craft-mat-showmore:not(:disabled):hover,
+html:not([data-theme="light"]) .ml-mv:not(:disabled):hover,
+html:not([data-theme="light"]) .market-token-more:not(:disabled):hover,
+html:not([data-theme="light"]) .cw-dd-f:not(.on):not(:disabled):hover,
+html:not([data-theme="light"]) .craft-bw-copy:not(:disabled):hover,
+html:not([data-theme="light"]) .craft-mat-quickadd:not(:disabled):hover,
+html:not([data-theme="light"]) .craft-mat-collapse-here:not(:disabled):hover,
+html:not([data-theme="light"]) .craft-hq-all:not(.on):not(:disabled):hover,
+html:not([data-theme="light"]) .craft-batch-morebtn:not(:disabled):hover,
+html:not([data-theme="light"]) .ar-add:not(:disabled):hover,
+html:not([data-theme="light"]) .is-sel-common:not(:disabled):hover,
+html:not([data-theme="light"]) .is-sel-all:not(:disabled):hover,
+html:not([data-theme="light"]) .is-sel-none:not(:disabled):hover,
+html:not([data-theme="light"]) .is-add-cond:not(:disabled):hover,
+html:not([data-theme="light"]) .ml-expand-btn:not(:disabled):hover,
+html:not([data-theme="light"]) .ob-more:not(:disabled):hover,
+html:not([data-theme="light"]) .mk-back-btn:not(:disabled):hover,
+html:not([data-theme="light"]) .mk-recent-btn:not(:disabled):hover,
+html:not([data-theme="light"]) .mk-npc-open:not(:disabled):hover {
+  background: linear-gradient(180deg, rgba(197,160,89,.24), rgba(197,160,89,.08));
+  border-color: rgba(224,188,120,.8);
+  box-shadow: inset 0 1px 0 rgba(255,238,200,.2), 0 0 12px rgba(197,160,89,.28), 0 1px 3px rgba(0,0,0,.5);
+}
+html:not([data-theme="light"]) .market-fold-btn:not(:disabled),
+html:not([data-theme="light"]) .craft-m-skill-btn:not(:disabled) {
+  background: linear-gradient(180deg, rgba(197,160,89,.08), rgba(197,160,89,.03));
+  border-color: rgba(197,160,89,.45);
+  box-shadow: inset 0 1px 0 rgba(255,238,200,.08), 0 1px 2px rgba(0,0,0,.4);
+}
+html:not([data-theme="light"]) .market-fold-btn:not(:disabled):hover,
+html:not([data-theme="light"]) .craft-m-skill-btn:not(:disabled):hover {
+  background: linear-gradient(180deg, rgba(197,160,89,.16), rgba(197,160,89,.06));
+  border-color: rgba(224,188,120,.7);
+}
+/* 分段切換外框：微凹 */
+html:not([data-theme="light"]) .sub-seg,
+html:not([data-theme="light"]) .sub-mogship .sub-seg,
+html:not([data-theme="light"]) .ld-view .sub-seg,
+html:not([data-theme="light"]) .market-tabs-mini,
+html:not([data-theme="light"]) .wl-seg,
+html:not([data-theme="light"]) .craft-toggle {
+  background: rgba(0,0,0,.45);
+  border-color: rgba(197,160,89,.4);
+  box-shadow: inset 0 1px 3px rgba(0,0,0,.65);
+}
+/* 選中態：亮金漸層＋頂緣高光＋柔光 */
+html:not([data-theme="light"]) .sub-mogship .sub-seg-btn.active,
+html:not([data-theme="light"]) .ld-view .sub-seg-btn.active,
+html:not([data-theme="light"]) .sub-seg-btn.active,
+html:not([data-theme="light"]) .market-tab-mini.active,
+html:not([data-theme="light"]) .craft-toggle button.active,
+html:not([data-theme="light"]) .craft-job-filter-btn.active,
+html:not([data-theme="light"]) .craft-bm-opt.on,
+html:not([data-theme="light"]) .cw-scope-btn.on,
+html:not([data-theme="light"]) .cw-dd-f.on,
+html:not([data-theme="light"]) .pp-btn.on,
+html:not([data-theme="light"]) .wl-seg button.on,
+html:not([data-theme="light"]) .wl-chip.on,
+html:not([data-theme="light"]) .ld-chip.active,
+html:not([data-theme="light"]) .map-modal-tab.active,
+html:not([data-theme="light"]) .market-history-btn.active,
+html:not([data-theme="light"]) .sub-mode-btn.active,
+html:not([data-theme="light"]) .craft-hq-all.on,
+html:not([data-theme="light"]) .market-token-gear.is-active,
+html:not([data-theme="light"]) .craft-explore-tab.active,
+html:not([data-theme="light"]) .craft-batchview-tab.active {
+  background: linear-gradient(180deg, rgba(222,184,110,.52), rgba(197,160,89,.26));
+  border-color: rgba(228,192,124,.8);
+  color: var(--gold-bright);
+  box-shadow: inset 0 1px 0 rgba(255,240,205,.32), inset 0 -1px 0 rgba(0,0,0,.35), 0 0 10px rgba(197,160,89,.28);
+}
