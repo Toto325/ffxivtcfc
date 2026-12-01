@@ -216,7 +216,9 @@ initStars(){
           ctx.lineWidth = pass ? 1.5 : 4.4;
           for (k = 0; k < segs.length; k++) {
             u = segs[k][3]; al = segs[k][2] * C_PEAK * (pass ? 1 : .22);
-            cr = Math.round(176 + (255 - 176) * u); cg = Math.round(140 + (238 - 140) * u); cb = Math.round(72 + (196 - 72) * u);
+            if (document.documentElement.getAttribute('data-theme') === 'light') {   // 淺色版：深金→香檳蜂蜜（深色版的淡香檳在奶白底上看不見）
+              cr = Math.round(186 + (216 - 186) * u); cg = Math.round(146 + (178 - 146) * u); cb = Math.round(70 + (92 - 70) * u); al *= .9;
+            } else { cr = Math.round(176 + (255 - 176) * u); cg = Math.round(140 + (238 - 140) * u); cb = Math.round(72 + (196 - 72) * u); }
             p0 = cometPoint(segs[k][0]); p1 = cometPoint(segs[k][1]);
             ctx.strokeStyle = 'rgba(' + cr + ',' + cg + ',' + cb + ',' + al.toFixed(3) + ')';
             ctx.beginPath(); ctx.moveTo(p0[0], p0[1]); ctx.lineTo(p1[0], p1[1]); ctx.stroke();

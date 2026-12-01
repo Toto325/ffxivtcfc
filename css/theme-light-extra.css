@@ -1,20 +1,20 @@
 /* ═══ 手寫補充：變數、背景、切換鈕 ═══ */
-:root { --c-grn: #4ade80; --c-red: #f87171; --c-nq: #8fb3ff; --c-nq-a: rgba(143,179,255,.5); --c-hq: #fcf6ba; --c-band: rgba(197,160,89,.55); --c-avg: rgba(255,255,255,.7); }
+:root { --c-grn: #6ec266; --c-red: #f87171; --c-nq: #8fb3ff; --c-nq-a: rgba(143,179,255,.5); --c-hq: #fcf6ba; --c-band: rgba(197,160,89,.55); --c-avg: rgba(255,255,255,.7); }
 :root:where([data-theme="light"]) {
   color-scheme: light;
-  --gold: #86622a;
-  --gold-bright: #6f5018;
-  --gold-deep: #8a6420;
+  --gold: #7e5932;
+  --gold-bright: #674620;
+  --gold-deep: #80582a;
   --bg: #f6efe2;
-  --tb: rgba(134,98,42,.3);
+  --tb: rgba(126,89,50,.3);
   --dim: #6b5f50;
   --main: #3a3128;
-  --c-grn: #23703f;
+  --c-grn: #366132;
   --c-red: #b03a2f;
-  --c-nq: #2f5fb8;
-  --c-nq-a: rgba(47,95,184,.4);
-  --c-hq: #b07a14;
-  --c-band: rgba(134,98,42,.45);
+  --c-nq: #4a679d;
+  --c-nq-a: rgba(74,103,157,.4);
+  --c-hq: #a26622;
+  --c-band: rgba(126,89,50,.45);
   --c-avg: rgba(58,49,40,.6);
 }
 /* 星空 → 淺色：改由 theme.js 的金箔閃光畫布取代 */
@@ -45,8 +45,8 @@
 :where(html[data-theme="light"]) #light-fx { display: block; }
 /* 內容頁底下隱約透出背景（對應深色版：面板底色略透明，星空若有若無）。只調透明度，其餘與 content-royal-v2 相同 */
 html:where([data-theme="light"]):not([data-nav-mode="embed"]) .noble-outer-frame::after {
-  background: linear-gradient(180deg, rgba(150,110,40,0.105), transparent 44px),
-    radial-gradient(70% 120px at 50% 0, rgba(176,128,40,0.035), transparent 100%),
+  background: linear-gradient(180deg, rgba(140,97,50,0.105), transparent 44px),
+    radial-gradient(70% 120px at 50% 0, rgba(164,111,52,0.035), transparent 100%),
     linear-gradient(180deg, rgba(254,250,240,0.89), rgba(254,250,240,0.90));
 }
 
@@ -67,17 +67,17 @@ html:where([data-theme="light"]):not([data-nav-mode="embed"]) .noble-outer-frame
 .theme-toggle .tt-thumb { position: absolute; top: 6px; left: 42px; width: 16px; height: 16px; pointer-events: none; transition: left .45s cubic-bezier(.34,1.56,.64,1); }
 .theme-toggle .tt-thumb i { position: absolute; inset: 2px; transform: rotate(45deg); border-radius: 2px;
   background: radial-gradient(circle at 35% 30%, #fffbe0, #fcf6ba 35%, #c5a059 85%); border: 1px solid #fcf6ba; box-shadow: 0 0 10px rgba(252,246,186,.65); transition: filter .25s; }
-.theme-toggle .tt-glyph { position: absolute; inset: 3px; display: block; color: #3a2a0c; }
+.theme-toggle .tt-glyph { position: absolute; inset: 3px; display: block; color: #362410; }
 .theme-toggle .tt-glyph svg { width: 100%; height: 100%; display: block; }
 .theme-toggle .tt-gs { display: none; }
 .theme-toggle:hover .tt-thumb i { filter: brightness(1.1); }
 .theme-toggle:active .tt-thumb { transform: scale(.92); }
 .theme-toggle:focus-visible { outline: 2px solid #c5a059; outline-offset: 3px; border-radius: 6px; }
 /* 淺色：琺瑯質感 */
-:where(html[data-theme="light"]) .theme-toggle { --f: #fffaf0; --s: #98722a; --s2: rgba(134,98,42,.4); --ic: #98722a; }
+:where(html[data-theme="light"]) .theme-toggle { --f: #fffaf0; --s: #8e6434; --s2: rgba(126,89,50,.4); --ic: #8e6434; }
 :where(html[data-theme="light"]) .theme-toggle .tt-frame .f { filter: drop-shadow(0 1px 2px rgba(80,50,10,.28)); }
 :where(html[data-theme="light"]) .theme-toggle .tt-thumb { left: 6px; }
-:where(html[data-theme="light"]) .theme-toggle .tt-thumb i { background: linear-gradient(135deg, #f3d27c, #b88a2c 60%, #8a6626); border: 1px solid #765818; box-shadow: 0 1px 2px rgba(80,50,10,.5), inset 0 1px 0 rgba(255,245,200,.7); }
+:where(html[data-theme="light"]) .theme-toggle .tt-thumb i { background: linear-gradient(135deg, #f3d27c, #ab7639 60%, #815a2f); border: 1px solid #6e4a20; box-shadow: 0 1px 2px rgba(80,50,10,.5), inset 0 1px 0 rgba(255,245,200,.7); }
 :where(html[data-theme="light"]) .theme-toggle .tt-glyph { color: #fffaf0; }
 :where(html[data-theme="light"]) .theme-toggle .tt-gm { display: none; }
 :where(html[data-theme="light"]) .theme-toggle .tt-gs { display: block; }
@@ -88,9 +88,17 @@ html[data-nav-mode="top"] .theme-toggle { right: 18px; left: auto; top: 64px; }
 html[data-nav-mode="embed"] .theme-toggle { display: none !important; }
 
 /* 淺色版滑鼠經過的「金箔星屑」（取代深色版的發光螢火蟲；theme.js 產生） */
-.lt-spark { position: fixed; left: 0; top: 0; width: 11px; height: 11px; pointer-events: none; z-index: 9999; opacity: 0; will-change: transform, opacity;
-  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
-  background: radial-gradient(circle, #fffaf0 0 16%, var(--sc, #a6761c) 22%); }
+.lt-spark { position: fixed; left: 0; top: 0; width: 11px; height: 11px; min-width: 18px; min-height: 18px; pointer-events: none; z-index: 9999; opacity: 0; will-change: transform, opacity;
+  /* C 方案：滑過選單的光塵改成柔和蜂蜜光點（原本是硬邊四芒星）。形狀為高斯漸淡的圓暈＋奶白亮核 */
+  background: radial-gradient(circle closest-side, rgba(255,253,246,.95) 0%, rgba(250,236,190,.8) 14%, rgba(216,178,92,.55) 34%, rgba(216,178,92,.2) 62%, transparent 100%);
+}
+/* 頂選單下拉的飄浮光塵：JS 內聯樣式寫死了奶白→淡金，淺底上看不見，這裡以 !important 覆寫 */
+:where(html[data-theme="light"]) .nav-sub-spark {
+  background: radial-gradient(circle at 40% 38%, #fffdf6 0 18%, #dcb868 50%, #c9a04a 100%) !important;
+  box-shadow: 0 0 7px 1.5px rgba(216,178,92,.6) !important;
+  min-width: 4px; min-height: 4px;
+}
+
 
 /* ═══ 第三輪：概念對齊 ═══ */
 /* ① 頂部選單／窄螢幕頂欄：和深色版同一概念——面板底色是一層薄紗（深色版 95%，淺色版略低），背景「隱約」透出，
@@ -100,8 +108,8 @@ html:where([data-theme="light"])[data-nav-royal][data-nav-mode="top"] .royal-nav
   background:
     url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScxMTInIGhlaWdodD0nMTEyJz48ZyBmaWxsPSdub25lJyBzdHJva2U9J3JnYmEoMTMwLDkyLDMwLDAuMDc1KScgc3Ryb2tlLXdpZHRoPScxLjEnPjxwYXRoIGQ9J00tOTggMCAxNCAxMTJNMTQgMCAxMjYgMTEyTTEyNiAwIDE0IDExMk0xNCAwLTk4IDExMicvPjwvZz48ZyBmaWxsPSdub25lJyBzdHJva2U9J3JnYmEoMjU1LDI1NSwyNTUsMC4zMiknIHN0cm9rZS13aWR0aD0nMScgdHJhbnNmb3JtPSd0cmFuc2xhdGUoMSAxKSc+PHBhdGggZD0nTS05OCAwIDE0IDExMk0xNCAwIDEyNiAxMTJNMTI2IDAgMTQgMTEyTTE0IDAtOTggMTEyJy8+PC9nPjxjaXJjbGUgY3g9JzE0JyBjeT0nMCcgcj0nMS44JyBmaWxsPSdyZ2JhKDEzMCw5MiwzMCwwLjEzKScvPjxjaXJjbGUgY3g9JzE0JyBjeT0nMTEyJyByPScxLjgnIGZpbGw9J3JnYmEoMTMwLDkyLDMwLDAuMTMpJy8+PGNpcmNsZSBjeD0nNzAnIGN5PSc1Nicgcj0nMS44JyBmaWxsPSdyZ2JhKDEzMCw5MiwzMCwwLjEzKScvPjwvc3ZnPg=="),
     url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScyOCcgaGVpZ2h0PScyOCc+PHBhdGggZD0nTTE0IDIgMjYgMTQgMTQgMjYgMiAxNFonIGZpbGw9J25vbmUnIHN0cm9rZT0ncmdiYSgyNTUsMjU1LDI1NSwwLjMpJyBzdHJva2Utd2lkdGg9JzEuMicgdHJhbnNmb3JtPSd0cmFuc2xhdGUoLjggLjgpJy8+PHBhdGggZD0nTTE0IDIgMjYgMTQgMTQgMjYgMiAxNFonIGZpbGw9J25vbmUnIHN0cm9rZT0ncmdiYSgxMzAsOTIsMzAsMC4wNCknIHN0cm9rZS13aWR0aD0nMScvPjwvc3ZnPg=="),
-    radial-gradient(60% 140% at 50% 0%, rgba(176,128,40,.03), transparent 70%),
-    linear-gradient(180deg, rgba(134,98,42,0) 50%, rgba(134,98,42,.09) 100%),
+    radial-gradient(60% 140% at 50% 0%, rgba(164,111,52,.03), transparent 70%),
+    linear-gradient(180deg, rgba(126,89,50,0) 50%, rgba(126,89,50,.09) 100%),
     linear-gradient(180deg, rgba(254,250,240,.86), rgba(254,250,240,.90)) !important;
   background-size: 112px 112px, 28px 28px, auto, auto, auto !important;
   background-attachment: fixed, fixed, scroll, scroll, scroll !important;
@@ -113,7 +121,7 @@ html:where([data-theme="light"])[data-nav-royal][data-nav-mode="top"] .royal-nav
     background:
       url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScxMTInIGhlaWdodD0nMTEyJz48ZyBmaWxsPSdub25lJyBzdHJva2U9J3JnYmEoMTMwLDkyLDMwLDAuMDc1KScgc3Ryb2tlLXdpZHRoPScxLjEnPjxwYXRoIGQ9J00tOTggMCAxNCAxMTJNMTQgMCAxMjYgMTEyTTEyNiAwIDE0IDExMk0xNCAwLTk4IDExMicvPjwvZz48ZyBmaWxsPSdub25lJyBzdHJva2U9J3JnYmEoMjU1LDI1NSwyNTUsMC4zMiknIHN0cm9rZS13aWR0aD0nMScgdHJhbnNmb3JtPSd0cmFuc2xhdGUoMSAxKSc+PHBhdGggZD0nTS05OCAwIDE0IDExMk0xNCAwIDEyNiAxMTJNMTI2IDAgMTQgMTEyTTE0IDAtOTggMTEyJy8+PC9nPjxjaXJjbGUgY3g9JzE0JyBjeT0nMCcgcj0nMS44JyBmaWxsPSdyZ2JhKDEzMCw5MiwzMCwwLjEzKScvPjxjaXJjbGUgY3g9JzE0JyBjeT0nMTEyJyByPScxLjgnIGZpbGw9J3JnYmEoMTMwLDkyLDMwLDAuMTMpJy8+PGNpcmNsZSBjeD0nNzAnIGN5PSc1Nicgcj0nMS44JyBmaWxsPSdyZ2JhKDEzMCw5MiwzMCwwLjEzKScvPjwvc3ZnPg=="),
       url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScyOCcgaGVpZ2h0PScyOCc+PHBhdGggZD0nTTE0IDIgMjYgMTQgMTQgMjYgMiAxNFonIGZpbGw9J25vbmUnIHN0cm9rZT0ncmdiYSgyNTUsMjU1LDI1NSwwLjMpJyBzdHJva2Utd2lkdGg9JzEuMicgdHJhbnNmb3JtPSd0cmFuc2xhdGUoLjggLjgpJy8+PHBhdGggZD0nTTE0IDIgMjYgMTQgMTQgMjYgMiAxNFonIGZpbGw9J25vbmUnIHN0cm9rZT0ncmdiYSgxMzAsOTIsMzAsMC4wNCknIHN0cm9rZS13aWR0aD0nMScvPjwvc3ZnPg=="),
-      radial-gradient(60% 140% at 50% 0%, rgba(176,128,40,.03), transparent 70%),
+      radial-gradient(60% 140% at 50% 0%, rgba(164,111,52,.03), transparent 70%),
       linear-gradient(180deg, rgba(254,250,240,.86), rgba(254,250,240,.90)) !important;
     background-size: 112px 112px, 28px 28px, auto, auto !important;
     background-attachment: fixed, fixed, scroll, scroll !important;
@@ -126,11 +134,11 @@ html:where([data-theme="light"])[data-nav-royal][data-nav-mode="top"] .royal-nav
   background:
     url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScxMTInIGhlaWdodD0nMTEyJz48ZyBmaWxsPSdub25lJyBzdHJva2U9J3JnYmEoMTMwLDkyLDMwLDAuMDc1KScgc3Ryb2tlLXdpZHRoPScxLjEnPjxwYXRoIGQ9J00tOTggMCAxNCAxMTJNMTQgMCAxMjYgMTEyTTEyNiAwIDE0IDExMk0xNCAwLTk4IDExMicvPjwvZz48ZyBmaWxsPSdub25lJyBzdHJva2U9J3JnYmEoMjU1LDI1NSwyNTUsMC4zMiknIHN0cm9rZS13aWR0aD0nMScgdHJhbnNmb3JtPSd0cmFuc2xhdGUoMSAxKSc+PHBhdGggZD0nTS05OCAwIDE0IDExMk0xNCAwIDEyNiAxMTJNMTI2IDAgMTQgMTEyTTE0IDAtOTggMTEyJy8+PC9nPjxjaXJjbGUgY3g9JzE0JyBjeT0nMCcgcj0nMS44JyBmaWxsPSdyZ2JhKDEzMCw5MiwzMCwwLjEzKScvPjxjaXJjbGUgY3g9JzE0JyBjeT0nMTEyJyByPScxLjgnIGZpbGw9J3JnYmEoMTMwLDkyLDMwLDAuMTMpJy8+PGNpcmNsZSBjeD0nNzAnIGN5PSc1Nicgcj0nMS44JyBmaWxsPSdyZ2JhKDEzMCw5MiwzMCwwLjEzKScvPjwvc3ZnPg=="),
     url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScyOCcgaGVpZ2h0PScyOCc+PHBhdGggZD0nTTE0IDIgMjYgMTQgMTQgMjYgMiAxNFonIGZpbGw9J25vbmUnIHN0cm9rZT0ncmdiYSgyNTUsMjU1LDI1NSwwLjMpJyBzdHJva2Utd2lkdGg9JzEuMicgdHJhbnNmb3JtPSd0cmFuc2xhdGUoLjggLjgpJy8+PHBhdGggZD0nTTE0IDIgMjYgMTQgMTQgMjYgMiAxNFonIGZpbGw9J25vbmUnIHN0cm9rZT0ncmdiYSgxMzAsOTIsMzAsMC4wNCknIHN0cm9rZS13aWR0aD0nMScvPjwvc3ZnPg=="),
-    radial-gradient(90px 90px at calc(100% - 20px) 0, rgba(176,128,40,0.06), transparent 100%),
-    radial-gradient(90px 90px at calc(100% - 20px) 100%, rgba(176,128,40,0.05), transparent 100%),
-    radial-gradient(130% 16% at 40% 0%, rgba(176,128,40,0.045), transparent 72%),
-    radial-gradient(130% 14% at 40% 100%, rgba(176,128,40,0.10), transparent 72%),
-    linear-gradient(90deg, rgba(120,86,30,0.102), rgba(254,250,240,0.66));
+    radial-gradient(90px 90px at calc(100% - 20px) 0, rgba(164,111,52,0.06), transparent 100%),
+    radial-gradient(90px 90px at calc(100% - 20px) 100%, rgba(164,111,52,0.05), transparent 100%),
+    radial-gradient(130% 16% at 40% 0%, rgba(164,111,52,0.045), transparent 72%),
+    radial-gradient(130% 14% at 40% 100%, rgba(164,111,52,0.10), transparent 72%),
+    linear-gradient(90deg, rgba(112,77,38,0.102), rgba(254,250,240,0.66));
   background-size: 112px 112px, 28px 28px, auto, auto, auto, auto, auto;
   background-attachment: fixed, fixed, scroll, scroll, scroll, scroll, scroll;
   -webkit-backdrop-filter: blur(9px) saturate(1.08); backdrop-filter: blur(9px) saturate(1.08);
@@ -139,13 +147,13 @@ html:where([data-theme="light"])[data-nav-royal][data-nav-mode="top"] .royal-nav
 /* ①-3 目前頁面的光（左／頂）：原本把強調色壓暗（亮度×0.55）→ 金色變髒棕色。
       淺底上「光」要用飽和的暖琥珀：保留各頁自己的強調色色相，但提高飽和、適度壓亮，並用較大的柔和半徑。 */
 html:where([data-theme="light"])[data-nav-royal][data-nav-mode="left"] .nav-item:not(.nav-subitem) > .nav-glow {
-  background: radial-gradient(ellipse 148% 62% at -5% 50%, rgba(222,168,72,.46) 0%, rgba(222,168,72,.18) 40%, transparent 66%) !important;
+  background: radial-gradient(ellipse 148% 62% at -5% 50%, rgba(216,178,92,.46) 0%, rgba(216,178,92,.18) 40%, transparent 66%) !important;
   background: radial-gradient(ellipse 148% 62% at -5% 50%,
     hsl(from rgb(var(--acc)) h calc(s * .74) calc(l * .72) / .56) 0%,
     hsl(from rgb(var(--acc)) h calc(s * .74) calc(l * .72) / .22) 40%, transparent 66%) !important;
 }
 html:where([data-theme="light"])[data-nav-royal][data-nav-mode="top"] .nav-item:not(.nav-subitem) > .nav-glow {
-  background: radial-gradient(ellipse 68% 172% at 50% 118%, rgba(222,168,72,.54) 0%, rgba(222,168,72,.22) 38%, transparent 60%) !important;
+  background: radial-gradient(ellipse 68% 172% at 50% 118%, rgba(216,178,92,.54) 0%, rgba(216,178,92,.22) 38%, transparent 60%) !important;
   background: radial-gradient(ellipse 68% 172% at 50% 118%,
     hsl(from rgb(var(--acc)) h calc(s * .74) calc(l * .72) / .62) 0%,
     hsl(from rgb(var(--acc)) h calc(s * .74) calc(l * .72) / .26) 38%, transparent 60%) !important;
@@ -156,35 +164,38 @@ html:where([data-theme="light"])[data-nav-royal][data-nav-mode="top"] .nav-item:
 /* ② 飾桿的指示光（淺色版）：淺底不能「發光」，只能「暈染」——飽和暖琥珀的柔和光暈＋奶白亮核心＋細金環，沿用深色版的呼吸動畫。 */
 :where(html[data-theme="light"]) .nrp-ind { mix-blend-mode: normal; }
 :where(html[data-theme="light"]) .nrp-ind::before {
-  inset: calc(50% - 30px) -21px;
-  background: radial-gradient(ellipse closest-side at 50% 50%, rgba(222,168,72,0.580) 0%, rgba(222,168,72,0.563) 10%, rgba(222,168,72,0.515) 20%, rgba(222,168,72,0.442) 30%, rgba(222,168,72,0.357) 40%, rgba(222,168,72,0.269) 50%, rgba(222,168,72,0.188) 60%, rgba(222,168,72,0.119) 70%, rgba(222,168,72,0.065) 80%, rgba(222,168,72,0.026) 90%, rgba(222,168,72,0.000) 100%) !important;
+  inset: -3px -6px;   /* 深色版是 inset:0；淺底同樣面積的光看起來較弱，約放大 30% 補償 */
+  background: radial-gradient(ellipse 55% 50% at 50% 50%, rgba(216,178,92,0.460) 0%, rgba(216,178,92,0.446) 10%, rgba(216,178,92,0.408) 20%, rgba(216,178,92,0.351) 30%, rgba(216,178,92,0.283) 40%, rgba(216,178,92,0.213) 50%, rgba(216,178,92,0.149) 60%, rgba(216,178,92,0.094) 70%, rgba(216,178,92,0.052) 80%, rgba(216,178,92,0.021) 90%, rgba(216,178,92,0.000) 100%) !important;   /* 形狀與深色版相同：上下拉長的橢圓 */
 }
-:where(html[data-theme="light"]) .nrp-ind.h::before { inset: -21px calc(50% - 30px); }
-/* 核心：奶白柔化小菱形（比深色版的銳利菱形柔一些）＋ 蜂蜜色的柔和珠光 */
+:where(html[data-theme="light"]) .nrp-ind.h::before {
+  inset: -6px -3px;
+  background: radial-gradient(ellipse 50% 55% at 50% 50%, rgba(216,178,92,0.460) 0%, rgba(216,178,92,0.446) 10%, rgba(216,178,92,0.408) 20%, rgba(216,178,92,0.351) 30%, rgba(216,178,92,0.283) 40%, rgba(216,178,92,0.213) 50%, rgba(216,178,92,0.149) 60%, rgba(216,178,92,0.094) 70%, rgba(216,178,92,0.052) 80%, rgba(216,178,92,0.021) 90%, rgba(216,178,92,0.000) 100%) !important;
+}
+/* 核心：深色版是 1.4px 的亮點；淺色版用柔化的奶白小菱形＋極小亮點 */
 :where(html[data-theme="light"]) .nrp-ind::after {
   background:
-    url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScxOCcgaGVpZ2h0PScxOCcgdmlld0JveD0nMCAwIDE4IDE4Jz48ZGVmcz48ZmlsdGVyIGlkPSdiJyB4PSctNTAlJyB5PSctNTAlJyB3aWR0aD0nMjAwJScgaGVpZ2h0PScyMDAlJz48ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPScuNycvPjwvZmlsdGVyPjwvZGVmcz48cGF0aCBkPSdNOSAxLjIgMTIuMiA5IDkgMTYuOCA1LjggOVonIGZpbGw9JyNmZmZkZjYnIGZpbGwtb3BhY2l0eT0nLjgnIGZpbHRlcj0ndXJsKCNiKScvPjwvc3ZnPg==") center / 18px 18px no-repeat,
-    radial-gradient(circle closest-side at 50% 50%, rgba(255,250,236,.92) 0%, rgba(250,226,170,.82) 22%, rgba(222,168,72,.62) 46%, rgba(222,168,72,.24) 72%, transparent 100%) !important;
+    url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScxMCcgaGVpZ2h0PScxOCcgdmlld0JveD0nMCAwIDEwIDE4Jz48ZGVmcz48ZmlsdGVyIGlkPSdiJyB4PSctODAlJyB5PSctNDAlJyB3aWR0aD0nMjYwJScgaGVpZ2h0PScxODAlJz48ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPScuNicvPjwvZmlsdGVyPjwvZGVmcz48cGF0aCBkPSdNNSAxLjUgOCA5IDUgMTYuNSAyIDlaJyBmaWxsPScjZmZmZGY2JyBmaWxsLW9wYWNpdHk9Jy44NScgZmlsdGVyPSd1cmwoI2IpJy8+PC9zdmc+") center / 10px 18px no-repeat,
+    radial-gradient(circle at 50% 50%, rgba(255,250,236,.9) 0 1.2px, rgba(216,178,92,.45) 3px, transparent 6px) !important;
 }
 
 /* ③ 內容框上沿著外框移動的光：深色版是亮奶白的弧光；淺色版改成清楚的深金弧（前端深、尾端漸淡），不是模糊的淡光 */
 html:where([data-theme="light"]):not([data-nav-mode="embed"]) .noble-outer-frame::before {
-  background: conic-gradient(from var(--cr-a), transparent 0 78%, rgba(176,120,20,calc(.45 * var(--cr-o))) 90%, rgba(128,84,8,calc(.98 * var(--cr-o))) 100%) border-box;
+  background: conic-gradient(from var(--cr-a), transparent 0 78%, rgba(162,102,34,calc(.45 * var(--cr-o))) 90%, rgba(117,71,19,calc(.98 * var(--cr-o))) 100%) border-box;
 }
 
 /* ④ 供應鏈圖流動的光：深色版是發亮的光點；淺色版沿用同樣的圓形柔光點幾何，只把顏色換成暖琥珀（外圈暈染＋中圈＋奶白亮核心），不再拉長成菱形光帶。 */
-:where(html[data-theme="light"]) .cyc-spark-outer { fill: url(#lt-spark-a); opacity: 1; filter: none; transform: scale(4, 1.9); }
-:where(html[data-theme="light"]) .cyc-spark-mid   { fill: url(#lt-spark-b); opacity: 1; filter: none; transform: scale(2.6, 1.4); }
-:where(html[data-theme="light"]) .cyc-spark-core  { fill: #fffdf6; opacity: .88; filter: blur(.8px); transform: scale(1.35, 1.05); }
+:where(html[data-theme="light"]) .cyc-spark-outer { fill: url(#lt-spark-a); opacity: 1; filter: none; transform: scale(1.55, 1.35); }
+:where(html[data-theme="light"]) .cyc-spark-mid   { fill: url(#lt-spark-b); opacity: 1; filter: none; transform: scale(1.45, 1.2); }
+:where(html[data-theme="light"]) .cyc-spark-core  { fill: #fffdf6; opacity: .9; filter: blur(.5px); transform: scale(1.1, 1); }
 :where(html[data-theme="light"]) .cgl-glow {
   mix-blend-mode: normal;
   /* 製作導覽的指引光：跟其他光點同一套——蜂蜜色高斯光暈（逐段漸淡、無硬邊）＋奶白亮核 */
   background:
-    radial-gradient(circle at 50% 50%, rgba(255,253,246,.95) 0 1.6px, rgba(250,228,176,.85) 4px, rgba(222,168,72,.0) 8px),
-    radial-gradient(circle at 50% 50%, rgba(222,168,72,0.620) 0.0px, rgba(222,168,72,0.602) 2.4px, rgba(222,168,72,0.550) 4.8px, rgba(222,168,72,0.473) 7.2px, rgba(222,168,72,0.382) 9.6px, rgba(222,168,72,0.288) 12.0px, rgba(222,168,72,0.201) 14.4px, rgba(222,168,72,0.127) 16.8px, rgba(222,168,72,0.070) 19.2px, rgba(222,168,72,0.028) 21.6px, rgba(222,168,72,0.000) 24.0px);
+    radial-gradient(circle at 50% 50%, rgba(255,253,246,.95) 0 1.6px, rgba(250,228,176,.85) 4px, rgba(216,178,92,.0) 8px),
+    radial-gradient(circle at 50% 50%, rgba(216,178,92,0.620) 0.0px, rgba(216,178,92,0.602) 2.4px, rgba(216,178,92,0.550) 4.8px, rgba(216,178,92,0.473) 7.2px, rgba(216,178,92,0.382) 9.6px, rgba(216,178,92,0.288) 12.0px, rgba(216,178,92,0.201) 14.4px, rgba(216,178,92,0.127) 16.8px, rgba(216,178,92,0.070) 19.2px, rgba(216,178,92,0.028) 21.6px, rgba(216,178,92,0.000) 24.0px);
 }
 :where(html[data-theme="light"]) .cgl-lap { mix-blend-mode: normal; }
-:where(html[data-theme="light"]) .cgl-lap rect { stroke: rgba(214,160,64,.95); filter: drop-shadow(0 0 4px rgba(222,168,72,.55)); }
+:where(html[data-theme="light"]) .cgl-lap rect { stroke: rgba(214,160,64,.95); filter: drop-shadow(0 0 4px rgba(216,178,92,.55)); }
 
 /* ⑤ 按鈕（淺色版）——「表面用 C 拿鐵，光用 A 蜂蜜」
       深色版是黑底上的半透明金光，天然發亮；淺色版改走「材質」路線：緞面拿鐵色漸層＋奶白頂緣高光＋低透明度的棕色陰影，
@@ -195,14 +206,14 @@ html:where([data-theme="light"]):not([data-nav-mode="embed"]) .noble-outer-frame
   border: 1px solid #86602e;
   color: #3a2a16;
   text-shadow: 0 1px 0 rgba(255,248,232,.7);
-  box-shadow: 0 0 18px rgba(222,168,72,.30), 0 3px 8px rgba(80,55,18,.16), inset 0 1px 0 rgba(255,250,236,.85), inset 0 -2px 0 rgba(110,72,20,.16);
+  box-shadow: 0 0 18px rgba(216,178,92,.30), 0 3px 8px rgba(80,55,18,.16), inset 0 1px 0 rgba(255,250,236,.85), inset 0 -2px 0 rgba(110,72,20,.16);
 }
 :where(html[data-theme="light"]) .sub-mogship .sub-search-row .sub-search-btn .ph,
 :where(html[data-theme="light"]) .craft-solve-btn:not(:disabled) .ph { color: #6b4a1e; }
 :where(html[data-theme="light"]) .sub-mogship .sub-search-row .sub-search-btn:hover,
 :where(html[data-theme="light"]) .craft-solve-btn:not(:disabled):hover {
   background: linear-gradient(180deg, #ebdcc0 0%, #d9bd90 46%, #c4a06c 100%);
-  box-shadow: 0 0 26px rgba(222,168,72,.46), 0 4px 10px rgba(80,55,18,.18), inset 0 1px 0 rgba(255,252,242,.92), inset 0 -2px 0 rgba(110,72,20,.16);
+  box-shadow: 0 0 26px rgba(216,178,92,.46), 0 4px 10px rgba(80,55,18,.18), inset 0 1px 0 rgba(255,252,242,.92), inset 0 -2px 0 rgba(110,72,20,.16);
   filter: none;
 }
 :where(html[data-theme="light"]) .sub-mogship .sub-search-row .sub-search-btn::after {
@@ -214,10 +225,31 @@ html:where([data-theme="light"]):not([data-nav-mode="embed"]) .noble-outer-frame
   background: linear-gradient(135deg, rgba(192,146,96,.56), rgba(192,146,96,.14));
   border: 1px solid #86602e;
   color: #3a2a16;
-  box-shadow: 0 0 10px rgba(222,168,72,.22), inset 0 1px 0 rgba(255,250,236,.75);
+  box-shadow: 0 0 10px rgba(216,178,92,.22), inset 0 1px 0 rgba(255,250,236,.75);
 }
 :where(html[data-theme="light"]) .market-solve-btn:hover:not(:disabled),
 :where(html[data-theme="light"]) .craft-batch-autosuggest-btn:hover:not(:disabled) {
   background: linear-gradient(135deg, rgba(192,146,96,.70), rgba(192,146,96,.22));
-  box-shadow: 0 0 18px rgba(222,168,72,.42), 0 3px 8px rgba(80,55,18,.12), inset 0 1px 0 rgba(255,252,242,.85);
+  box-shadow: 0 0 18px rgba(216,178,92,.42), 0 3px 8px rgba(80,55,18,.12), inset 0 1px 0 rgba(255,252,242,.85);
 }
+
+/* ⑦ 線條與進度條（修復轉換遺漏）：
+      舊轉換把「兩端淡出的 1px 裝飾線」與「由暗到亮的進度條」都換成同一種實心 180° 金棕漸變，
+      線條變成硬邊直條、進度條失去方向感。這裡還原深色版的漸變「方向與形狀」，只換顏色。
+      （按鈕、頁籤、選中狀態維持實心緞面，不在此列。） */
+:where(html[data-theme="light"]) .ih::after { background: linear-gradient(90deg,transparent,var(--gold-bright),var(--gold),transparent); }
+html:where([data-theme="light"])[data-nav-mode="top"] .nav-ribbon { background: linear-gradient(90deg,transparent,var(--gold-bright),var(--gold),transparent) !important; }
+html:where([data-theme="light"])[data-nav-mode="top"] .nav-sub-sep { background: linear-gradient(90deg,transparent,rgba(134,98,42,.6) 30%,rgba(134,98,42,.6) 70%,transparent); }
+:where(html[data-theme="light"]) .sub-mogship .sub-cap-bar i { background: linear-gradient(90deg,#c4a276,#8b5f30); }
+:where(html[data-theme="light"]) .sub-mogship .sub-cap-bar i.full { background: linear-gradient(90deg,#c8a24e,#e4c67e); box-shadow: 0 0 8px rgba(216,178,92,.45); }
+:where(html[data-theme="light"]) .craft-bw-bar i { background: linear-gradient(90deg,#c4a276,#8b5f30); }
+:where(html[data-theme="light"]) .craft-explore-drawer .craft-ingredients-title::before { background: linear-gradient(135deg,#916a3b,#815a2f); }
+:where(html[data-theme="light"]) .craft-hq-preview-bar span { background: linear-gradient(90deg,#c4a276,#8b5f30); }
+:where(html[data-theme="light"]) .craft-fill-start { background: linear-gradient(90deg,#c4a276,#8b5f30); }
+:where(html[data-theme="light"]) .craft-bar-track.is-full .craft-fill-quality { background: linear-gradient(90deg,#c8a24e,#e4c67e); box-shadow: 0 0 8px rgba(216,178,92,.45); }
+:where(html[data-theme="light"]) .craft-hq-preview.is-full .craft-hq-preview-bar span { background: linear-gradient(90deg,#c8a24e,#e4c67e); box-shadow: 0 0 8px rgba(216,178,92,.45); }
+:where(html[data-theme="light"]) .craft-prog-bar span { background: linear-gradient(90deg,#c4a276,#8b5f30); }
+:where(html[data-theme="light"]) .craft-gapbar>span { background: linear-gradient(90deg,#c4a276,#8b5f30); }
+:where(html[data-theme="light"]) .mav-row.is-now .mav-bar i { background: linear-gradient(90deg,#c4a276,#8b5f30); }
+:where(html[data-theme="light"]) .wl-fab-gem { background: linear-gradient(135deg,#916a3b,#815a2f); }
+:where(html[data-theme="light"]) .long-silk-line-short { background: linear-gradient(90deg,transparent,rgba(134,98,42,.9) 40%,transparent 40.3%,transparent 59.7%,rgba(134,98,42,.9) 60%,transparent); }

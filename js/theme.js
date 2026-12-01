@@ -42,11 +42,11 @@
     function mk(init) { return { x: Math.random() * W, y: Math.random() * H, r: 5 + Math.random() * 6, p: init ? Math.random() * 6.28 : -1.57, f: .010 + Math.random() * .012 }; }
     function star(x, y, r, a) {
       g.save(); g.translate(x, y);
-      g.strokeStyle = 'rgba(166,118,28,' + (a * .9) + ')'; g.lineWidth = 1.1;
+      g.strokeStyle = 'rgba(150,108,52,' + (a * .9) + ')'; g.lineWidth = 1.1;
       g.beginPath(); g.moveTo(-r, 0); g.lineTo(r, 0); g.moveTo(0, -r); g.lineTo(0, r); g.stroke();
       g.strokeStyle = 'rgba(255,255,255,' + a + ')'; g.lineWidth = .5; g.stroke();
       g.fillStyle = 'rgba(255,252,236,' + a + ')'; g.beginPath(); g.arc(0, 0, r * .2, 0, 7); g.fill();
-      g.strokeStyle = 'rgba(166,118,28,' + (a * .8) + ')'; g.lineWidth = .8; g.stroke(); g.restore();
+      g.strokeStyle = 'rgba(150,108,52,' + (a * .8) + ')'; g.lineWidth = .8; g.stroke(); g.restore();
     }
     function frame() {
       raf = 0; if (cur() !== 'light' || document.hidden) return;
@@ -74,7 +74,7 @@
     var can = false, reduce = false, hov = false;
     try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; hov = window.matchMedia('(hover: hover)').matches; } catch (e) {}
     function deep(v) { // 把 --acc 的粉彩 RGB 壓成同色相的深色（亮度 ×0.5）
-      var m = /^\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*$/.exec(v || ''); if (!m) return '166,118,28';
+      var m = /^\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*$/.exec(v || ''); if (!m) return '150,108,52';
       var r = m[1] / 255, g = m[2] / 255, b = m[3] / 255, mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, h = 0, sat = 0;
       if (mx !== mn) { var d = mx - mn; sat = l > .5 ? d / (2 - mx - mn) : d / (mx + mn); h = mx === r ? (g - b) / d + (g < b ? 6 : 0) : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h *= 60; }
       l *= .5; sat = Math.min(1, sat * .9);
@@ -122,8 +122,8 @@
         '<linearGradient id="lt-flow-a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9a22a" stop-opacity=".5"/><stop offset=".7" stop-color="#d9a22a" stop-opacity=".16"/><stop offset="1" stop-color="#d9a22a" stop-opacity="0"/></linearGradient>' +
         '<linearGradient id="lt-flow-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9c6508" stop-opacity=".95"/><stop offset=".45" stop-color="#c58a1c" stop-opacity=".6"/><stop offset="1" stop-color="#d9a22a" stop-opacity="0"/></linearGradient>' +
         '<linearGradient id="lt-flow-c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdf2" stop-opacity="1"/><stop offset=".6" stop-color="#fffdf2" stop-opacity=".55"/><stop offset="1" stop-color="#fffdf2" stop-opacity="0"/></linearGradient>' +
-        '<radialGradient id="lt-spark-a" cx=".5" cy=".5" r=".5"><stop offset="0.00" stop-color="#e9a82a" stop-opacity="0.620"/><stop offset="0.08" stop-color="#e9a82a" stop-opacity="0.601"/><stop offset="0.16" stop-color="#e9a82a" stop-opacity="0.546"/><stop offset="0.23" stop-color="#e9a82a" stop-opacity="0.466"/><stop offset="0.31" stop-color="#e9a82a" stop-opacity="0.371"/><stop offset="0.39" stop-color="#e9a82a" stop-opacity="0.276"/><stop offset="0.47" stop-color="#e9a82a" stop-opacity="0.189"/><stop offset="0.55" stop-color="#e9a82a" stop-opacity="0.118"/><stop offset="0.62" stop-color="#e9a82a" stop-opacity="0.063"/><stop offset="0.70" stop-color="#e9a82a" stop-opacity="0.025"/><stop offset="0.78" stop-color="#e9a82a" stop-opacity="0.000"/></radialGradient>' +
-        '<radialGradient id="lt-spark-b" cx=".5" cy=".5" r=".5"><stop offset="0.00" stop-color="#e39a14" stop-opacity="0.950"/><stop offset="0.07" stop-color="#e39a14" stop-opacity="0.917"/><stop offset="0.15" stop-color="#e39a14" stop-opacity="0.825"/><stop offset="0.22" stop-color="#e39a14" stop-opacity="0.691"/><stop offset="0.30" stop-color="#e39a14" stop-opacity="0.538"/><stop offset="0.37" stop-color="#e39a14" stop-opacity="0.387"/><stop offset="0.44" stop-color="#e39a14" stop-opacity="0.256"/><stop offset="0.52" stop-color="#e39a14" stop-opacity="0.153"/><stop offset="0.59" stop-color="#e39a14" stop-opacity="0.079"/><stop offset="0.67" stop-color="#e39a14" stop-opacity="0.030"/><stop offset="0.74" stop-color="#e39a14" stop-opacity="0.000"/></radialGradient>' +
+        '<radialGradient id="lt-spark-a" cx=".5" cy=".5" r=".5"><stop offset="0.00" stop-color="#d8b25c" stop-opacity="0.460"/><stop offset="0.08" stop-color="#d8b25c" stop-opacity="0.446"/><stop offset="0.16" stop-color="#d8b25c" stop-opacity="0.405"/><stop offset="0.23" stop-color="#d8b25c" stop-opacity="0.345"/><stop offset="0.31" stop-color="#d8b25c" stop-opacity="0.275"/><stop offset="0.39" stop-color="#d8b25c" stop-opacity="0.205"/><stop offset="0.47" stop-color="#d8b25c" stop-opacity="0.140"/><stop offset="0.55" stop-color="#d8b25c" stop-opacity="0.087"/><stop offset="0.62" stop-color="#d8b25c" stop-opacity="0.047"/><stop offset="0.70" stop-color="#d8b25c" stop-opacity="0.019"/><stop offset="0.78" stop-color="#d8b25c" stop-opacity="0.000"/></radialGradient>' +
+        '<radialGradient id="lt-spark-b" cx=".5" cy=".5" r=".5"><stop offset="0.00" stop-color="#d0a850" stop-opacity="0.620"/><stop offset="0.07" stop-color="#d0a850" stop-opacity="0.600"/><stop offset="0.15" stop-color="#d0a850" stop-opacity="0.542"/><stop offset="0.22" stop-color="#d0a850" stop-opacity="0.458"/><stop offset="0.30" stop-color="#d0a850" stop-opacity="0.361"/><stop offset="0.37" stop-color="#d0a850" stop-opacity="0.264"/><stop offset="0.44" stop-color="#d0a850" stop-opacity="0.178"/><stop offset="0.52" stop-color="#d0a850" stop-opacity="0.108"/><stop offset="0.59" stop-color="#d0a850" stop-opacity="0.057"/><stop offset="0.67" stop-color="#d0a850" stop-opacity="0.022"/><stop offset="0.74" stop-color="#d0a850" stop-opacity="0.000"/></radialGradient>' +
         '<radialGradient id="lt-spark-c" cx=".5" cy=".5" r=".5"><stop offset="0.00" stop-color="#fffbe8" stop-opacity="1.000"/><stop offset="0.07" stop-color="#fffbe8" stop-opacity="0.972"/><stop offset="0.14" stop-color="#fffbe8" stop-opacity="0.893"/><stop offset="0.22" stop-color="#fffbe8" stop-opacity="0.775"/><stop offset="0.29" stop-color="#fffbe8" stop-opacity="0.632"/><stop offset="0.36" stop-color="#fffbe8" stop-opacity="0.484"/><stop offset="0.43" stop-color="#fffbe8" stop-opacity="0.343"/><stop offset="0.50" stop-color="#fffbe8" stop-opacity="0.222"/><stop offset="0.58" stop-color="#fffbe8" stop-opacity="0.124"/><stop offset="0.65" stop-color="#fffbe8" stop-opacity="0.051"/><stop offset="0.72" stop-color="#fffbe8" stop-opacity="0.000"/></radialGradient>' +
         '</defs></svg>';
       document.body.appendChild(d);
