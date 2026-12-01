@@ -1,5 +1,5 @@
 /* ═══ 手寫補充：變數、背景、切換鈕 ═══ */
-:root { --c-grn: #6ec266; --c-red: #f87171; --c-nq: #8fb3ff; --c-nq-a: rgba(143,179,255,.5); --c-hq: #fcf6ba; --c-band: rgba(197,160,89,.55); --c-avg: rgba(255,255,255,.7); }
+:root { --c-grn: #4ade80; --c-red: #f87171; --c-nq: #8fb3ff; --c-nq-a: rgba(143,179,255,.5); --c-hq: #fcf6ba; --c-band: rgba(197,160,89,.55); --c-avg: rgba(255,255,255,.7); }
 :root:where([data-theme="light"]) {
   color-scheme: light;
   --gold: #7e5932;
@@ -9,10 +9,10 @@
   --tb: rgba(126,89,50,.3);
   --dim: #6b5f50;
   --main: #3a3128;
-  --c-grn: #366132;
+  --c-grn: #0a7d22;
   --c-red: #b03a2f;
-  --c-nq: #4a679d;
-  --c-nq-a: rgba(74,103,157,.4);
+  --c-nq: #2f5fb8;
+  --c-nq-a: rgba(47,95,184,.4);
   --c-hq: #a26622;
   --c-band: rgba(126,89,50,.45);
   --c-avg: rgba(58,49,40,.6);
@@ -253,3 +253,109 @@ html:where([data-theme="light"])[data-nav-mode="top"] .nav-sub-sep { background:
 :where(html[data-theme="light"]) .mav-row.is-now .mav-bar i { background: linear-gradient(90deg,#c4a276,#8b5f30); }
 :where(html[data-theme="light"]) .wl-fab-gem { background: linear-gradient(135deg,#916a3b,#815a2f); }
 :where(html[data-theme="light"]) .long-silk-line-short { background: linear-gradient(90deg,transparent,rgba(134,98,42,.9) 40%,transparent 40.3%,transparent 59.7%,rgba(134,98,42,.9) 60%,transparent); }
+
+/* ⑧ 按鈕的「可操作感」（淺色版）
+      深色版靠「色相」區分：一般文字是中性白灰，按鈕是金色字＋金色邊框。淺色版文字與按鈕同為棕色，色相線索消失，
+      只剩對比約 1.5 的淡邊框，所以改用「凸起＝可以按」的形狀線索：上亮下深的緞面漸層、邊框加深到約 3:1、頂緣奶白高光、底部淡影。
+      選中、危險、更換配方等有自己樣式的狀態已用 :not() 排除，不會被覆蓋。 */
+html[data-theme="light"] .market-history-btn:not(.active):not(:disabled),
+html[data-theme="light"] .craft-job-filter-btn:not(.active):not(:disabled),
+html[data-theme="light"] .craft-copy-btn:not([data-switch-recipe]):not(:disabled),
+html[data-theme="light"] .wl-btn:not(.danger):not(.ghost):not(:disabled),
+html[data-theme="light"] .sub-owned-mini-btn:not(:disabled),
+html[data-theme="light"] .sub-mode-btn:not(.active):not(:disabled),
+html[data-theme="light"] .sub-view-btn:not(:disabled),
+html[data-theme="light"] .craft-solve-nav-btn:not(:disabled),
+html[data-theme="light"] .market-settings-btn:not(:disabled),
+html[data-theme="light"] .market-token-gear:not(.is-active):not(:disabled),
+html[data-theme="light"] .cw-scope-btn:not(.on):not(:disabled),
+html[data-theme="light"] .craft-mat-showmore:not(:disabled),
+html[data-theme="light"] .ml-mv:not(:disabled),
+html[data-theme="light"] .market-token-more:not(:disabled),
+html[data-theme="light"] .cw-dd-f:not(.on):not(:disabled),
+html[data-theme="light"] .craft-bw-copy:not(:disabled),
+html[data-theme="light"] .craft-mat-quickadd:not(:disabled),
+html[data-theme="light"] .craft-mat-collapse-here:not(:disabled),
+html[data-theme="light"] .craft-hq-all:not(.on):not(:disabled),
+html[data-theme="light"] .craft-batch-morebtn:not(:disabled),
+html[data-theme="light"] .ar-add:not(:disabled),
+html[data-theme="light"] .is-sel-common:not(:disabled),
+html[data-theme="light"] .is-sel-all:not(:disabled),
+html[data-theme="light"] .is-sel-none:not(:disabled),
+html[data-theme="light"] .is-add-cond:not(:disabled),
+html[data-theme="light"] .ml-expand-btn:not(:disabled),
+html[data-theme="light"] .ob-more:not(:disabled),
+html[data-theme="light"] .mk-back-btn:not(:disabled),
+html[data-theme="light"] .mk-recent-btn:not(:disabled),
+html[data-theme="light"] .mk-npc-open:not(:disabled) {
+  background: linear-gradient(180deg, rgba(255,251,240,.78), rgba(222,198,158,.42));
+  border-color: rgba(124,86,40,.72);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.8), 0 2px 4px rgba(80,55,18,.14);
+}
+html[data-theme="light"] .market-history-btn:not(.active):not(:disabled):hover,
+html[data-theme="light"] .craft-job-filter-btn:not(.active):not(:disabled):hover,
+html[data-theme="light"] .craft-copy-btn:not([data-switch-recipe]):not(:disabled):hover,
+html[data-theme="light"] .wl-btn:not(.danger):not(.ghost):not(:disabled):hover,
+html[data-theme="light"] .sub-owned-mini-btn:not(:disabled):hover,
+html[data-theme="light"] .sub-mode-btn:not(.active):not(:disabled):hover,
+html[data-theme="light"] .sub-view-btn:not(:disabled):hover,
+html[data-theme="light"] .craft-solve-nav-btn:not(:disabled):hover,
+html[data-theme="light"] .market-settings-btn:not(:disabled):hover,
+html[data-theme="light"] .market-token-gear:not(.is-active):not(:disabled):hover,
+html[data-theme="light"] .cw-scope-btn:not(.on):not(:disabled):hover,
+html[data-theme="light"] .craft-mat-showmore:not(:disabled):hover,
+html[data-theme="light"] .ml-mv:not(:disabled):hover,
+html[data-theme="light"] .market-token-more:not(:disabled):hover,
+html[data-theme="light"] .cw-dd-f:not(.on):not(:disabled):hover,
+html[data-theme="light"] .craft-bw-copy:not(:disabled):hover,
+html[data-theme="light"] .craft-mat-quickadd:not(:disabled):hover,
+html[data-theme="light"] .craft-mat-collapse-here:not(:disabled):hover,
+html[data-theme="light"] .craft-hq-all:not(.on):not(:disabled):hover,
+html[data-theme="light"] .craft-batch-morebtn:not(:disabled):hover,
+html[data-theme="light"] .ar-add:not(:disabled):hover,
+html[data-theme="light"] .is-sel-common:not(:disabled):hover,
+html[data-theme="light"] .is-sel-all:not(:disabled):hover,
+html[data-theme="light"] .is-sel-none:not(:disabled):hover,
+html[data-theme="light"] .is-add-cond:not(:disabled):hover,
+html[data-theme="light"] .ml-expand-btn:not(:disabled):hover,
+html[data-theme="light"] .ob-more:not(:disabled):hover,
+html[data-theme="light"] .mk-back-btn:not(:disabled):hover,
+html[data-theme="light"] .mk-recent-btn:not(:disabled):hover,
+html[data-theme="light"] .mk-npc-open:not(:disabled):hover {
+  background: linear-gradient(180deg, rgba(255,251,240,.92), rgba(230,206,164,.68));
+  border-color: rgba(124,86,40,.9);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 0 12px rgba(216,178,92,.35), 0 2px 5px rgba(80,55,18,.16);
+}
+/* 寬長條（展開、技能列）：同一語言但高光與落差減弱，避免一大片發白 */
+html[data-theme="light"] .market-fold-btn:not(:disabled),
+html[data-theme="light"] .craft-m-skill-btn:not(:disabled) {
+  background: linear-gradient(180deg, rgba(255,251,240,.4), rgba(222,198,158,.3));
+  border-color: rgba(124,86,40,.62);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 1px 3px rgba(80,55,18,.1);
+}
+html[data-theme="light"] .market-fold-btn:not(:disabled):hover,
+html[data-theme="light"] .craft-m-skill-btn:not(:disabled):hover {
+  background: linear-gradient(180deg, rgba(255,251,240,.6), rgba(230,206,164,.5));
+  border-color: rgba(124,86,40,.72);
+}
+
+/* 警示／未設定：深色版是橘色提示，淺色版原本被棕色吃掉。用深琥珀字＋淡琥珀底，與一般按鈕區分 */
+html[data-theme="light"] .mss-empty { color: #8a5410; }
+html[data-theme="light"] .market-settings-btn.is-unset {
+  background: linear-gradient(180deg, rgba(255,248,228,.95), rgba(232,184,96,.42));
+  border-color: rgba(184,118,34,.65);
+}
+
+/* 頁籤：深色版選中是奶白字、未選中是灰字，落差很大；淺色版兩者原本幾乎同為棕色 */
+html[data-theme="light"] .craft-tab-btn:not(.active) { color: #8c7a63; font-weight: 500; }
+html[data-theme="light"] .craft-tab-btn.active { color: #3a2a16; font-weight: 700; }
+
+/* 漲跌／狀態藥丸：深色系文字缺少亮度優勢，所以加「淡色底＋同色邊框＋加粗」補回份量 */
+html[data-theme="light"] .market-sig-chip.up   { color: #b3261e; background: rgba(179,38,30,.13); border: 1px solid rgba(179,38,30,.5); font-weight: 700; }
+html[data-theme="light"] .market-sig-chip.down { color: #0a7d22; background: rgba(10,125,34,.13); border: 1px solid rgba(10,125,34,.5); font-weight: 700; }
+
+/* ⑨ 供應鏈光點 V4：外圈柔散（可見範圍 ±16×±28px，與深色版同為縱橫約 1.9:1 的上下拉長形，並含約 30% 淺底補償；以可見亮度差量測校準）＋中間較深的琥珀襯底＋清晰的奶白小菱形。
+      舊版衰減太快、奶白亮點放在奶白底上沒有襯托，所以「亮不起來」。 */
+:where(html[data-theme="light"]) .cyc-spark-outer { fill: url(#lt-spark-a); opacity: .95; transform: scale(2.6, 2.2); filter: blur(3px) drop-shadow(0 0 5px rgba(216,178,92,.5)); }
+:where(html[data-theme="light"]) .cyc-spark-mid   { fill: url(#lt-spark-b); opacity: 1;   transform: scale(1.15, 1.05); filter: blur(1px); }
+:where(html[data-theme="light"]) .cyc-spark-core  { fill: #fffdf6;          opacity: 1;   transform: scale(1.2, 1.05); filter: blur(.4px) drop-shadow(0 0 2.5px rgba(255,250,228,1)); }
