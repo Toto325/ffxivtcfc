@@ -263,7 +263,6 @@ html[data-theme="light"] .craft-job-filter-btn:not(.active):not(:disabled),
 html[data-theme="light"] .craft-copy-btn:not([data-switch-recipe]):not(:disabled),
 html[data-theme="light"] .wl-btn:not(.danger):not(.ghost):not(:disabled),
 html[data-theme="light"] .sub-owned-mini-btn:not(:disabled),
-html[data-theme="light"] .sub-mode-btn:not(.active):not(:disabled),
 html[data-theme="light"] .sub-view-btn:not(:disabled),
 html[data-theme="light"] .craft-solve-nav-btn:not(:disabled),
 html[data-theme="light"] .market-settings-btn:not(:disabled),
@@ -297,7 +296,6 @@ html[data-theme="light"] .craft-job-filter-btn:not(.active):not(:disabled):hover
 html[data-theme="light"] .craft-copy-btn:not([data-switch-recipe]):not(:disabled):hover,
 html[data-theme="light"] .wl-btn:not(.danger):not(.ghost):not(:disabled):hover,
 html[data-theme="light"] .sub-owned-mini-btn:not(:disabled):hover,
-html[data-theme="light"] .sub-mode-btn:not(.active):not(:disabled):hover,
 html[data-theme="light"] .sub-view-btn:not(:disabled):hover,
 html[data-theme="light"] .craft-solve-nav-btn:not(:disabled):hover,
 html[data-theme="light"] .market-settings-btn:not(:disabled):hover,
@@ -379,11 +377,8 @@ html[data-theme="light"] .wl-chip.on,
 html[data-theme="light"] .ld-chip.active,
 html[data-theme="light"] .map-modal-tab.active,
 html[data-theme="light"] .market-history-btn.active,
-html[data-theme="light"] .sub-mode-btn.active,
 html[data-theme="light"] .craft-hq-all.on,
-html[data-theme="light"] .market-token-gear.is-active,
-html[data-theme="light"] .craft-explore-tab.active,
-html[data-theme="light"] .craft-batchview-tab.active {
+html[data-theme="light"] .market-token-gear.is-active {
   background: linear-gradient(180deg, #916a3b, #7c562c);
   border-color: #6b4a1e;
   color: #fffaf0;
@@ -403,8 +398,20 @@ html[data-theme="light"] .craft-toggle {
 
 /* ⑪ 供應鏈的線與箭頭：深色版是「金棕→淡香檳」的發光細線，光點與線同色系，看起來是同一道光在流動。
       淺色版沿用的是同一組漸層，終點端是淡香檳色畫在奶白底上幾乎消失，箭頭又是深棕色，三者對不上。
-      這裡只在淺色版覆寫漸層色標：起點淡蜜棕 → 終點深蜜棕（保留深色版「由淡到濃、指向終點」的方向感），並改用蜂蜜色柔光。 */
-:where(html[data-theme="light"]) [id^="mscg"] stop:first-child { stop-color: #c9a45e; stop-opacity: .55; }
-:where(html[data-theme="light"]) [id^="mscg"] stop:last-child  { stop-color: #a2742c; stop-opacity: .95; }
+      這裡只在淺色版覆寫漸層色標：起點淡蜂蜜 → 終點深蜂蜜，色相與光點同為約 40～42°（線與光點同色系，光點才會像「線上亮起的光」而不是貼在深色繩子上的亮珠）；保留「由淡到濃、指向終點」的方向感。 */
+:where(html[data-theme="light"]) [id^="mscg"] stop:first-child { stop-color: #deb864; stop-opacity: .7; }
+:where(html[data-theme="light"]) [id^="mscg"] stop:last-child  { stop-color: #b2842e; stop-opacity: .95; }
 :where(html[data-theme="light"]) .cyc-arc-line { opacity: .95; filter: drop-shadow(0 0 3px rgba(216,178,92,.5)); }
-:where(html[data-theme="light"]) .cyc-arc-tip  { stroke: #a2742c; }
+:where(html[data-theme="light"]) .cyc-arc-tip  { stroke: #b2842e; }
+
+/* ⑫ 頁籤（路線搜尋／配裝反查、探索頁籤、批次檢視頁籤）：它們是「切換整個檢視」的頁籤，不是按鈕，
+      所以回到底線式設計，並與市場頁分頁一致：選中＝深咖啡粗體＋底線，未選中＝淺灰棕。 */
+html[data-theme="light"] .sub-mogship .sub-mode-btn:not(.active),
+html[data-theme="light"] .craft-explore-tab:not(.active),
+html[data-theme="light"] .craft-batchview-tab:not(.active) { color: #8c7a63; font-weight: 500; }
+html[data-theme="light"] .sub-mogship .sub-mode-btn.active,
+html[data-theme="light"] .craft-explore-tab.active,
+html[data-theme="light"] .craft-batchview-tab.active { color: #3a2a16; font-weight: 700; }
+html[data-theme="light"] .sub-mogship .sub-mode-btn,
+html[data-theme="light"] .craft-explore-tab,
+html[data-theme="light"] .craft-batchview-tab { box-shadow: none; background: none; border-radius: 0; }  /* 舊規則殘留的方框陰影：頁籤不該有 */
