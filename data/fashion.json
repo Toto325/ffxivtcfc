@@ -4,6 +4,17 @@
     {
       "author": "CHCOOBOO",
       "uid": "chcooboo",
+      "floor": 402,
+      "segments": [
+        {
+          "type": "text",
+          "value": "本週（12/4）時尚品鑑簡單80分攻略如下\n\n武器染色：魔花綠（モルボルグリーン、Morbol Green），繁中要解北部森林鳥人族（可交易）\n\n頭＋手染色：鮮血紅（ブラッドレッド、Blood Red），三主城雜貨商\n\n上衣染色：煤煙黑（スートブラック、Soot Black），繁中要解北部森林鳥人族（可交易）\n\n褲子染色：素雪白（スノウホワイト、Snow White），繁中要解北部森林鳥人族（可交易）\n\n計分方式請參考https://forum.gamer.com.tw/Co.php?bsn=17608&sn=123986\n\n參考攻略https://arisagamearisa.com/ff14/fashionreport462#index_id4"
+        }
+      ]
+    },
+    {
+      "author": "CHCOOBOO",
+      "uid": "chcooboo",
       "floor": 394,
       "segments": [
         {
@@ -20,17 +31,6 @@
         {
           "type": "text",
           "value": "本週（11/20）時尚品鑑簡單80分攻略如下\n\n項鍊：榍石項環（スフェーンチョーカー、Sphene Choker），砂都珠寶店購入\n\n手＋褲染色：木炭灰（チャコールグレイ、Charcoal Grey），三主城雜貨商\n\n計分方式請參考https://forum.gamer.com.tw/Co.php?bsn=17608&sn=123986\n\n參考攻略https://twitter.com/396Zack/status/2123717975375278394"
-        }
-      ]
-    },
-    {
-      "author": "CHCOOBOO",
-      "uid": "chcooboo",
-      "floor": 391,
-      "segments": [
-        {
-          "type": "text",
-          "value": "本週（11/13）時尚品鑑簡單80分攻略如下\n\n褲子：草布軟甲褲（トラウザー、Hempen Trousers），三主城防具商人（戰鬥菁英10級）\n\n鞋子：硬革戰靴（カリガ、Hard Leather Caligae），三主城防具商人（戰鬥菁英12級）\n\n計分方式請參考https://forum.gamer.com.tw/Co.php?bsn=17608&sn=123986\n\n參考攻略https://twitter.com/396Zack/status/2121151279145890117"
         }
       ]
     }
