@@ -1,7 +1,7 @@
 const {JSDOM}=require('jsdom');const fs=require('fs');const P=__dirname+'/../js/';
 function boot(hash){
   const dom=new JSDOM('<!doctype html><body><section id="macro" class="scene active"><div id="macro-root"></div></section></body>',{url:'http://localhost/index.html'+(hash||''),runScripts:'outside-only',pretendToBeVisual:true});
-  const w=dom.window;w.confirm=()=>true;w.alert=m=>{w.__alerts=(w.__alerts||[]).concat(m)};
+  const w=dom.window;w.confirm=()=>{throw new Error('native confirm used')};w.alert=m=>{throw new Error('native alert used: '+m)};
   w.matchMedia=()=>({matches:true});
   w.HTMLElement.prototype.scrollIntoView=function(){};
   const errs=[];w.addEventListener('error',e=>errs.push(e.message));
@@ -79,7 +79,7 @@ w.__macroTool.setLines(many);w.__macroTool.onAct('mode',d.querySelector('.mx-tab
 w.eval('1');// force rerender via undo noop
 click(d.querySelector('[data-act="g-merror"]'));
 ok(d.querySelectorAll('.mx-pg').length===2,'two pages when >15 lines');
-ok(d.querySelectorAll('[data-act="copy"]').length===2,'two copy buttons');
+ok(d.querySelectorAll('.mx-side-ft [data-act="copy"]').length===2,'two copy buttons');
 // library + share
 click(d.querySelector('[data-act="lib"]'));
 ok(!!d.querySelector('#mx-pop [data-act="lib-save"]'),'library popover');

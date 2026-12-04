@@ -123,11 +123,6 @@
    · 取消 v2 加在 .mt-sec 上的四角短線（舊版殘留的簡陋角框）。
    · 面板統一寬度、圓角與間距；標題前的 ▸ 改成小菱形（與整站分隔線的菱形珠點同一語彙）。 */
 .mt-sec::after { content: none; }
-.macro-root-frame > .mt-sec { width: 100%; box-sizing: border-box; border-radius: 10px; margin-bottom: 0; }
-.macro-root-frame > .mt-sec:not(.mt-warn-sec) { margin-top: 18px; }
-.macro-root-frame > .mt-global-bar + .mt-sec { margin-top: 0; }
-.macro-root-frame > .mt-warn-sec { margin-top: 14px; }
-.macro-root-frame > .mt-sec:last-child { margin-top: 30px; }          /* 常用指令代名詞：獨立的參考區，與上面三塊隔開一點 */
 .mt-sec-lbl::before {
   content: ""; display: inline-block; width: 5px; height: 5px; margin-right: 10px; position: relative; top: -1px;
   background: currentColor; transform: rotate(45deg); opacity: .85;

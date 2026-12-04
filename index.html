@@ -45,7 +45,7 @@
 <link rel="stylesheet" href="css/base.css?v=13">
 <link rel="stylesheet" href="css/page-content.css?v=24">
 <link rel="stylesheet" href="css/page-sub-air.css?v=16">
-<link rel="stylesheet" href="css/page-macro.css?v=13">
+<link rel="stylesheet" href="css/page-macro.css?v=15">
 <link rel="stylesheet" href="css/page-craft.css?v=14">
 <link rel="stylesheet" href="css/page-market.css?v=17">
 <link rel="stylesheet" href="css/page-market-watchlist.css?v=13">
@@ -215,7 +215,7 @@
     </div></div>
   </section>
   <section id="macro" class="scene">
-    <div class="noble-outer-frame tool-outer macro-outer"><span class="cr-medal cr-ic" aria-hidden="true"><i class="ph ph-gear-six"></i></span><div class="noble-inner-frame macro-root-frame" id="macro-root"></div></div>
+    <div class="noble-outer-frame tool-outer macro-outer"><span class="cr-medal cr-ic" aria-hidden="true"><i class="ph ph-gear-six"></i></span><div class="noble-inner-frame tool-layout" id="macro-root"></div></div>
   </section>
 </main>
 <!-- 載入順序有相依性，請勿任意調換：
@@ -225,7 +225,7 @@
      4) app.js                  定義全站共用的 app 物件骨架（必須先於下面兩個面板載入，
                                  因為它們啟動時就會對 app 物件賦值）
      5) sub-panel.js / air-panel.js  潛水艇／飛空艇 UI 面板，掛在 app 物件上
-     6) macro-tool.js           巨集工具，獨立運作，不依賴 app 物件
+     6) macro-engine.js → macro-meta.js → macro-parse.js → macro-tool.js   巨集工具（引擎、區域與標籤資料、貼上解析、介面；依序載入），獨立運作，不依賴 app 物件
      7) nav.js                  左側/頂部選單切換，完全獨立 -->
 <script src="js/theme.js?v=5"></script>
 <script src="js/items.js"></script>
@@ -243,7 +243,10 @@
 <script src="js/lunar-ui.js"></script>
 <script src="js/market-watchlist.js"></script>
 <script src="js/market-panel.js?v=10"></script>
-<script src="js/macro-tool.js"></script>
+<script src="js/macro-engine.js?v=1"></script>
+<script src="js/macro-meta.js?v=1"></script>
+<script src="js/macro-parse.js?v=2"></script>
+<script src="js/macro-tool.js?v=15"></script>
 <script src="js/nav.js?v=13"></script>
 <script src="js/nav-royal.js?v=18"></script>
 <script src="js/content-royal-v2.js?v=2"></script>

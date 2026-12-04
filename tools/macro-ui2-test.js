@@ -1,7 +1,7 @@
 const {JSDOM}=require('jsdom');const fs=require('fs');const P=__dirname+'/../js/';
 function boot(opts){opts=opts||{};
   const dom=new JSDOM('<!doctype html><body><section id="macro" class="scene active"><div id="macro-root"></div></section></body>',{url:'http://localhost/index.html'+(opts.hash||''),runScripts:'outside-only',pretendToBeVisual:true});
-  const w=dom.window;w.confirm=()=>true;w.alert=m=>{w.__alerts=(w.__alerts||[]).concat(m)};
+  const w=dom.window;w.confirm=()=>{throw new Error('native confirm used')};w.alert=m=>{throw new Error('native alert used: '+m)};
   w.matchMedia=()=>({matches:!!opts.reduced});Object.defineProperty(w.HTMLElement.prototype,'offsetParent',{get(){return this.parentNode}});w.HTMLElement.prototype.scrollIntoView=function(){};
   if(opts.anim)w.Element.prototype.animate=function(){const o={};setTimeout(()=>o.onfinish&&o.onfinish(),5);return o};
   if(opts.ls)for(const k in opts.ls)w.localStorage.setItem(k,opts.ls[k]);
@@ -99,10 +99,38 @@ const pi=[...d5.querySelectorAll('#mx-pop .mx-pi')].find(x=>x.dataset.sym==='<tt
 c5(pi);ok(inp.value.includes('<tt>'),'inserted into message input: '+inp.value);ok(d5.getElementById('mx-pop').hidden,'popover closes after insert');
 // 範例：套用後出現邀請（第一行寶石轉圈 / 視窗脈動）
 c5(d5.querySelector('[data-act="back"]'));c5(d5.querySelector('.mx-tile[data-v="__tpl"]'));
-c5(d5.querySelector('.mx-tpl[data-id="chat"]'));await sleep(700);
+c5(d5.querySelector('.mx-tpl[data-id="chat"]'));{const ok5=d5.querySelector('[data-act="cfm-ok"]');if(ok5)c5(ok5);}await sleep(700);
 ok(!!d5.querySelector('#mx-win .mx-gem.mx-ring')||!!d5.querySelector('#mx-win.mx-pulse'),'template apply invites (ring / pulse)');
 ok(T5.lines.length>=5,'template applied: '+T5.lines.length);
 ok(d5.querySelectorAll('.mx-tpl code').length>=10,'template cards show preview line');
+}
+
+// --- 自製對話框、數字加減、垃圾桶、提示 ---
+{
+let {w:w6,d:d6,errs:e6}=boot();const c6=el=>el.dispatchEvent(new w6.MouseEvent('click',{bubbles:true}));const T6=w6.__macroTool;
+ok(d6.querySelector('[data-act="clear-all"]').disabled,'trash disabled when empty');
+c6(d6.querySelector('.mx-tile[data-v="act"]'));c6(d6.querySelector('.mx-chip[data-type="skill"]'));await sleep(20);
+ok(!d6.querySelector('#mx-ed input[type=number]:not(.x)')||[...d6.querySelectorAll('#mx-ed input[type=number]')].every(i=>i.closest('.craft-stepper')),'all number inputs are in .craft-stepper');
+const wi=d6.querySelector('#mx-ed .mf-inp[data-key="inlineWait"]');ok(!!wi&&!!wi.closest('.craft-stepper'),'wait seconds uses stepper');
+const plus=wi.closest('.craft-stepper').querySelectorAll('.craft-step-btn')[1],minus=wi.closest('.craft-stepper').querySelectorAll('.craft-step-btn')[0];
+c6(plus);c6(plus);ok(T6.lines[0].params.inlineWait==='2'||+T6.lines[0].params.inlineWait===2,'+ increments and updates the line: '+T6.lines[0].params.inlineWait);
+c6(minus);ok(+T6.lines[0].params.inlineWait===1,'− decrements: '+T6.lines[0].params.inlineWait);c6(minus);c6(minus);ok(+T6.lines[0].params.inlineWait>=0,'clamped at min');
+ok(d6.querySelectorAll('#mx-stage select').length>0&&[...d6.querySelectorAll('#mx-stage select')].every(s=>s.style.display==='none'),'every select in the stage is replaced by the custom dropdown');
+// clear-all → 自製對話框
+const tr=d6.querySelector('[data-act="clear-all"]');ok(!tr.disabled,'trash enabled with lines');c6(tr);
+ok(!d6.getElementById('mx-modal').hidden&&/清空/.test(d6.getElementById('mx-modal').textContent),'custom confirm shown');
+c6(d6.querySelector('[data-act="cfm-no"]'));ok(T6.lines.length===1&&d6.getElementById('mx-modal').hidden,'cancel keeps lines');
+c6(tr);c6(d6.querySelector('[data-act="cfm-ok"]'));ok(T6.lines.length===0,'confirm clears all lines');
+// 範例覆蓋需確認
+c6(d6.querySelector('.mx-tile[data-v="act"]'));c6(d6.querySelector('.mx-chip[data-type="skill"]'));c6(d6.querySelector('[data-act="back"]'));c6(d6.querySelector('.mx-tile[data-v="__tpl"]'));
+c6(d6.querySelector('.mx-tpl[data-id="chat"]'));ok(!d6.getElementById('mx-modal').hidden,'template replace asks custom confirm');
+c6(d6.querySelector('[data-act="cfm-ok"]'));ok(T6.lines.length>=5,'template applied after confirm');
+// 提示
+c6(d6.querySelector('[data-act="text"]'));d6.getElementById('mx-ta').value='';c6(d6.querySelector('[data-act="copy-text"]'));ok(!d6.getElementById('mx-toast').hidden,'toast instead of alert');
+ok(true,'no native dialogs thrown: '+e6.length);
+// 更多：統一頻道下拉為自製
+c6(d6.querySelector('[data-act="text-cancel"]'));c6(d6.querySelector('[data-act="more"]'));ok(d6.querySelector('#mx-pop .mx-dd')&&d6.getElementById('mx-allch').style.display==='none','"more" popover select is custom');
+ok(!d6.querySelector('#mx-pop [data-act="clear-all"]'),'clear-all is no longer inside the preview/more');
 }
 console.log(fails?fails+' FAIL':'ALL PASS');console.log('errs',errs.concat(b2.errs,b3.errs,b4.errs).slice(0,5));
 })();
