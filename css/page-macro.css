@@ -372,3 +372,80 @@ input[type="number"].mf-inp{flex:0 0 auto;min-width:72px;width:84px}
   .mx-gem.mx-ring::after,.mx-rr rect,.mx-win.mx-pulse{animation:none}
   .mx-chip,.mx-tpl,.mx-row,.mx-gem{transition:none}
 }
+
+/* ═══════════════════════════════════════════════════════════════
+   v16 修正區塊（巨集頁檢查後新增；放在檔尾以覆蓋前面同權重的規則）
+   ═══════════════════════════════════════════════════════════════ */
+
+/* 1. 圖示按鈕置中。
+   全域按鈕規則給了 padding:4px 12px，30px／24px 的小方鈕被內距擠到只剩幾 px 內容寬，圖示因此偏右。
+   這裡指定的按鈕一律歸零內距並用 flex 置中。（以後新增純圖示的小按鈕，也要加進這一條。） */
+#macro-root :is(.mx-tools button,.mx-act button,.mx-lib-i button,.is-del-cond,.ar-del,.ccd-del){padding:0;display:inline-flex;align-items:center;justify-content:center;line-height:1}
+#macro-root :is(.mx-tools button,.mx-act button) i{display:block;line-height:1}
+.mx-tools button:focus-visible,.mx-act button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+
+/* 2. 搜尋列「框中框」：全站 content-royal-v2.css 會給聚焦中的輸入框銀藍色光暈，疊在搜尋列自己的金色外框裡。
+   外框已經負責顯示聚焦狀態，裡面的輸入框不再重複畫。 */
+#macro-root .mx-search input[type="text"],#macro-root .mx-search input[type="text"]:focus{padding:0;box-shadow:none;border:0;background:transparent;outline:0}
+
+/* 3. 行與行之間的「插入點」。
+   原本高度 2px、滑過時變 10px：滑鼠一靠近，下面所有行都會被推開 8px（版面跳動），而且整條都能點，
+   稍微點歪（沒點到文字、點到縫）就會被當成「插入」而離開編輯畫面。
+   現在：縫本身高度為 0、不再推動版面；只有最左邊的行號區上下各 5px 才是插入熱區，滑過時才出現金線與「＋」，
+   點行的文字或其他位置一律是選取該行。 */
+.mx-gap{height:0;margin:0;z-index:2}
+.mx-gap:hover{height:0}
+.mx-gap::before{content:"";position:absolute;left:0;top:-5px;width:40px;height:10px}
+.mx-gap u{left:40px;right:10px;top:-1px;height:2px;pointer-events:none}
+.mx-gap:hover u,.mx-gap.on u{top:-1px;height:2px;background:var(--gold)}
+.mx-gap::after{content:"+";position:absolute;left:12px;top:-8px;width:16px;height:16px;border-radius:50%;background:var(--gold-deep);border:1px solid var(--gold);
+  color:var(--gold-bright);font:700 14px/14px "Courier New",monospace;text-align:center;opacity:0;pointer-events:none;transition:opacity .15s}
+.mx-gap:hover::after,.mx-gap.on::after{opacity:1}
+
+/* 4. 按了「加入第 N 行」或「插入」之後，右側要有「正在等你選指令」的回饋。 */
+.mx-empty.pending{background:rgba(197,160,89,.1);box-shadow:inset 0 0 0 1px rgba(197,160,89,.55);color:var(--gold-bright);animation:mx-pend 1.8s ease-in-out infinite}
+.mx-empty.pending .mx-gem{border-right-color:var(--gold)}
+@keyframes mx-pend{0%,100%{background:rgba(197,160,89,.07)}50%{background:rgba(197,160,89,.17)}}
+@media (prefers-reduced-motion:reduce){.mx-empty.pending{animation:none}}
+
+/* 5. 觸控裝置（沒有滑鼠 hover）：
+   - 行間插入點太小，改用每行工具列裡的「在下面插入」按鈕
+   - 觸控目標放大（原本 24～30px）
+   - 平板（版面不是手機式）原本的行工具列只在 hover 時才出現，觸控根本看不到；改成「選取中的那一行」固定顯示 */
+@media (hover:none){
+  .mx-gap{display:none}
+  .mx-tools button{width:40px;height:40px}
+  .mx-act button{width:34px;height:34px;font-size:16px}
+  .mx-lib-i button{width:36px;height:36px}
+  .mx-tg{height:34px;padding:0 12px}
+  .mx-row{min-height:44px}
+  #macro-root:not(.mx-sm) .mx-row .mx-act{display:none}
+  #macro-root:not(.mx-sm) .mx-row.sel .mx-act{display:flex;position:static;transform:none;border:0;background:transparent;margin-left:2px}
+}
+/* 手機版面：標題列太擠，名稱獨佔一行，工具鈕平均排開 */
+#macro-root.mx-sm .mx-side-hd{flex-wrap:wrap;gap:4px 8px}
+#macro-root.mx-sm .mx-name{flex:1 1 100%}
+#macro-root.mx-sm .mx-tools{flex:1 1 100%;justify-content:space-between}
+
+/* 6. 側欄統計列：/mlock 與 /merror off 綁成一組，空間不夠時一起換行，不再拆成一個上面一個下面 */
+.mx-tgs{display:inline-flex;gap:8px;margin-left:auto}
+
+/* 7. 手機：行裡的位元組數字（次要資訊）平常先藏起來，把空間讓給指令文字；快超過或超過上限時仍會顯示紅／橘色數字 */
+#macro-root.mx-sm .mx-row:not(.warn):not(.over) .mx-b{display:none}
+#macro-root.mx-sm .mx-row{gap:7px}
+#macro-root.mx-sm .mx-act{gap:0;margin-left:0}
+
+/* 8. 電腦版：每行文字單行顯示，太長用「…」收尾（完整內容在滑鼠提示裡，也看得到左邊的編輯區）。
+   滑到那一行時，文字右側先預留浮動工具列的位置，所以工具列不會再蓋住指令文字，也不會因為換行而讓版面跳動。
+   手機／平板（沒有 hover）維持原本的自動換行。 */
+@media (hover:hover){
+  .mx-txt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;word-break:normal}
+  .mx-row:hover .mx-txt{padding-right:142px}
+}
+
+/* 9. 手機底部面板：展開時只留底下那顆複製鈕（收合時頂端這顆是唯一入口，要保留） */
+#macro-root.mx-sm .mx-side.open .mx-strip-copy{display:none}
+
+/* 10. 拆成兩個巨集時的說明（遊戲不能讓巨集呼叫巨集） */
+.mx-pgnote{display:flex;gap:6px;align-items:flex-start;margin:-2px 0 8px;font-size:12px;line-height:1.5;color:rgba(197,160,89,.85)}
+.mx-pgnote i{flex:0 0 auto;margin-top:2px}

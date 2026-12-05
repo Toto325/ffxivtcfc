@@ -1,5 +1,6 @@
 /* 回歸測試：node tools/macro-regress.js
-   比對 js/macro-engine.js 與舊版 macro-tool.js 產生的 958 個行案例、39 份整份巨集（含警告）、30 個分段案例。*/
+   比對 js/macro-engine.js 與舊版 macro-tool.js 產生的 958 個行案例、39 份整份巨集（含警告）、30 個分段案例。
+   v16 起基準檔有兩處刻意更新：①警告裡的「第 N 行」改成畫面上的輸出行號（/micon 排最後、/mlock 佔前面）②超過 15 行拆成兩個巨集時，巨集 1 結尾自動多一行接續提示（遊戲不能讓巨集呼叫巨集）。其餘輸出與舊版逐字一致。*/
 const fs=require('fs'),path=require('path');
 const E=require(path.join(__dirname,'../js/macro-engine.js'));
 const G=JSON.parse(fs.readFileSync(path.join(__dirname,'macro-golden.json'),'utf8'));

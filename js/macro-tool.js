@@ -29,7 +29,7 @@ var LS_DRAFT='ffxivtc_macro_v2_draft',LS_LIB='ffxivtc_macro_v2_lib';
 var M=window.MacroMeta,FLD=window.MacroFields,PARSE=window.MacroParse;
 var lines=[],nextId=1,globalCfg={mlock:false,merrorOff:false},macroName='';
 var ui={mode:'area',area:'__tpl',proTarget:null,tags:[],tagAll:false,query:'',sel:null,insertAt:null,replacing:null,
-        textMode:false,textVal:'',page:0,sheet:false,warnOpen:false,drag:null};
+        textMode:false,textVal:'',page:0,sheet:false,warnOpen:false,drag:null,pend:false};
 var previewEditable=false;
 var hist=[],hi=-1,commitTimer=null,lastSnap='';
 
@@ -129,13 +129,24 @@ function ownerLines(){
   });});
   return out.concat(mi);
 }
+/* 編輯行 id → 它在畫面（＝遊戲）裡的輸出行號範圍，見 MacroEngine.rowMap */
+function rowOfLine(id){var i=idxOf(id);return i<0?{body:null,icon:null}:E.rowMap(lines,globalCfg)[i];}
+/* 「插入點」說明文字：用畫面上看得到的行號；後面只剩 /micon 時，新行會排在 /micon 之前 */
+function insertNote(at){
+  var rm=E.rowMap(lines,globalCfg);
+  for(var i=at;i<rm.length;i++){if(rm[i].body)return '新增的行會插入第 '+rm[i].body[0]+' 行之前';}
+  return '新增的行會排在 /micon 之前';
+}
 function model(){
   var all=ownerLines(),texts=all.map(function(x){return x.t;}),pages,overflow=0;
-  if(texts.length>MAX){var sd=E.doSplit(texts,globalCfg);pages=[sd.m1,sd.m2];overflow=sd.overflow||0;}
+  var notify=null;
+  if(texts.length>MAX){var sd=E.doSplit(texts,globalCfg);pages=[sd.m1,sd.m2];overflow=sd.overflow||0;notify=sd.notify;}
   else pages=[texts];
-  var ptr=0;
+  var ptr=0,notified=false;
   var rows=pages.map(function(pg){return pg.map(function(t){
-    var o=null;if(ptr<all.length&&all[ptr].t===t){o=all[ptr].o;ptr++;}
+    var o=null;
+    if(notify&&!notified&&t===notify&&!(ptr<all.length&&all[ptr].t===t)){notified=true;return{t:t,o:'g'};}/* 自動加的接續提示：當全局行處理，不可點選編輯 */
+    if(ptr<all.length&&all[ptr].t===t){o=all[ptr].o;ptr++;}
     return{t:t,o:o};
   });});
   return{pages:rows,overflow:overflow,total:texts.length,texts:texts};
@@ -1150,7 +1161,7 @@ function navHTML(){
     var a=TYPE_AREA[l.type],g=TYPE_GROUP[l.type];
     return '<div class="mx-slim a-'+a+'"><span class="mx-ib"><i class="ph '+(GROUP_ICON[g]||AREA_ICON[a])+'"></i></span>'
       +'<span class="mx-slim-path">'+esc(AREA_BY[a].label)+'<i class="ph ph-caret-right"></i>'+esc(g)+'<i class="ph ph-caret-right"></i><b>'+esc(TDEFS[l.type].label)+'</b></span>'
-      +'<span class="mx-slim-n">第 '+(idxOf(l.id)+1)+' 行</span><span class="mx-sp"></span>'
+      +'<span class="mx-slim-n"'+(rowOfLine(l.id).icon&&!rowOfLine(l.id).body?' title="圖示指令一律排在整個巨集的最後一行"':'')+'>'+E.rowLabel(rowOfLine(l.id))+'</span><span class="mx-sp"></span>'
       +'<button type="button" class="mx-btn" data-act="replace" title="把這一行換成其他指令"><i class="ph ph-arrows-left-right"></i>更換類型</button>'
       +'<button type="button" class="mx-btn on" data-act="back"><i class="ph ph-plus"></i>新增其他行</button>'+trashBtn()+'</div>';
   }
@@ -1210,9 +1221,9 @@ function browseHTML(){
   var h='';
   if(ui.replacing){
     var rl=getLine(ui.replacing);
-    h+='<div class="mx-note"><i class="ph ph-arrows-left-right"></i>要把第 '+(idxOf(ui.replacing)+1)+' 行換成哪個指令？'+(rl?'<small>目前：'+esc(TDEFS[rl.type].label)+'</small>':'')+'<button type="button" data-act="cancel-replace">取消</button></div>';
-  }else if(ui.insertAt!=null){
-    h+='<div class="mx-note"><i class="ph ph-arrow-line-down"></i>新增的行會插入第 '+(ui.insertAt+1)+' 行之前<button type="button" data-act="cancel-insert">改為加到最後</button></div>';
+    h+='<div class="mx-note"><i class="ph ph-arrows-left-right"></i>要把'+E.rowLabel(rowOfLine(ui.replacing))+'換成哪個指令？'+(rl?'<small>目前：'+esc(TDEFS[rl.type].label)+'</small>':'')+'<button type="button" data-act="cancel-replace">取消</button></div>';
+  }else if(ui.insertAt!=null&&ui.insertAt<lines.length){
+    h+='<div class="mx-note"><i class="ph ph-arrow-line-down"></i>'+insertNote(ui.insertAt)+'<button type="button" data-act="cancel-insert">改為加到最後</button></div>';
   }
   return h+'<div class="mx-st-body" id="mx-st-body">'+browseBody()+'</div>';
 }
@@ -1296,12 +1307,13 @@ function rowHTML(r,n,start){
   if(start&&line){
     act='<span class="mx-act"><button type="button" data-act="up" data-o="'+o+'" title="上移"><i class="ph ph-caret-up"></i></button>'
       +'<button type="button" data-act="down" data-o="'+o+'" title="下移"><i class="ph ph-caret-down"></i></button>'
+      +'<button type="button" data-act="ins-after" data-o="'+o+'" title="在這一行下面插入新行"><i class="ph ph-rows-plus-bottom"></i></button>'
       +'<button type="button" data-act="dup" data-o="'+o+'" title="複製這一行"><i class="ph ph-copy"></i></button>'
       +'<button type="button" data-act="del" data-o="'+o+'" title="刪除"><i class="ph ph-trash"></i></button></span>';
   }
   return '<div class="'+cls+(start?' start':'')+'" data-o="'+(o==null?'':o)+'"'+(line?' draggable="true"':'')+'>'
     +'<span class="mx-gem"><i>'+n+'</i></span>'
-    +'<span class="mx-txt">'+(r.t?colorize(r.t):'<span class="mx-dim">（空白）</span>')+'</span>'
+    +'<span class="mx-txt"'+(r.t?' title="'+esc(r.t)+'"':'')+'>'+(r.t?colorize(r.t):'<span class="mx-dim">（空白）</span>')+'</span>'
     +'<span class="mx-b" title="字元數（中文字佔 3，上限 '+MAX_C+'）">'+b+'</span>'+act
     +'<span class="mx-meter"><u style="width:'+Math.min(100,Math.round(b/MAX_C*100))+'%"></u></span></div>';
 }
@@ -1327,8 +1339,8 @@ function sideHTML(){
     +'<span class="mx-maxb'+(maxB>MAX_C?' over':maxB>WARN_C?' warn':'')+'" title="單行最大字元數（中文字佔 3）">最長 '+maxB+'/'+MAX_C+'</span>'
     +(bad?'<button type="button" class="mx-wchip" data-act="warn"><i class="ph ph-warning"></i>'+bad+'</button>':'')
     +'<span class="mx-sp"></span>'
-    +'<button type="button" class="mx-tg'+(globalCfg.mlock?' on':'')+'" data-act="g-mlock" title="執行完畢前不允許其他巨集打斷，建議複雜巨集使用">/mlock</button>'
-    +'<button type="button" class="mx-tg'+(globalCfg.merrorOff?' on':'')+'" data-act="g-merror" title="關閉執行中的錯誤提示，巨集結束後自動恢復">/merror off</button></div>';
+    +'<span class="mx-tgs"><button type="button" class="mx-tg'+(globalCfg.mlock?' on':'')+'" data-act="g-mlock" title="執行完畢前不允許其他巨集打斷，建議複雜巨集使用">/mlock</button>'
+    +'<button type="button" class="mx-tg'+(globalCfg.merrorOff?' on':'')+'" data-act="g-merror" title="關閉執行中的錯誤提示，巨集結束後自動恢復">/merror off</button></span></div>';
   if(ui.warnOpen&&W.length){
     h+='<div class="mx-warns">'+W.map(function(w){return '<div class="mx-warn '+w.lv+'"><i class="ph '+(w.lv==='error'?'ph-x-circle':w.lv==='warn'?'ph-warning':'ph-info')+'"></i><span>'+esc(w.msg)+'</span>'+warnFix(w)+'</div>';}).join('')+'</div>';
   }
@@ -1339,23 +1351,25 @@ function sideHTML(){
       +'<div class="mx-side-ft"><button type="button" class="mx-copy" data-plaque="btn" data-act="copy-text"><i class="ph ph-copy"></i><span>複製文字</span></button></div>';
   }
   if(m.pages.length>1){
-    h+='<div class="mx-pgs">'+m.pages.map(function(p,i){return '<button type="button" class="mx-pg'+(i===ui.page?' on':'')+'" data-act="page" data-v="'+i+'">巨集 '+(i+1)+'<small>'+p.length+'</small></button>';}).join('')+'</div>';
+    h+='<div class="mx-pgs">'+m.pages.map(function(p,i){return '<button type="button" class="mx-pg'+(i===ui.page?' on':'')+'" data-act="page" data-v="'+i+'">巨集 '+(i+1)+'<small>'+p.length+'</small></button>';}).join('')+'</div>'
+      +'<div class="mx-pgnote"><i class="ph ph-info"></i>遊戲不允許巨集呼叫另一個巨集：巨集 1 結尾已自動加一行提示，跑完請手動再按巨集 2。</div>';
   }
   var h2='<div class="mx-win" id="mx-win">',prev=null;
   rows.forEach(function(r,i){
     var start=r.o!==prev||i===0;
-    if(start&&i>0&&r.o!=null&&r.o!=='g'){var gi=idxOf(r.o);if(gi>=0)h2+='<div class="mx-gap" data-act="gap" data-at="'+gi+'" title="在這裡插入一行"><u></u></div>';}
+    if(start&&i>0&&r.o!=null&&r.o!=='g'){var gi=idxOf(r.o);if(gi>=0&&r.t.indexOf('/micon')===0)gi=lines.length;/* /micon 一律在最後：它上面那條縫＝加到最後 */if(gi>=0)h2+='<div class="mx-gap'+(ui.pend&&ui.insertAt===gi&&gi<lines.length&&ui.sel==null?' on':'')+'" data-act="gap" data-at="'+gi+'" title="在這裡插入一行"><u></u></div>';}
     h2+=rowHTML(r,i+1,start);prev=r.o;
   });
+  var pendSlot=ui.pend&&ui.sel==null&&!ui.replacing&&(ui.insertAt==null||ui.insertAt>=lines.length);
   for(var k=rows.length;k<MAX;k++){
-    var first=k===rows.length;
-    h2+='<div class="mx-row mx-empty'+(first?' first':'')+'" data-slot="1" data-act="slot"><span class="mx-gem off"><i>'+(k+1)+'</i></span><span class="mx-ghost" data-base="'+(first?'加入第 '+(k+1)+' 行':'')+'">'+(first?'<u>＋</u> 加入第 '+(k+1)+' 行':'')+'</span></div>';
+    var first=k===rows.length,gtxt=first?(pendSlot?(rows.some(function(r){return r.t.indexOf('/micon')===0;})?'請從左邊選一個指令（會排在 /micon 之前）':'請從左邊選一個指令，會加在這一行'):'加入第 '+(k+1)+' 行'):'';
+    h2+='<div class="mx-row mx-empty'+(first?' first':'')+(first&&pendSlot?' pending':'')+'" data-slot="1" data-act="slot"><span class="mx-gem off"><i>'+(k+1)+'</i></span><span class="mx-ghost" data-base="'+gtxt+'">'+(first?'<u>'+(pendSlot?'◂':'＋')+'</u> '+gtxt:'')+'</span></div>';
   }
   h2+='</div>';
   if(m.overflow>0)h2+='<div class="mx-over"><i class="ph ph-x-circle"></i>超出兩個巨集的容量，少了 '+m.overflow+' 行。請刪減內容。</div>';
   var strip='<div class="mx-strip" data-act="sheet"><span class="mx-strip-t"><i class="ph ph-caret-up"></i>巨集預覽</span><span class="mx-strip-g">';
   for(var s2=0;s2<MAX;s2++)strip+='<span class="mx-gem xs'+(s2<m.pages[0].length?'':' off')+'"></span>';
-  strip+='</span><b>'+m.total+'<small>/'+MAX+'</small></b><button type="button" class="mx-strip-copy" data-act="copy" data-pg="0"><i class="ph ph-copy"></i>複製</button></div>';
+  strip+='</span><b>'+m.total+'<small>/'+MAX+'</small></b>'+(m.pages.length>1?'<button type="button" class="mx-strip-copy" data-act="sheet"><i class="ph ph-copy"></i>展開複製</button>':'<button type="button" class="mx-strip-copy" data-act="copy" data-pg="0"><i class="ph ph-copy"></i>複製</button>')+'</div>';
   var ft='<div class="mx-side-ft">';
   if(m.pages.length>1){
     ft+=m.pages.map(function(p,i){return '<button type="button" class="mx-copy'+(i===0?'" data-plaque="btn':' alt')+'" data-act="copy" data-pg="'+i+'"><i class="ph ph-copy"></i><span>複製巨集 '+(i+1)+'</span></button>';}).join('');
@@ -1446,7 +1460,7 @@ function addLine(type,params,from,rep){
   var line={id:nextId++,type:type,params:params||{},note:'',expanded:false,repeat:rep||1};
   var at=ui.insertAt!=null?Math.min(ui.insertAt,lines.length):lines.length;
   lines.splice(at,0,line);
-  ui.insertAt=null;ui.replacing=null;ui.sel=line.id;ui.query='';
+  ui.insertAt=null;ui.replacing=null;ui.pend=false;ui.sel=line.id;ui.query='';
   commit();renderAll();relay(from,line.id);
   return line;
 }
@@ -1474,7 +1488,7 @@ function applyTpl(id,from){
   var tpl=TEMPLATES.filter(function(t){return t.id===id;})[0];if(!tpl)return;
   var go=function(){
     lines=tpl.lines.map(function(l){return Object.assign({},l,{id:nextId++,params:dc(l.params),expanded:false});});
-    ui.sel=null;ui.insertAt=null;ui.replacing=null;ui.query='';
+    ui.sel=null;ui.insertAt=null;ui.pend=false;ui.replacing=null;ui.query='';
     commit();renderAll();inviteWindow(from);
   };
   if(lines.length>0)askConfirm('套用「'+tpl.label+'」會取代目前所有行。\n（可以用復原還原）',go,{ok:'套用'});else go();
@@ -1538,7 +1552,7 @@ function loadData(o){
   if(!o||!Array.isArray(o.l))return false;
   lines=o.l.filter(function(x){return TDEFS[x[0]];}).map(function(x){return{id:nextId++,type:x[0],params:x[1]||{},note:x[2]||'',expanded:false,repeat:parseInt(x[3])||1};});
   globalCfg={mlock:!!(o.g&&o.g[0]),merrorOff:!!(o.g&&o.g[1])};macroName=o.n||'';
-  ui.sel=null;ui.insertAt=null;ui.replacing=null;ui.textMode=false;
+  ui.sel=null;ui.insertAt=null;ui.pend=false;ui.replacing=null;ui.textMode=false;
   return true;
 }
 function b64enc(s){return btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
@@ -1566,12 +1580,13 @@ function onAct(act,el,e){
     case 'direct':{var q=ui.query.trim(),p=PARSE.parseLine(E,FLD,q);addLine(p?p.type:'custom',p?p.params:{text:q},rectPt(el));break;}
     case 'comp':{var idx=idxOf(ui.sel);ui.insertAt=idx>=0?idx+1:null;addLine(a.type,{},rectPt(el));break;}
     case 'tpl':applyTpl(a.id,rectPt(el));break;
-    case 'back':ui.sel=null;ui.replacing=null;renderAll();break;
+    case 'back':ui.sel=null;ui.replacing=null;ui.pend=false;renderAll();break;
     case 'replace':ui.replacing=ui.sel;renderTop();break;
     case 'cancel-replace':ui.replacing=null;renderTop();break;
-    case 'cancel-insert':ui.insertAt=null;renderStage();break;
-    case 'gap':ui.insertAt=+a.at;ui.sel=null;ui.replacing=null;renderAll();focusSearch();break;
-    case 'slot':ui.insertAt=null;ui.sel=null;ui.replacing=null;ui.page=Math.max(0,(ui._m?ui._m.pages.length:1)-1);renderAll();focusSearch();break;
+    case 'cancel-insert':ui.insertAt=null;ui.pend=false;renderAll();break;
+    case 'gap':ui.insertAt=+a.at;ui.pend=true;ui.sel=null;ui.replacing=null;renderAll();goStage();break;
+    case 'ins-after':{var ia=idxOf(+a.o);if(ia<0)break;ui.insertAt=ia+1;ui.pend=true;ui.sel=null;ui.replacing=null;renderAll();goStage();break;}
+    case 'slot':ui.insertAt=null;ui.pend=true;ui.sel=null;ui.replacing=null;ui.page=Math.max(0,(ui._m?ui._m.pages.length:1)-1);renderAll();goStage();break;
     case 'up':swapLine(+a.o,-1);break;
     case 'down':swapLine(+a.o,1);break;
     case 'dup':{var s=getLine(+a.o);if(s){var c=Object.assign({},s,{id:nextId++,params:dc(s.params)});lines.splice(idxOf(s.id)+1,0,c);ui.sel=c.id;render();}break;}
@@ -1633,7 +1648,22 @@ function onAct(act,el,e){
     case 'pros-ref':openPop(el,prosHTML(true),430);break;
   }
 }
-function focusSearch(){var q=$('mx-q');if(q){q.focus();}}
+/* 聚焦搜尋列：不讓頁面跟著捲動；觸控裝置不聚焦（避免鍵盤彈出蓋住畫面）。keepScroll=true 時（按「/」快捷鍵）才允許捲動過去 */
+function focusSearch(allowScroll){
+  var q=$('mx-q');if(!q)return;
+  var fine=!window.matchMedia||window.matchMedia('(pointer:fine)').matches;
+  if(!fine&&!allowScroll)return;
+  try{q.focus({preventScroll:!allowScroll});}catch(e){q.focus();}
+}
+/* 從右側巨集視窗要「加一行」時：手機收起底部面板，並把左邊的選擇區帶到眼前，讓人看得到接下來要選什麼 */
+function goStage(){
+  var small=$('macro-root')&&$('macro-root').classList.contains('mx-sm');
+  if(ui.sheet){ui.sheet=false;var sd=$('mx-side');if(sd)sd.classList.remove('open');}
+  focusSearch(false);
+  var st=$('mx-stage');
+  if(st&&(small||st.getBoundingClientRect().top<0||st.getBoundingClientRect().top>window.innerHeight*0.7))
+    st.scrollIntoView({block:'start',behavior:reduced()?'auto':'smooth'});
+}
 function bindRoot(){
   var root=$('macro-root');
   root.addEventListener('click',function(e){
@@ -1644,8 +1674,8 @@ function bindRoot(){
       onAct(el.dataset.act,el,e);return;
     }
     var row=e.target.closest('#mx-win .mx-row[data-o]');
-    if(row&&row.dataset.o&&row.dataset.o!=='g'&&!e.target.closest('.mx-act')){
-      ui.sel=+row.dataset.o;ui.replacing=null;
+    if(row&&row.dataset.o&&row.dataset.o!=='g'&&!e.target.closest('.mx-act button')){
+      ui.sel=+row.dataset.o;ui.replacing=null;ui.pend=false;ui.insertAt=null;
       if(ui.sheet){ui.sheet=false;}
       renderAll();
       var st=$('mx-stage');if(st&&st.getBoundingClientRect().top<0)st.scrollIntoView({block:'start',behavior:'smooth'});
@@ -1663,7 +1693,7 @@ function bindRoot(){
         var q=ui.query.trim();if(!q)return;
         var d=document.querySelector('#mx-st-body .mx-chip');
         if(d){e.preventDefault();d.click();}
-      }else if(e.key==='Escape'){ui.query='';renderTop();focusSearch();}
+      }else if(e.key==='Escape'){ui.query='';renderTop();focusSearch(true);}
     }
   });
   /* 拖曳排序 */
@@ -1725,7 +1755,7 @@ function bindRoot(){
     var sc=$('macro');if(!sc||!sc.classList.contains('active'))return;
     var tag=(e.target.tagName||'').toLowerCase(),typing=tag==='input'||tag==='textarea'||tag==='select'||e.target.isContentEditable;
     if(e.key==='Escape'){closePop();closeDDs();var mm=$('mx-modal');if(mm&&!mm.hidden)closeConfirm(false);}
-    if(!typing&&e.key==='/'){e.preventDefault();ui.sel=null;ui.replacing=null;renderTop();focusSearch();}
+    if(!typing&&e.key==='/'){e.preventDefault();ui.sel=null;ui.replacing=null;renderTop();focusSearch(true);}
     if(!typing&&(e.ctrlKey||e.metaKey)&&!e.shiftKey&&e.key.toLowerCase()==='z'){e.preventDefault();undo();}
     if(!typing&&(e.ctrlKey||e.metaKey)&&(e.key.toLowerCase()==='y'||(e.shiftKey&&e.key.toLowerCase()==='z'))){e.preventDefault();redo();}
   });

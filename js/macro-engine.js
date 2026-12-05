@@ -1335,12 +1335,38 @@ function getAllOutput(lines,globalCfg){
 }
 function getTotalLines(lines,globalCfg){return getAllOutput(lines,globalCfg).length;}
 
+/* 編輯行 → 畫面／遊戲裡的「輸出行號」對照（v16）。
+   輸出行號才是遊戲裡實際的第幾行：全局的 /mlock、/merror off 會佔掉最前面的行，一個編輯行可能輸出多行，
+   而 /micon 一律被排到整個巨集最後，所以「編輯順序第 N 個」不等於「畫面第 N 行」。
+   所有「第 N 行」的文字都應該用這裡算出來的號碼。順序規則必須和 getAllOutput 一致。 */
+function rowMap(lines,globalCfg){
+  var h=(globalCfg&&globalCfg.mlock?1:0)+(globalCfg&&globalCfg.merrorOff?1:0);
+  var built=lines.map(function(l){
+    var b=0,m=0;
+    try{buildLines(l).forEach(function(s){if(s.indexOf('/micon')===0)m++;else b++;});}catch(e){}
+    return{b:b,m:m};
+  });
+  var bodyPos=h, iconPos=h+built.reduce(function(a,x){return a+x.b;},0);
+  return built.map(function(x){
+    var r={body:null,icon:null};
+    if(x.b){r.body=[bodyPos+1,bodyPos+x.b];bodyPos+=x.b;}
+    if(x.m){r.icon=[iconPos+1,iconPos+x.m];iconPos+=x.m;}
+    return r;
+  });
+}
+function rowLabel(rm){
+  var r=rm&&(rm.body||rm.icon);
+  if(!r) return '這一行';
+  return r[0]===r[1]?'第 '+r[0]+' 行':'第 '+r[0]+'–'+r[1]+' 行';
+}
+
 function validate(lines,globalCfg){
   var W=[], total=getTotalLines(lines,globalCfg);
+  var RM=rowMap(lines,globalCfg), LB=function(i){return rowLabel(RM[i]);};
   if(total>MAX) W.push({lv:'error',msg:'行數超出上限：目前共 '+total+' 行（最多 '+MAX+' 行）。請刪除部分行或使用「分割巨集」功能。'});
   getAllOutput(lines,globalCfg).forEach(function(s,i){var c=cc(s);if(c>MAX_C)W.push({lv:'error',msg:'第 '+(i+1)+' 行字元超出上限（'+c+'/180）'});});
   var mlockLine=lines.findIndex(function(l){return l.type==='mlock';});
-  if(mlockLine>0&&!globalCfg.mlock) W.push({lv:'warn',msg:'/mlock 在第 '+(mlockLine+1)+' 行，前面的行仍可能被中斷。建議移至第1行，或使用上方全局設定。'});
+  if(mlockLine>0&&!globalCfg.mlock) W.push({lv:'warn',msg:'/mlock 在'+LB(mlockLine)+'，前面的行仍可能被中斷。建議移至第1行，或使用上方全局設定。'});
   var miconCount=lines.filter(function(l){return l.type==='micon';}).length;
   if(miconCount>1) W.push({lv:'warn',msg:'巨集中有 '+miconCount+' 個 /micon，只有第一個圖示生效，其餘被忽略。'});
   var hasNorm=lines.some(function(l){return l.type==='hotbar'&&l.params.zone!=='pvp';});
@@ -1348,7 +1374,7 @@ function validate(lines,globalCfg){
   if(hasNorm&&hasPvp) W.push({lv:'warn',msg:'同時包含一般熱鍵欄（非戰鬥區）和 PvP 熱鍵欄（對戰區），兩者無法在同一場景生效。'});
   // 必填名稱欄位檢查：避免欄位留空時輸出空白或無效指令卻沒有任何提示
   lines.forEach(function(l,i){
-    var p=l.params||{}, ln=i+1, miss=null;
+    var p=l.params||{}, miss=null;
     switch(l.type){
       case 'tell': if(!p.target) miss='悄悄話對象尚未填寫'; break;
       case 'skill': case 'generalskill': case 'blueaction':
@@ -1360,7 +1386,19 @@ function validate(lines,globalCfg){
       case 'emote': if(p.emoteName==='custom'&&!p.emoteCustom) miss='自訂情感動作指令名稱尚未填寫'; break;
       case 'em': if(p.addMotion&&p.motionEmote==='custom'&&!p.motionCustom) miss='自訂行禮動作指令名稱尚未填寫'; break;
     }
-    if(miss) W.push({lv:'error',msg:'第 '+ln+' 行：'+miss+'。'});
+    if(miss) W.push({lv:'error',msg:LB(i)+'：'+miss+'。'});
+  });
+  // 補強（v16）：其他指令的必填欄位留空時，輸出會留下空的引號 "" 或只剩指令本身，原本沒有任何提示
+  var V_SKIP={tell:1,skill:1,generalskill:1,blueaction:1,pvpaction:1,petaction:1,companionaction:1,item:1,statusoff:1,micon:1,emote:1,em:1,custom:1,chatcountdown:1};
+  var V_TEXT={chat:1,echo:1,reply:1,em:1,scomment:1};
+  lines.forEach(function(l,i){
+    if(l.type==='custom'||!TDEFS[l.type]) return;
+    var outs; try{outs=buildLines(l);}catch(e){return;}
+    var lab=TDEFS[l.type].label;
+    if(!V_SKIP[l.type]&&outs.some(function(s){return /(^|\s)""(\s|$)/.test(s);}))
+      W.push({lv:'error',msg:LB(i)+'：「'+lab+'」的名稱欄位尚未填寫。'});
+    else if(V_TEXT[l.type]&&outs.length===1&&/^\/[A-Za-z]+ $/.test(outs[0]))
+      W.push({lv:'warn',msg:LB(i)+'：「'+lab+'」的內容是空的。'});
   });
   var hasSkill=lines.some(function(l){return l.type==='skill'||l.type==='generalskill';});
   if(hasSkill) W.push({lv:'info',msg:'技能巨集提示：巨集無法配合 GCD 時機，可能打斷技能循環。建議只用於低頻或非高強度戰鬥場景。'});
@@ -1374,9 +1412,13 @@ function doSplit(allLines,globalCfg){
   var miconLines=allLines.filter(function(s){return s.startsWith('/micon');});
   var bodyLines=allLines.filter(function(s){return !s.startsWith('/micon');});
   // m1: header lines at start, micon at end, body fills the middle
-  var m1Max=MAX-header.length-(miconLines.length?1:0);
+  // v16：遊戲不允許一個巨集啟動另一個巨集（沒有 /macro 指令），玩家得自己再按一次。
+  // 所以在巨集 1 結尾自動留一行回音提示，玩家才知道它跑完了、該按巨集 2；這一行佔用巨集 1 的一個名額。
+  var NOTIFY='/echo 巨集 1 已完成，請接著按巨集 2';
+  var m1Max=MAX-header.length-(miconLines.length?1:0)-1;
   var m1Body=bodyLines.slice(0,m1Max);
   var m1=header.concat(m1Body);
+  m1.push(NOTIFY);
   if(miconLines.length) m1.push(miconLines[0]); // first micon at end of m1
   // m2: remaining body lines, header again, micon at end
   var rawM2=bodyLines.slice(m1Max);
@@ -1386,7 +1428,7 @@ function doSplit(allLines,globalCfg){
   if(miconLines.length) m2.push(miconLines[0]); // micon at end of m2 too
   var overflow=Math.max(0,m2.length-MAX);
   m2=m2.slice(0,MAX);
-  return{m1:m1,m2:m2,overflow:overflow};
+  return{m1:m1,m2:m2,overflow:overflow,notify:NOTIFY};
 }
 return {
   MAX:MAX,MAX_C:MAX_C,WARN_C:WARN_C,
@@ -1415,6 +1457,6 @@ return {
   TGT:TGT,
   WINDOW_LIST:WINDOW_LIST,
   cc:cc,dc:dc,tv:tv,seStr:seStr,waitStr:waitStr,
-  buildLines:buildLines,getAllOutput:getAllOutput,getTotalLines:getTotalLines,validate:validate,doSplit:doSplit
+  buildLines:buildLines,getAllOutput:getAllOutput,getTotalLines:getTotalLines,validate:validate,doSplit:doSplit,rowMap:rowMap,rowLabel:rowLabel
 };
 });
