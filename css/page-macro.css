@@ -398,8 +398,10 @@ input[type="number"].mf-inp{flex:0 0 auto;min-width:72px;width:84px}
 .mx-gap::before{content:"";position:absolute;left:0;top:-5px;width:40px;height:10px}
 .mx-gap u{left:40px;right:10px;top:-1px;height:2px;pointer-events:none}
 .mx-gap:hover u,.mx-gap.on u{top:-1px;height:2px;background:var(--gold)}
-.mx-gap::after{content:"+";position:absolute;left:12px;top:-8px;width:16px;height:16px;border-radius:50%;background:var(--gold-deep);border:1px solid var(--gold);
-  color:var(--gold-bright);font:700 14px/14px "Courier New",monospace;text-align:center;opacity:0;pointer-events:none;transition:opacity .15s}
+.mx-gap::after{content:"";position:absolute;left:12px;top:-8px;width:16px;height:16px;border-radius:50%;border:1px solid var(--gold);box-sizing:border-box;
+  /* 用兩條線畫十字（不用文字「+」：字型的字符本身偏心，無法真正置中） */
+  background:linear-gradient(var(--gold-bright),var(--gold-bright)) center/8px 1.5px no-repeat,linear-gradient(var(--gold-bright),var(--gold-bright)) center/1.5px 8px no-repeat,var(--gold-deep);
+  opacity:0;pointer-events:none;transition:opacity .15s}
 .mx-gap:hover::after,.mx-gap.on::after{opacity:1}
 
 /* 4. 按了「加入第 N 行」或「插入」之後，右側要有「正在等你選指令」的回饋。 */
@@ -449,3 +451,99 @@ input[type="number"].mf-inp{flex:0 0 auto;min-width:72px;width:84px}
 /* 10. 拆成兩個巨集時的說明（遊戲不能讓巨集呼叫巨集） */
 .mx-pgnote{display:flex;gap:6px;align-items:flex-start;margin:-2px 0 8px;font-size:12px;line-height:1.5;color:rgba(197,160,89,.85)}
 .mx-pgnote i{flex:0 0 auto;margin-top:2px}
+
+/* ═══════════════════════════════════════════════════════════════
+   v17 UI 對齊區塊：把生產／市場／遠航探索頁的「按鈕感」與容器語彙套到巨集頁
+   數值全部取自 dark-affordance.css（深色）與 theme-light-extra.css（淺色）的同一套配方，
+   因此日後若調整全站按鈕感，改下面這組變數即可。
+   · 凸起＝可以按：漸層底 ＋ 較深邊框 ＋ 頂緣高光 ＋ 底部陰影
+   · 選中＝亮金（淺色為深棕）漸層 ＋ 柔光
+   · 容器圓角 10px（與 .sub-table、生產頁容器一致）
+   ═══════════════════════════════════════════════════════════════ */
+#macro-root{
+  /* 完整凸起（小按鈕） */
+  --aff-bg:linear-gradient(180deg,rgba(197,160,89,.28),rgba(197,160,89,.09));
+  --aff-bd:rgba(205,168,98,.72);
+  --aff-sh:inset 0 1px 0 rgba(255,240,205,.26),inset 0 -1px 0 rgba(0,0,0,.4),0 2px 4px rgba(0,0,0,.65);
+  --aff-bg-h:linear-gradient(180deg,rgba(210,172,100,.42),rgba(197,160,89,.16));
+  --aff-bd-h:rgba(232,196,128,.95);
+  --aff-sh-h:inset 0 1px 0 rgba(255,242,210,.34),inset 0 -1px 0 rgba(0,0,0,.4),0 0 14px rgba(197,160,89,.34),0 2px 4px rgba(0,0,0,.65);
+  /* 輕量凸起（大面積的卡片、工具列圖示鈕） */
+  --aff-q-bg:linear-gradient(180deg,rgba(197,160,89,.14),rgba(197,160,89,.05));
+  --aff-q-bd:rgba(197,160,89,.55);
+  --aff-q-sh:inset 0 1px 0 rgba(255,238,200,.14),0 1px 3px rgba(0,0,0,.5);
+  --aff-q-bg-h:linear-gradient(180deg,rgba(197,160,89,.22),rgba(197,160,89,.08));
+  --aff-q-bd-h:rgba(224,188,120,.8);
+  /* 選中 */
+  --aff-on-bg:linear-gradient(180deg,rgba(222,184,110,.52),rgba(197,160,89,.26));
+  --aff-on-bd:rgba(228,192,124,.8);
+  --aff-on-fg:var(--gold-bright);
+  --aff-on-sh:inset 0 1px 0 rgba(255,240,205,.32),inset 0 -1px 0 rgba(0,0,0,.35),0 0 10px rgba(197,160,89,.28);
+  --aff-press:inset 0 2px 4px rgba(0,0,0,.55);
+  --aff-fade:rgba(197,160,89,.45);
+}
+html[data-theme="light"] #macro-root{
+  --aff-bg:linear-gradient(180deg,rgba(247,241,228,.78),rgba(222,198,158,.42));
+  --aff-bd:rgba(124,86,40,.72);
+  --aff-sh:inset 0 1px 0 rgba(252,244,231,.8),0 2px 4px rgba(80,55,18,.14);
+  --aff-bg-h:linear-gradient(180deg,rgba(247,241,228,.92),rgba(230,206,164,.68));
+  --aff-bd-h:rgba(124,86,40,.9);
+  --aff-sh-h:inset 0 1px 0 rgba(252,244,231,.9),0 0 12px rgba(216,178,92,.35),0 2px 5px rgba(80,55,18,.16);
+  --aff-q-bg:linear-gradient(180deg,rgba(252,248,238,.7),rgba(232,212,176,.3));
+  --aff-q-bd:rgba(124,86,40,.5);
+  --aff-q-sh:inset 0 1px 0 rgba(252,244,231,.8),0 1px 3px rgba(80,55,18,.12);
+  --aff-q-bg-h:linear-gradient(180deg,rgba(252,248,238,.9),rgba(232,212,176,.5));
+  --aff-q-bd-h:rgba(124,86,40,.75);
+  --aff-on-bg:linear-gradient(180deg,#916a3b,#7c562c);
+  --aff-on-bd:#6b4a1e;
+  --aff-on-fg:#fffaf0;
+  --aff-on-sh:inset 0 1px 0 rgba(248,228,189,.45),inset 0 -1px 0 rgba(50,30,8,.35),0 2px 4px rgba(60,40,14,.28);
+  --aff-press:inset 0 2px 4px rgba(80,55,18,.32);
+  --aff-fade:rgba(124,86,40,.4);
+}
+
+/* 完整凸起：小按鈕 */
+#macro-root :is(.mx-btn:not(.on):not(.danger),.mx-mini,.mx-tile:not(.on),.mx-tag:not(.on),.mx-tg:not(.on),.mx-pg:not(.on),.mx-ibtn:not(.danger),.mx-note button){
+  background:var(--aff-bg);border-color:var(--aff-bd);box-shadow:var(--aff-sh);
+  transition:background .15s,border-color .15s,box-shadow .15s,transform .08s}
+#macro-root :is(.mx-btn:not(.on):not(.danger),.mx-mini,.mx-tile:not(.on),.mx-tag:not(.on),.mx-tg:not(.on),.mx-pg:not(.on),.mx-ibtn:not(.danger),.mx-note button):hover:not(:disabled){
+  background:var(--aff-bg-h);border-color:var(--aff-bd-h);box-shadow:var(--aff-sh-h)}
+/* 輕量凸起：大面積卡片、工具列圖示鈕 */
+#macro-root :is(.mx-chip,.mx-tpl,.mx-pi,.mx-tools button:not(.on)){
+  background:var(--aff-q-bg);border-color:var(--aff-q-bd);box-shadow:var(--aff-q-sh);
+  transition:background .15s,border-color .15s,box-shadow .15s,transform .08s}
+#macro-root :is(.mx-chip,.mx-tpl,.mx-pi,.mx-tools button:not(.on)):hover:not(:disabled){
+  background:var(--aff-q-bg-h);border-color:var(--aff-q-bd-h);box-shadow:var(--aff-q-sh),0 0 10px rgba(197,160,89,.18)}
+/* 危險按鈕保留紅色，只補立體感 */
+#macro-root :is(.mx-btn.danger,.mx-ibtn.danger){box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 2px 4px rgba(0,0,0,.45)}
+/* 選中 */
+#macro-root :is(.mx-btn.on,.mx-tile.on,.mx-tg.on,.mx-pg.on,.mx-tag.on,.mx-tools button.on){
+  background:var(--aff-on-bg);border-color:var(--aff-on-bd);color:var(--aff-on-fg);box-shadow:var(--aff-on-sh)}
+#macro-root .mx-tile.on .ph,#macro-root .mx-tile.on{color:var(--aff-on-fg)}
+html[data-theme="light"] #macro-root :is(.mx-btn.on,.mx-tile.on,.mx-tg.on,.mx-pg.on,.mx-tag.on,.mx-tools button.on){text-shadow:0 1px 0 rgba(60,35,5,.5)}
+/* 按下去：下沉 1px ＋ 內凹陰影（有「按下」的手感） */
+#macro-root :is(.mx-btn,.mx-mini,.mx-tile,.mx-tag,.mx-tg,.mx-pg,.mx-ibtn,.mx-chip,.mx-tpl,.mx-pi,.mx-tools button):active:not(:disabled){transform:translateY(1px);box-shadow:var(--aff-press) !important}  /* !important：hover 的陰影規則權重較高，按下時要能蓋過它 */
+/* 停用：回到平的、淡掉 */
+#macro-root :is(.mx-btn,.mx-ibtn,.mx-tools button):disabled{background:transparent;box-shadow:none;border-color:rgba(197,160,89,.18);opacity:.45;cursor:not-allowed;transform:none}
+html[data-theme="light"] #macro-root :is(.mx-btn,.mx-ibtn,.mx-tools button):disabled{border-color:rgba(124,86,40,.2)}
+
+/* 容器圓角 10px（巢狀的內層 8px），與 .sub-table／生產頁容器同一套 */
+#macro-root :is(.mx-panel,.mx-nav){border-radius:10px}
+#macro-root :is(.mx-win,.mx-note,.mx-warn,.mx-ed-out,.mx-ta){border-radius:8px}
+
+/* 區塊標題：後面接一條由左濃到右淡的細線（與整站「標題＋漸隱線」同一語彙） */
+#macro-root .mx-sect::after{content:"";flex:1 1 24px;align-self:center;height:1px;margin-left:6px;background:linear-gradient(90deg,var(--aff-fade),transparent)}
+#macro-root .mx-grp-t{border-bottom:0;position:relative}
+#macro-root .mx-grp-t::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,var(--aff-fade),transparent 92%)}
+
+/* ═══ 文字對比度修正（用實際顏色與畫面背景量測，目標 ≥ 4.5:1；原本 2.3～3.7:1） ═══ */
+#macro-root .mx-row:not(.warn):not(.over) .mx-b{color:var(--dim)}                 /* 位元組數字：深／淺都只有 2.3～2.5 */
+#macro-root .mf-unit{color:var(--dim)}                                           /* 欄位單位說明：淺色只有 2.3 */
+#macro-root .mx-tg:not(.on){color:rgba(222,188,120,.95)}                          /* /mlock、/merror off：深色 3.7 */
+html[data-theme="light"] #macro-root .mx-tg:not(.on){color:rgb(106,70,30)}
+html[data-theme="light"] #macro-root .mx-empty.first{color:rgb(110,76,38)}         /* 「加入第 N 行」是最重要的行動提示，淺色原本只有 2.3 */
+html[data-theme="light"] #macro-root .mx-empty.pending{color:rgb(96,64,26)}
+html[data-theme="light"] #macro-root.tool-layout .mf-combat-warn{color:#8a4b00}               /* 4.4 → 約 6 */
+/* 滑過指令時預覽在空行的文字：淺色版原本是白色字（白底看不見） */
+html[data-theme="light"] #macro-root.tool-layout .mx-ghost .gh{color:rgb(110,76,38);opacity:.75}
+html[data-theme="light"] #macro-root.tool-layout .mf-unit{color:rgb(106,94,79)}  /* 淺色主題檔的同權重規則載入較晚，這裡多加一層 .tool-layout 取勝 */
