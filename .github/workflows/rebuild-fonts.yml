@@ -1,0 +1,55 @@
+name: 自動更新網站字型
+
+# 為什麼需要這支：
+#   網站的字型只收錄「網站實際用到的字」（assets/vendor/fonts/）。公告每 3 小時、物品名稱每週都會自動更新，
+#   偶爾會出現字型還沒收錄的罕見字；沒收錄的字不會壞，只是改用系統字型顯示、看起來和其他字不一致。
+#   這支每週一（排在「更新生產配方資料」「更新兌換與取得方式資料」之後）自動檢查：
+#     · 沒有新字 → 什麼都不做（不會產生任何 commit）
+#     · 有新字   → 重建字型並自動提交
+#   所以平常完全不用手動處理。也可以在 GitHub 網頁上手動觸發（Actions → 自動更新網站字型 → Run workflow）。
+#   腳本的說明在 tools/build-fonts.py 檔頭。
+
+on:
+  schedule:
+    - cron: '0 4 * * 1'      # 每週一 UTC 04:00（台灣早上 12:00）
+  workflow_dispatch: {}
+
+concurrency:
+  group: rebuild-fonts
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  fonts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: 簽出 repo
+        uses: actions/checkout@v4
+
+      - name: 設定 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 安裝字型工具
+        run: pip install fonttools brotli
+
+      # 沒有新字時腳本會直接結束、不改任何檔案；有新字才會下載官方字型並重建
+      - name: 檢查並（必要時）重建字型
+        run: python tools/build-fonts.py
+
+      - name: 送出變更
+        run: |
+          git config user.name "fonts-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add assets/vendor/fonts
+          if git diff --cached --quiet; then
+            echo "字型已涵蓋所有用字，不用 commit"
+          else
+            git commit -m "自動更新網站字型（收錄新出現的字） [skip ci]"
+            git pull --rebase origin "${GITHUB_REF_NAME}"   # 其他機器人若剛好同時提交，先合併再推送
+            git push
+          fi
