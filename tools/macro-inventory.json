@@ -16,6 +16,7 @@
      "a",
      "fc",
      "pt",
+     "l",
      "l1",
      "l2",
      "l3",
@@ -24,6 +25,7 @@
      "l6",
      "l7",
      "l8",
+     "cwl",
      "cwl1",
      "cwl2",
      "cwl3",
@@ -97,6 +99,7 @@
      "a",
      "fc",
      "pt",
+     "l",
      "l1",
      "l2",
      "l3",
@@ -105,6 +108,7 @@
      "l6",
      "l7",
      "l8",
+     "cwl",
      "cwl1",
      "cwl2",
      "cwl3",
@@ -922,7 +926,7 @@
  },
  "item": {
   "cat": "item",
-  "label": "使用道具 /item",
+  "label": "使用道具 /item（遊戲沒有此指令）",
   "isBlock": true,
   "fields": [
    {
@@ -1136,7 +1140,7 @@
  },
  "itemsearch": {
   "cat": "item",
-  "label": "道具檢索 /isearch",
+  "label": "道具檢索 /isearch（不能用在巨集）",
   "isBlock": false,
   "fields": [
    {
@@ -1174,7 +1178,7 @@
  },
  "aaction": {
   "cat": "skill",
-  "label": "額外技能 /aaction",
+  "label": "額外技能 /aaction（遊戲已停用）",
   "isBlock": false,
   "fields": [
    {
@@ -1227,7 +1231,7 @@
  },
  "apa": {
   "cat": "skill",
-  "label": "對戰額外技能 /apa",
+  "label": "對戰額外技能 /apa（遊戲已停用）",
   "isBlock": false,
   "fields": [
    {
@@ -4028,7 +4032,7 @@
  },
  "uireset": {
   "cat": "display",
-  "label": "重置介面窗口 /uireset",
+  "label": "重置介面視窗 /uireset",
   "isBlock": false,
   "fields": [],
   "hintOnly": true,
@@ -4068,7 +4072,7 @@
  },
  "chatlog": {
   "cat": "display",
-  "label": "消息視窗設定 /chatlog",
+  "label": "訊息視窗設定 /chatlog",
   "isBlock": true,
   "fields": [
    {
@@ -4518,7 +4522,7 @@
  },
  "gpreset": {
   "cat": "av",
-  "label": "圖像設定預設 /gpreset",
+  "label": "圖像設定預設 /gpresets",
   "isBlock": false,
   "fields": [
    {
@@ -4536,7 +4540,7 @@
   ],
   "hintOnly": false,
   "built": [
-   "/gpreset 1"
+   "/gpresets 1"
   ],
   "err": null,
   "htmlLen": 434

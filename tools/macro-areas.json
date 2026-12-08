@@ -4,7 +4,7 @@
   {
    "id": "talk",
    "label": "聊天通報",
-   "count": 15,
+   "count": 11,
    "groups": [
     {
      "name": "發言",
@@ -25,15 +25,6 @@
      ]
     },
     {
-     "name": "準備與倒數",
-     "types": [
-      "countdown_sys",
-      "readycheck",
-      "ready",
-      "notready"
-     ]
-    },
-    {
      "name": "隨機與提醒",
      "types": [
       "random",
@@ -46,7 +37,7 @@
   {
    "id": "act",
    "label": "技能道具",
-   "count": 14,
+   "count": 10,
    "groups": [
     {
      "name": "施放技能",
@@ -57,8 +48,6 @@
       "pvpaction",
       "petaction",
       "companionaction",
-      "aaction",
-      "apa",
       "bluespellbook"
      ]
     },
@@ -72,9 +61,7 @@
     {
      "name": "道具",
      "types": [
-      "item",
-      "itemsort",
-      "itemsearch"
+      "itemsort"
      ]
     }
    ]
@@ -205,7 +192,7 @@
   {
    "id": "party",
    "label": "小隊組隊",
-   "count": 9,
+   "count": 12,
    "groups": [
     {
      "name": "組隊",
@@ -217,8 +204,16 @@
       "kick",
       "leader",
       "leave",
-      "psort",
-      "lfp"
+      "psort"
+     ]
+    },
+    {
+     "name": "準備確認與倒數",
+     "types": [
+      "countdown_sys",
+      "readycheck",
+      "ready",
+      "notready"
      ]
     }
    ]
@@ -226,7 +221,7 @@
   {
    "id": "social",
    "label": "玩家互動",
-   "count": 10,
+   "count": 9,
    "groups": [
     {
      "name": "交易與查看",
@@ -246,7 +241,6 @@
     {
      "name": "鑲嵌",
      "types": [
-      "lfm",
       "meldrequest"
      ]
     },
@@ -263,7 +257,7 @@
   {
    "id": "status",
    "label": "個人狀態",
-   "count": 6,
+   "count": 8,
    "groups": [
     {
      "name": "狀態",
@@ -274,6 +268,13 @@
       "scomment",
       "bstatus",
       "title"
+     ]
+    },
+    {
+     "name": "招募中",
+     "types": [
+      "lfp",
+      "lfm"
      ]
     }
    ]
@@ -291,7 +292,8 @@
       "chatlog",
       "uiscale",
       "hudreset",
-      "uireset"
+      "uireset",
+      "jobhudmode"
      ]
     },
     {
@@ -301,8 +303,7 @@
       "nameplatetype",
       "targetring",
       "targetline",
-      "linkline",
-      "legacymark"
+      "linkline"
      ]
     },
     {
@@ -310,9 +311,9 @@
      "types": [
       "displayhead",
       "displayarms",
+      "legacymark",
       "autosheathe",
-      "battleeffect",
-      "jobhudmode"
+      "battleeffect"
      ]
     },
     {
@@ -366,7 +367,7 @@
   {
    "id": "sys",
    "label": "巨集系統",
-   "count": 10,
+   "count": 14,
    "groups": [
     {
      "name": "巨集控制",
@@ -378,7 +379,7 @@
      ]
     },
     {
-     "name": "系統",
+     "name": "遊戲系統",
      "types": [
       "playtime",
       "logout",
@@ -391,6 +392,15 @@
      "name": "自訂",
      "types": [
       "custom"
+     ]
+    },
+    {
+     "name": "遊戲不支援（保留給舊資料）",
+     "types": [
+      "item",
+      "itemsearch",
+      "aaction",
+      "apa"
      ]
     }
    ]

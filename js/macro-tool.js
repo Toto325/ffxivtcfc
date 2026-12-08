@@ -95,7 +95,7 @@ function searchTypes(q){
 
 /* ── 歷史（復原／重做）與草稿 ── */
 function snap(){return JSON.stringify({l:lines,g:globalCfg,n:nextId,nm:macroName});}
-function restore(s){var o=JSON.parse(s);lines=o.l||[];globalCfg=o.g||{mlock:false,merrorOff:false};nextId=o.n||1;macroName=o.nm||'';}
+function restore(s){var o=JSON.parse(s);lines=(o.l||[]).map(E.migrateLine);globalCfg=o.g||{mlock:false,merrorOff:false};nextId=o.n||1;macroName=o.nm||'';}
 function saveDraft(s){try{localStorage.setItem(LS_DRAFT,s);}catch(e){}}
 function commit(){
   clearTimeout(commitTimer);
@@ -145,7 +145,7 @@ function model(){
   var ptr=0,notified=false;
   var rows=pages.map(function(pg){return pg.map(function(t){
     var o=null;
-    if(notify&&!notified&&t===notify&&!(ptr<all.length&&all[ptr].t===t)){notified=true;return{t:t,o:'g'};}/* 自動加的接續提示：當全局行處理，不可點選編輯 */
+    if(notify&&!notified&&t===notify&&!(ptr<all.length&&all[ptr].t===t)){notified=true;return{t:t,o:'g'};}/* 自動加的接續提示：當全域行處理，不可點選編輯 */
     if(ptr<all.length&&all[ptr].t===t){o=all[ptr].o;ptr++;}
     return{t:t,o:o};
   });});
@@ -243,8 +243,8 @@ function renderFields(line){
     case 'skill': case 'generalskill': case 'blueaction':
     case 'pvpaction': case 'petaction': case 'companionaction':
       return renderSkillFields(line,line.type);
-    case 'item': return renderItemFields(line);
-    case 'itemsearch': return fHint('/isearch 在背包、雇員物品、兵裝庫、陸行鳥鞍囊、收藏柜、投影台中，完整搜尋含有指定關鍵字的道具。無法用於巨集內（僅能在對話欄直接輸入）。')+
+    case 'item': return fHint('⚠ 遊戲裡沒有「/item」這個指令：遊戲不能在巨集裡使用道具（官方論壇與遊戲資料都沒有）。這個項目只為了讓舊的巨集能正常載入而保留，建議刪除。想在巨集上顯示道具圖示，請用「巨集圖示」並選道具類別。')+renderItemFields(line);
+    case 'itemsearch': return fHint('/isearch 在背包、雇員物品、兵裝庫、陸行鳥鞍囊、收藏櫃、投影台中，完整搜尋含有指定關鍵字的道具。無法用於巨集內（僅能在對話欄直接輸入）。')+
       fRow('關鍵字',fInp(id,'itemName','道具名稱關鍵字（如：恢復藥）',p.itemName));
     case 'emote': return renderEmoteFields(line);
     case 'abilityrotation': return renderAbilityRotation(line);
@@ -286,15 +286,15 @@ function renderFields(line){
     case 'gearset': return renderGearsetFields(line);
     case 'itemsort': return renderItemsortFields(line);
     /* ── 說話/通知 新增 ── */
-    case 'cl': return fHint('清除消息欄中所有歷史記錄，執行後無法復原。');
-    case 'emotelog': return fHint('/emotelog 設定使用情感動作時，是否在消息欄顯示對應的文字提示。')+
+    case 'cl': return fHint('清除訊息欄中所有歷史記錄，執行後無法復原。');
+    case 'emotelog': return fHint('/emotelog 設定使用情感動作時，是否在訊息欄顯示對應的文字提示。')+
       fRow('操作',fSel(id,'toggle',[{v:'on',l:'顯示'},{v:'off',l:'不顯示'},{v:'toggle',l:'切換'}],p.toggle||'toggle'));
     case 'qchat': return fHint('發送快捷發言（僅限群狼盛宴中使用）。')+
       fRow('快捷發言名',fInp(id,'name','快捷發言名稱（與遊戲完全一致）',p.name))+
       fRow('目標（選填）',fTgt(id,'target',p.target||''));
 
     /* ── 技能/道具 新增 ── */
-    case 'recast': return fHint('在消息欄顯示指定技能的剩餘複唱時間（秒）。')+
+    case 'recast': return fHint('在訊息欄顯示指定技能的剩餘複唱時間（秒）。')+
       fRow('技能名稱',fInp(id,'skillName','技能名稱（與遊戲完全一致）',p.skillName));
     case 'aaction': return fHint('設定或解除大地使者的額外技能。技能名輸入「clear」可解除全部已設定的技能。')+
       fRow('技能名稱',fInp(id,'skillName','技能名稱或輸入 clear 解除全部',p.skillName))+
@@ -341,14 +341,14 @@ function renderFields(line){
       fRow('俯視角度',fInp(id,'value','0~100',p.value,'number','min="0" max="100"'));
 
     /* ── 狀態/身分 新增 ── */
-    case 'busy': return fHint('設定在線狀態為「忙碌」。開啟後其他玩家會看到你處於忙碌狀態。')+
-      fRow('操作',fSel(id,'toggle',[{v:'on',l:'設為忙碌'},{v:'off',l:'回到在線'},{v:'toggle',l:'切換（忙碌↔在線）'}],p.toggle||'toggle'));
-    case 'away': return fHint('設定在線狀態為「離開（AFK）」。開啟後其他玩家會看到你處於離開狀態。')+
-      fRow('操作',fSel(id,'toggle',[{v:'on',l:'設為離開'},{v:'off',l:'回到在線'},{v:'toggle',l:'切換（離開↔在線）'}],p.toggle||'toggle'));
-    case 'roleplaying': return fHint('設定在線狀態為「角色扮演中」。')+
-      fRow('操作',fSel(id,'toggle',[{v:'on',l:'設為角色扮演中'},{v:'off',l:'回到在線'},{v:'toggle',l:'切換（角色扮演↔在線）'}],p.toggle||'toggle'));
-    case 'lfp': return fHint('設定在線狀態為「希望組隊」，可附加你能以哪些職業參與組隊。省略職業時預設為當前職業（省略全部職業）。')+
-      fRow('操作',fSel(id,'toggle',[{v:'on',l:'設為希望組隊'},{v:'off',l:'回到在線'},{v:'toggle',l:'切換（希望組隊↔在線）'}],p.toggle||'toggle'))+
+    case 'busy': return fHint('設定線上狀態為「忙碌」。開啟後其他玩家會看到你處於忙碌狀態。')+
+      fRow('操作',fSel(id,'toggle',[{v:'on',l:'設為忙碌'},{v:'off',l:'回到線上'},{v:'toggle',l:'切換（忙碌↔線上）'}],p.toggle||'toggle'));
+    case 'away': return fHint('設定線上狀態為「離開（AFK）」。開啟後其他玩家會看到你處於離開狀態。')+
+      fRow('操作',fSel(id,'toggle',[{v:'on',l:'設為離開'},{v:'off',l:'回到線上'},{v:'toggle',l:'切換（離開↔線上）'}],p.toggle||'toggle'));
+    case 'roleplaying': return fHint('設定線上狀態為「角色扮演中」。')+
+      fRow('操作',fSel(id,'toggle',[{v:'on',l:'設為角色扮演中'},{v:'off',l:'回到線上'},{v:'toggle',l:'切換（角色扮演↔線上）'}],p.toggle||'toggle'));
+    case 'lfp': return fHint('設定線上狀態為「希望組隊」，可附加你能以哪些職業參與組隊。省略職業時預設為當前職業（省略全部職業）。')+
+      fRow('操作',fSel(id,'toggle',[{v:'on',l:'設為希望組隊'},{v:'off',l:'回到線上'},{v:'toggle',l:'切換（希望組隊↔線上）'}],p.toggle||'toggle'))+
       fRow('可組隊職業（選填，可多選）',
         '<div class="job-ctrl-row">'+
           '<button class="job-sel-all" data-id="'+id+'">全選</button>'+
@@ -359,11 +359,11 @@ function renderFields(line){
           var checked=isChecked?'checked':'';
           return '<label class="job-chk-lbl'+(isChecked?' checked':'')+'"><input type="checkbox" class="mf-chk-job" data-id="'+id+'" data-key="jobs" data-val="'+j.v+'" '+checked+'> '+j.l+'</label>';
         }).join('')+'</div>');
-    case 'lfm': return fHint('設定在線狀態為「接受鑲嵌魔晶石請求」。')+
-      fRow('操作',fSel(id,'toggle',[{v:'on',l:'接受鑲嵌請求'},{v:'off',l:'回到在線'},{v:'toggle',l:'切換'}],p.toggle||'toggle'));
+    case 'lfm': return fHint('設定線上狀態為「接受鑲嵌魔晶石請求」。')+
+      fRow('操作',fSel(id,'toggle',[{v:'on',l:'接受鑲嵌請求'},{v:'off',l:'回到線上'},{v:'toggle',l:'切換'}],p.toggle||'toggle'));
     case 'scomment': return fHint('設定搜尋玩家時顯示的個性簽名。')+
       fRow('簽名內容',fInp(id,'text','簽名文字',p.text));
-    case 'bstatus': return fHint('/nastatus（別名 /nas）切換自己的「新人（Sprout）」在線狀態。注意：官方指令名稱已由舊版 /beginnerstatus、/bstatus 改為 /nastatus，若巨集裡還留著 /bstatus 會執行失敗。')+
+    case 'bstatus': return fHint('/nastatus（別名 /nas）切換自己的「新人（Sprout）」線上狀態。注意：官方指令名稱已由舊版 /beginnerstatus、/bstatus 改為 /nastatus，若巨集裡還留著 /bstatus 會執行失敗。')+
       fRow('操作',fSel(id,'toggle',[{v:'on',l:'開啟新人狀態'},{v:'off',l:'解除新人狀態'},{v:'toggle',l:'切換'}],p.toggle||'toggle'));
     case 'nnetwork': return fHint('/nnetwork（別名 /novicenetwork）設定是否自動加入新人頻道。開啟時會立即加入頻道；關閉時會離開頻道並停止自動加入。')+
       fRow('操作',fSel(id,'toggle',[{v:'on',l:'開啟自動加入'},{v:'off',l:'關閉自動加入並離開'},{v:'toggle',l:'切換'}],p.toggle||'toggle'));
@@ -373,9 +373,9 @@ function renderFields(line){
     case 'search': return fHint('/sea（別名 /search）依條件搜尋玩家，結果顯示在玩家搜尋視窗中。可組合多種條件，全部留空則執行預設搜尋。')+
       fRow('姓名條件',fSel(id,'nameMode',[{v:'',l:'（不篩選姓名）'},{v:'forename',l:'名字（forename）'},{v:'surname',l:'姓氏（surname）'}],p.nameMode||''))+
       (p.nameMode?fRow('姓名關鍵字',fInp(id,'playerName','完整名字或姓氏',p.playerName)):'')+
-      fRow('在線狀態',fSel(id,'status',[
+      fRow('線上狀態',fSel(id,'status',[
         {v:'',l:'（不篩選）'},{v:'leader',l:'隊長 leader'},{v:'away',l:'離開 away'},{v:'busy',l:'忙碌 busy'},
-        {v:'duty',l:'任務中 duty'},{v:'event',l:'剧情中 event'},{v:'lookingforparty',l:'希望組隊 lookingforparty'},
+        {v:'duty',l:'任務中 duty'},{v:'event',l:'劇情中 event'},{v:'lookingforparty',l:'希望組隊 lookingforparty'},
         {v:'recruit',l:'招募隊員中 recruit'},{v:'lookingtomeld',l:'接受鑲嵌請求 lookingtomeld'},
         {v:'newadventurer',l:'新人 newadventurer'},{v:'mentor',l:'指導者 mentor'},
         {v:'tradementor',l:'製作採集指導者 tradementor'},{v:'pvementor',l:'戰鬥指導者 pvementor'},
@@ -466,14 +466,14 @@ function renderFields(line){
     case 'uireset': return fHint('將全部介面設定（1~4 組）及所有視窗的位置與縮放率重置為初始狀態。此操作會清除所有介面佈局，請謹慎使用。');
     case 'uiscale': return fHint('調整遊戲介面的縮放倍率。可選擇預設值或重置為初始狀態。')+
       fRow('縮放倍率',fSel(id,'value',[{v:'reset',l:'重置（恢復初始）'},{v:'60',l:'60%'},{v:'80',l:'80%'},{v:'90',l:'90%'},{v:'100',l:'100%（預設）'},{v:'110',l:'110%'},{v:'120',l:'120%'},{v:'140',l:'140%'}],p.value||'100'));
-    case 'chatlog': return fHint('調整消息視窗的各項設定，包含字體大小、時間顯示格式及接收訊息的提示音。')+
+    case 'chatlog': return fHint('調整訊息視窗的各項設定，包含字體大小、時間顯示格式及接收訊息的提示音。')+
       fRow('設定類型',fSel(id,'sub',CHATLOG_SUBS,p.sub||'fontsize'))+
       (!p.sub||p.sub==='fontsize'?
-        fRow('消息欄編號（選填）',fInp(id,'tabNum','留空＝全部消息欄，填 1~4 指定消息欄',p.tabNum,'number','min="1" max="4"'))+
+        fRow('訊息欄編號（選填）',fInp(id,'tabNum','留空＝全部訊息欄，填 1~4 指定訊息欄',p.tabNum,'number','min="1" max="4"'))+
         fRow('字體大小',fInp(id,'fontSize','請填入字體大小數值',p.fontSize,'number','min="1"'))
       :'')+
       (p.sub==='time_onoff'?
-        fRow('消息欄編號（選填）',fInp(id,'tabNum','留空＝全部消息欄，填 1~4 指定消息欄',p.tabNum,'number','min="1" max="4"'))+
+        fRow('訊息欄編號（選填）',fInp(id,'tabNum','留空＝全部訊息欄，填 1~4 指定訊息欄',p.tabNum,'number','min="1" max="4"'))+
         fRow('操作',fSel(id,'toggle',[{v:'on',l:'開啟時間顯示'},{v:'off',l:'關閉時間顯示'},{v:'toggle',l:'切換'}],p.toggle||'on'))
       :'')+
       (p.sub==='time_format'?
@@ -495,7 +495,7 @@ function renderFields(line){
       fRow('操作',fSel(id,'toggle',[{v:'on',l:'顯示聯繫線'},{v:'off',l:'隱藏聯繫線'},{v:'toggle',l:'切換（顯示↔隱藏）'}],p.toggle||'toggle'));
 
     /* ── 熱鍵設定 新增 ── */
-    case 'hotbar': return fHint('操作一般熱鍵欄（非對戰區）或 PvP 熱鍵欄（對戰區）。可設置技能、更換、複製、顯示切換、共通設定或清除。')+
+    case 'hotbar': return fHint('操作一般熱鍵欄（非對戰區）或 PvP 熱鍵欄（對戰區）。可設定技能、更換、複製、顯示切換、共通設定或清除。')+
       fRow('區域',fSel(id,'zone',[{v:'normal',l:'一般熱鍵欄（非戰鬥區）'},{v:'pvp',l:'PvP 熱鍵欄（對戰區）'}],p.zone||'normal'))+
       fRow('子指令',fSel(id,'sub',HOTBAR_SUBS,p.sub||'set'))+
       ((!p.sub||p.sub==='set')?(
@@ -522,7 +522,7 @@ function renderFields(line){
         fRow('熱鍵欄編號',fInp(id,'num','1~10',p.num,'number','min="1" max="10"'))+
         fRow('格位',fSel(id,'slot',[{v:'all',l:'全部清除'},{v:'1',l:'格位 1'},{v:'2',l:'格位 2'},{v:'3',l:'格位 3'},{v:'4',l:'格位 4'},{v:'5',l:'格位 5'},{v:'6',l:'格位 6'},{v:'7',l:'格位 7'},{v:'8',l:'格位 8'},{v:'9',l:'格位 9'},{v:'10',l:'格位 10'},{v:'11',l:'格位 11'},{v:'12',l:'格位 12'}],p.slot||'all'))
       :'');
-    case 'pvphotbar': return fHint('操作 PvP 專用熱鍵欄（只能在對戰區使用）。可設置PvP技能、更換、複製、顯示切換、共通設定或清除。')+
+    case 'pvphotbar': return fHint('操作 PvP 專用熱鍵欄（只能在對戰區使用）。可設定PvP技能、更換、複製、顯示切換、共通設定或清除。')+
       fRow('子指令',fSel(id,'sub',HOTBAR_SUBS,p.sub||'set'))+
       ((!p.sub||p.sub==='set')?        fRow('類型',fSel(id,'setType',HOTBAR_SET_TYPES_PVP,p.setType||'action'))+
         fRow('名稱',fInp(id,'setName','PvP技能／道具等名稱（與遊戲完全一致）',p.setName))+
@@ -544,9 +544,9 @@ function renderFields(line){
         fRow('熱鍵欄編號',fInp(id,'num','1~10',p.num,'number','min="1" max="10"'))+
         fRow('格位',fSel(id,'slot',[{v:'all',l:'全部清除'},{v:'1',l:'格位 1'},{v:'2',l:'格位 2'},{v:'3',l:'格位 3'},{v:'4',l:'格位 4'},{v:'5',l:'格位 5'},{v:'6',l:'格位 6'},{v:'7',l:'格位 7'},{v:'8',l:'格位 8'},{v:'9',l:'格位 9'},{v:'10',l:'格位 10'},{v:'11',l:'格位 11'},{v:'12',l:'格位 12'}],p.slot||'all'))
       :'');
-    case 'chotbar': return fHint('操作十字熱鍵欄（一般版非對戰區，PvP版對戰區）。可設置技能、更換、複製、共通設定或清除。')+
+    case 'chotbar': return fHint('操作十字熱鍵欄（一般版非對戰區，PvP版對戰區）。可設定技能、更換、複製、共通設定或清除。')+
       fRow('區域',fSel(id,'zone',[{v:'normal',l:'一般十字熱鍵欄（非戰鬥區）'},{v:'pvp',l:'PvP 十字熱鍵欄（對戰區）'}],p.zone||'normal'))+
-      fRow('子指令',fSel(id,'sub',[{v:'set',l:'設置技能（將技能/道具等放入指定位置）'},{v:'change',l:'更換（切換到指定編號）'},{v:'copy',l:'複製（複製熱鍵欄內容）'},{v:'share',l:'共通（設定全職業共通）'},{v:'remove',l:'清除（解除指定位置技能）'}],p.sub||'set'))+
+      fRow('子指令',fSel(id,'sub',[{v:'set',l:'設定技能（將技能/道具等放入指定位置）'},{v:'change',l:'更換（切換到指定編號）'},{v:'copy',l:'複製（複製熱鍵欄內容）'},{v:'share',l:'共通（設定全職業共通）'},{v:'remove',l:'清除（解除指定位置技能）'}],p.sub||'set'))+
       ((!p.sub||p.sub==='set')?(
         p.zone==='pvp'?        fRow('類型',fSel(id,'setType',HOTBAR_SET_TYPES_PVP,p.setType||'action'))+
         fRow('名稱',fInp(id,'setName','PvP技能等名稱（與遊戲完全一致）',p.setName))+
@@ -571,8 +571,8 @@ function renderFields(line){
         fRow('十字熱鍵欄編號',fInp(id,'num','1~8',p.num,'number','min="1" max="8"'))+
         fRow('位置',fSel(id,'pos',[{v:'all',l:'全部清除'},{v:'LD1',l:'左 ↙ LD1'},{v:'LD2',l:'左 ↑ LD2'},{v:'LD3',l:'左 ↗ LD3'},{v:'LD4',l:'左 ↓ LD4'},{v:'LA1',l:'左 LA1'},{v:'LA2',l:'左 LA2'},{v:'LA3',l:'左 LA3'},{v:'LA4',l:'左 LA4'},{v:'RD1',l:'右 ↙ RD1'},{v:'RD2',l:'右 ↑ RD2'},{v:'RD3',l:'右 ↗ RD3'},{v:'RD4',l:'右 ↓ RD4'},{v:'RA1',l:'右 RA1'},{v:'RA2',l:'右 RA2'},{v:'RA3',l:'右 RA3'},{v:'RA4',l:'右 RA4'}],p.pos||'all'))
       :'');
-    case 'pvpchotbar': return fHint('操作 PvP 專用十字熱鍵欄（只能在對戰區使用）。可設置PvP技能、更換、複製、共通設定或清除。')+
-      fRow('子指令',fSel(id,'sub',[{v:'set',l:'設置技能（將PvP技能等放入指定位置）'},{v:'change',l:'更換（切換到指定編號）'},{v:'copy',l:'複製（複製熱鍵欄內容）'},{v:'share',l:'共通（設定全職業共通）'},{v:'remove',l:'清除（解除指定位置技能）'}],p.sub||'set'))+
+    case 'pvpchotbar': return fHint('操作 PvP 專用十字熱鍵欄（只能在對戰區使用）。可設定PvP技能、更換、複製、共通設定或清除。')+
+      fRow('子指令',fSel(id,'sub',[{v:'set',l:'設定技能（將PvP技能等放入指定位置）'},{v:'change',l:'更換（切換到指定編號）'},{v:'copy',l:'複製（複製熱鍵欄內容）'},{v:'share',l:'共通（設定全職業共通）'},{v:'remove',l:'清除（解除指定位置技能）'}],p.sub||'set'))+
       ((!p.sub||p.sub==='set')?        fRow('類型',fSel(id,'setType',HOTBAR_SET_TYPES_PVP,p.setType||'action'))+
         fRow('名稱',fInp(id,'setName','PvP技能等名稱（與遊戲完全一致）',p.setName))+
         fRow('十字熱鍵欄編號（選填）',fInp(id,'num','省略＝自動；填 1~8 指定',p.num,'number','min="1" max="8"'))+
@@ -637,10 +637,10 @@ function renderFields(line){
       fRow('模式',fSel(id,'mode',[{v:'atk',l:'攻勢（自動切換為克制屬性）'},{v:'def',l:'守勢（自動切換為相同屬性）'},{v:'off',l:'關閉自動調整'}],p.mode||'off'));
 
     /* ── 雜項/系統 新增 ── */
-    case 'playtime': return fHint('在消息欄顯示當前角色的累計遊戲時間。');
+    case 'playtime': return fHint('在訊息欄顯示當前角色的累計遊戲時間。');
     case 'logout': return fHint('退出遊戲並回到標題畫面。');
     case 'shutdown': return fHint('直接退出並結束遊戲程式。');
-    case 'instance': return fHint('檢查當前所在地區是否為副本區域，並在消息欄顯示結果。');
+    case 'instance': return fHint('檢查當前所在地區是否為副本區域，並在訊息欄顯示結果。');
     case 'patchnote': return fHint('開啟瀏覽器並前往官方網站的版本更新筆記頁面。');
 
     /* ── 巨集設定 ── */
@@ -898,7 +898,7 @@ function renderAbilityRotation(line){
     return '<div class="ar-skill-row"><span class="ar-num">'+(i+1)+'</span>'+
       '<input class="mf-inp ar-skill" data-id="'+id+'" data-ar-idx="'+i+'" placeholder="技能名稱（與遊戲完全一致）" value="'+esc(s)+'">'+'<button class="ar-del" data-id="'+id+'" data-ar-idx="'+i+'">✕</button></div>';
   }).join('');
-  return fHint('將多個能力技（不佔 GCD 的技能）排在一起。反覆按下此巨集，會依序嘗試施放每個技能，冷卻中的會跳過（建議搭配全局 /merror off 或在上方勾選）。')+
+  return fHint('將多個能力技（不佔 GCD 的技能）排在一起。反覆按下此巨集，會依序嘗試施放每個技能，冷卻中的會跳過（建議搭配全域 /merror off 或在上方勾選）。')+
     '<div class="mf-combat-warn">⚠ 此功能需要技能均為「能力技」（不佔 GCD 的瞬發技），若放入佔 GCD 的技能會影響循環。</div>'+
     fRow('目標',fTgt(id,'target',p.target||'<t>'))+
     fRow('等待秒數',fInp(id,'inlineWait','0',p.inlineWait,'number','min="0" max="60"'),'秒（一般能力技不需等待）')+
@@ -946,7 +946,7 @@ function renderMarkingFields(line){
 
 function renderWaymarkFields(line){
   var p=line.params||{}, id=line.id;
-  return fHint('/wmark 設置場景標記（A/B/C/D 或 1~4），讓隊友知道站位或集合點。也可將目前擺放的整組標記存成預設，之後一鍵讀取。')+
+  return fHint('/wmark 設定場景標記（A/B/C/D 或 1~4），讓隊友知道站位或集合點。也可將目前擺放的整組標記存成預設，之後一鍵讀取。')+
     fRow('模式',fSel(id,'waymarkAction',
       [{v:'toggle',l:'切換單一標記（已設定則撤除）'},{v:'target',l:'將單一標記設在當前目標腳下（<t>）'},
        {v:'clear',l:'清除所有場景標記'},{v:'save',l:'儲存目前擺放為預設'},{v:'preset',l:'讀取已儲存的預設'}],
@@ -957,7 +957,7 @@ function renderWaymarkFields(line){
       fRow('預設編號',fSel(id,'presetSlot',[{v:'1',l:'1'},{v:'2',l:'2'},{v:'3',l:'3'},{v:'4',l:'4'},{v:'5',l:'5'}],p.presetSlot||'1')):'')+
     fSep('選填：完成後通知')+
     fRow('',fChk(id,'notify','完成後在頻道通知',p.notify))+
-    (p.notify?fRow('訊息',fMsgInp(id,'notifyMsg','場景標記已設置！',p.notifyMsg))+fRow('頻道',fCH(id,'notifyChannel',p.notifyChannel))+fRow('音效',fSE(id,'notifySe',p.notifySe)):'');
+    (p.notify?fRow('訊息',fMsgInp(id,'notifyMsg','場景標記已設定！',p.notifyMsg))+fRow('頻道',fCH(id,'notifyChannel',p.notifyChannel))+fRow('音效',fSE(id,'notifySe',p.notifySe)):'');
 }
 
 
@@ -1110,10 +1110,15 @@ function colorize(t){
   return s;
 }
 function cmdOf(t){var m=/^\/[A-Za-z0-9_]+/.exec(defaultText(t));return m?m[0]:'';}
+/* 一張卡片其實包含好幾個指令（用下拉選單切換）時，卡片上直接列出來，使用者才找得到 */
+var COVERS={
+  chat:{code:'/s /y /sh /p /a /fc /pt /l /cwl /b',tip:'說話 /s、呼喊 /y、喊話 /sh、小隊 /p、團隊 /a、部隊 /fc、戰隊 /pt、通訊貝 /l /l1～/l8、跨服通訊貝 /cwl /cwl1～/cwl8、新人頻道 /b（也可寫 /n、/novice）、默語 /e（在欄位中用「頻道」選單切換）'},
+  targeting:{code:'/ta /tpc /tnpc /tenemy /bt /nt /tlt /tle',tip:'選中目標 /ta、最近的玩家 /tpc、NPC /tnpc、敵人 /tenemy、攻擊自己的敵人 /bt、下一個 /nt、上一個目標 /tlt、上一個敵人 /tle、上一個 /previoustarget'}
+};
 function chipHTML(t,withArea,o){
   o=o||{};
-  var sl=splitLabel(t),a=TYPE_AREA[t],g=TYPE_GROUP[t],code=o.code||sl.c||cmdOf(t);
-  return '<button type="button" class="mx-chip a-'+a+'" data-act="chip" data-type="'+t+'"'+(o.params?' data-params="'+esc(JSON.stringify(o.params))+'"':'')+' title="'+esc(TDEFS[t].label)+'">'
+  var sl=splitLabel(t),a=TYPE_AREA[t],g=TYPE_GROUP[t],cv=COVERS[t],code=o.code||(cv&&cv.code)||sl.c||cmdOf(t);
+  return '<button type="button" class="mx-chip a-'+a+'" data-act="chip" data-type="'+t+'"'+(o.params?' data-params="'+esc(JSON.stringify(o.params))+'"':'')+' title="'+esc((!o.code&&cv)?TDEFS[t].label+'：'+cv.tip:TDEFS[t].label)+'">'
     +'<span class="mx-ib"><i class="ph '+(GROUP_ICON[g]||AREA_ICON[a])+'"></i></span>'
     +'<span class="mx-chip-t"><b>'+esc(o.name||sl.n)+'</b><span class="mx-chip-s"><code>'+esc(code||'建構器')+'</code>'+(withArea?'<em class="mx-chip-a">'+esc(AREA_BY[a].label)+'</em>':'')+'</span></span></button>';
 }
@@ -1318,7 +1323,7 @@ function rowHTML(r,n,start){
     +'<span class="mx-meter"><u style="width:'+Math.min(100,Math.round(b/MAX_C*100))+'%"></u></span></div>';
 }
 function warnFix(w){
-  if(/^\/mlock 在第/.test(w.msg))return '<button type="button" class="mx-btn" data-act="fix-mlock">改用全局 /mlock</button>';
+  if(/^\/mlock 在第/.test(w.msg))return '<button type="button" class="mx-btn" data-act="fix-mlock">改用全域 /mlock</button>';
   return '';
 }
 function sideHTML(){
@@ -1550,7 +1555,7 @@ function moreHTML(){
 function snapshotData(){return{v:1,n:macroName,g:[globalCfg.mlock?1:0,globalCfg.merrorOff?1:0],l:lines.map(function(l){return[l.type,l.params,l.note||'',parseInt(l.repeat)||1];})};}
 function loadData(o){
   if(!o||!Array.isArray(o.l))return false;
-  lines=o.l.filter(function(x){return TDEFS[x[0]];}).map(function(x){return{id:nextId++,type:x[0],params:x[1]||{},note:x[2]||'',expanded:false,repeat:parseInt(x[3])||1};});
+  lines=o.l.filter(function(x){return TDEFS[x[0]];}).map(function(x){return{id:nextId++,type:x[0],params:x[1]||{},note:x[2]||'',expanded:false,repeat:parseInt(x[3])||1};}).map(E.migrateLine);
   globalCfg={mlock:!!(o.g&&o.g[0]),merrorOff:!!(o.g&&o.g[1])};macroName=o.n||'';
   ui.sel=null;ui.insertAt=null;ui.pend=false;ui.replacing=null;ui.textMode=false;
   return true;

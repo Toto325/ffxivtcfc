@@ -547,3 +547,7 @@ html[data-theme="light"] #macro-root.tool-layout .mf-combat-warn{color:#8a4b00} 
 /* 滑過指令時預覽在空行的文字：淺色版原本是白色字（白底看不見） */
 html[data-theme="light"] #macro-root.tool-layout .mx-ghost .gh{color:rgb(110,76,38);opacity:.75}
 html[data-theme="light"] #macro-root.tool-layout .mf-unit{color:rgb(106,94,79)}  /* 淺色主題檔的同權重規則載入較晚，這裡多加一層 .tool-layout 取勝 */
+
+/* 11. 卡片副標（指令清單）太長時用「…」收尾，完整內容在滑鼠提示 */
+#macro-root .mx-chip-s code{min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#macro-root .mx-chip-t{min-width:0}

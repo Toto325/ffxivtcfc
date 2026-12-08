@@ -3,18 +3,18 @@ const fs=require('fs'),path=require('path');
 const inv=require('./macro-inventory.json');
 const D=p=>path.join(__dirname,p);
 const AREAS=[
- ['talk','聊天通報',[['發言','chat echo tell reply qchat chatcountdown'],['清除記錄','cl cth'],['準備與倒數','countdown_sys readycheck ready notready'],['隨機與提醒','random dice alarm']]],
- ['act','技能道具',[['施放技能','skill generalskill blueaction pvpaction petaction companionaction aaction apa bluespellbook'],['輪換與複唱','abilityrotation recast'],['道具','item itemsort itemsearch']]],
+ ['talk','聊天通報',[['發言','chat echo tell reply qchat chatcountdown'],['清除記錄','cl cth'],['隨機與提醒','random dice alarm']]],
+ ['act','技能道具',[['施放技能','skill generalskill blueaction pvpaction petaction companionaction bluespellbook'],['輪換與複唱','abilityrotation recast'],['道具','itemsort']]],
  ['target','目標標記',[['目標操作','targeting assist focustarget facetarget lockon'],['標記','marking waymark']]],
  ['combat','戰鬥設定',[['目標設定','autolockon autofacetarget autotarget targetself groundclick'],['戰鬥','levelsync statusoff duelswitch'],['錯誤提示','actionerror recasterror'],['魔素板','magiaright magialeft magiaattack magiadefense magiaauto']]],
  ['char','角色坐騎',[['移動與姿態','automove follow battlemode'],['裝備','gearset visor fashion'],['坐騎與寵物','mount minion petsize petmirage ridepillion']]],
  ['emote','情感動作',[['情感動作','emote em emotelog'],['拍照','gpose facecamera idlingcamera tiltcamera']]],
- ['party','小隊組隊',[['組隊','partycmd join decline invite kick leader leave psort lfp']]],
- ['social','玩家互動',[['交易與查看','trade check'],['搜尋與好友','search friendlist blacklist'],['鑲嵌','lfm meldrequest'],['新人頻道','nnetwork nnetworkinvitation nnetworkleave']]],
- ['status','個人狀態',[['狀態','busy away roleplaying scomment bstatus title']]],
- ['ui','介面熱鍵',[['視窗','openwindow hud chatlog uiscale hudreset uireset'],['名牌與目標線','nameplatedisp nameplatetype targetring targetline linkline legacymark'],['角色顯示','displayhead displayarms autosheathe battleeffect jobhudmode'],['熱鍵欄','hotbar pvphotbar chotbar pvpchotbar chotbardisplay chotbartype']]],
+ ['party','小隊組隊',[['組隊','partycmd join decline invite kick leader leave psort'],['準備確認與倒數','countdown_sys readycheck ready notready']]],
+ ['social','玩家互動',[['交易與查看','trade check'],['搜尋與好友','search friendlist blacklist'],['鑲嵌','meldrequest'],['新人頻道','nnetwork nnetworkinvitation nnetworkleave']]],
+ ['status','個人狀態',[['狀態','busy away roleplaying scomment bstatus title'],['招募中','lfp lfm']]],
+ ['ui','介面熱鍵',[['視窗','openwindow hud chatlog uiscale hudreset uireset jobhudmode'],['名牌與目標線','nameplatedisp nameplatetype targetring targetline linkline'],['角色顯示','displayhead displayarms legacymark autosheathe battleeffect'],['熱鍵欄','hotbar pvphotbar chotbar pvpchotbar chotbardisplay chotbartype']]],
  ['av','畫面音效',[['圖像','gpreset'],['音量與音樂','mastervolume bgm mountbgm voice performsounds'],['音效','soundeffects soundeffectsself soundeffectsparty soundeffectsother systemsounds systemsoundsspeaker ambientsounds']]],
- ['sys','巨集系統',[['巨集控制','micon mlock merror_line wait_line'],['系統','playtime logout shutdown instance patchnote'],['自訂','custom']]]];
+ ['sys','巨集系統',[['巨集控制','micon mlock merror_line wait_line'],['遊戲系統','playtime logout shutdown instance patchnote'],['自訂','custom'],['遊戲不支援（保留給舊資料）','item itemsearch aaction apa']]]];
 const FACETS={
  '想做什麼':'喊話 確認進度 下馬 找隊伍 換裝 複製 表情 舞蹈 簡潔 截圖 準備確認 溝通 通知隊友 倒數 一鍵切換 一鍵施放 一鍵使用 一鍵換裝 一鍵上馬 一鍵選取 顯示隱藏 整理 整理背包 提醒 隨機 擲骰 清除 邀請 接受 拒絕 退出 回覆 音量 靜音 重置 設定 查詢 表演 自動 標記 輪換 管理 鎖定 解除 等待 延遲 招募 排序 轉向 縮放 切換 跟隨 移動 召喚 防誤觸 登出 說話 多行訊息 多頻道 說故事',
  '什麼場合':'生產 採集 坦克 開怪 站位 效能 治療 開怪前 戰鬥 副本 拍照 聚會 組隊 PvP 新手 買賣 角色扮演 切換職業 分配戰利品 切換角色 離線 觀景',

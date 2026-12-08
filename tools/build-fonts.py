@@ -23,6 +23,11 @@ build-fonts.py — 重建 assets/vendor/fonts/（網站字型）
   pip install fonttools brotli          # 只需要裝一次
   python tools/build-fonts.py            # 重建
   python tools/build-fonts.py --check    # 只檢查有沒有缺字
+  python tools/build-fonts.py --force    # 沒有新字也強制重建
+
+自動執行
+  .github/workflows/rebuild-fonts.yml 每週一（資料更新之後）自動跑這支腳本；沒有新字就什麼都不做，有新字才重建並自動提交。
+  所以平常不需要手動執行。
   python tools/build-fonts.py --no-common  # 不放台灣常用字（more 檔案約少 1MB，但新文字更容易缺字）
 
 需要網路（第一次下載官方字型，之後使用暫存）。字型來源：github.com/google/fonts（SIL OFL 1.1）。
@@ -122,9 +127,27 @@ def subset_to(src, cps, dst, wght=None, wght_range=None):
     return os.path.getsize(dst)
 
 
+
+def make_css(core, more):
+    css = ['/* 自行託管字型（取代 Google Fonts）。由 tools/build-fonts.py 自動產生，請勿手改；要更新請重新執行該腳本。\n'
+           '   授權：三套字型皆為 SIL Open Font License 1.1，全文見 LICENSES.txt。 */\n']
+    for w in (500, 900):                            # 同一個可變字型檔，用兩個 @font-face 各取一個字重（外觀與原本 Google 版一致）
+        for name, chars in (('core', core), ('more', more)):
+            css.append("@font-face{font-family:'Noto Serif TC';font-style:normal;font-weight:%d;font-display:swap;"
+                       "src:url(./noto-serif-tc-%s.woff2) format('woff2');unicode-range:%s}\n"
+                       % (w, name, ranges(ord(c) for c in chars)))
+    css.append("@font-face{font-family:'Cinzel Decorative';font-style:normal;font-weight:700;font-display:swap;"
+               "src:url(./cinzel-decorative-700.woff2) format('woff2');unicode-range:%s}\n" % LATIN)
+    css.append("@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:600;font-display:swap;"
+               "src:url(./cormorant-garamond-600.woff2) format('woff2');unicode-range:%s}\n" % LATIN)
+    css.append("@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:600;font-display:swap;"
+               "src:url(./cormorant-garamond-600-italic.woff2) format('woff2');unicode-range:%s}\n" % LATIN)
+    return ''.join(css)
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--check', action='store_true', help='只檢查缺字，不改任何檔案')
+    ap.add_argument('--force', action='store_true', help='即使沒有新字也強制重建')
     ap.add_argument('--no-common', action='store_true', help='不收錄台灣常用字')
     a = ap.parse_args()
 
@@ -136,9 +159,22 @@ def main():
     print('介面用字 core: %d 字；資料／常用字 more: %d 字' % (len(core), len(more)))
 
     if a.check:
-        covered = core | more
-        missing = sorted((core_chars | data_chars) - covered)
-        print('缺字：', ''.join(missing) if missing else '無（網站用到的字全部都有收錄）')
+        # 對照「目前已部署的 fonts.css」，而不是對照剛掃描出來的結果（那樣永遠不會缺字）
+        css_path = os.path.join(OUT, 'fonts.css')
+        if not os.path.exists(css_path):
+            print('找不到 assets/vendor/fonts/fonts.css，請先執行不加 --check 的版本。'); return 1
+        first = open(css_path, encoding='utf-8').read().split("font-family:'Cinzel")[0]
+        deployed = set()
+        for lo, _, hi in re.findall(r'U\+([0-9A-Fa-f]+)(-([0-9A-Fa-f]+))?', first):
+            deployed.update(range(int(lo, 16), int((hi or lo), 16) + 1))
+        missing = sorted(c for c in (core_chars | data_chars) if ord(c) not in deployed)
+        print('缺字（網站有用到、但目前字型沒收錄，會退回系統字型）：', ''.join(missing) if missing else '無')
+        return 1 if missing else 0
+
+    css_path = os.path.join(OUT, 'fonts.css')
+    if not a.force and os.path.exists(css_path) and open(css_path, encoding='utf-8').read() == make_css(core, more) \
+            and all(os.path.exists(os.path.join(OUT, f)) for f in ('noto-serif-tc-core.woff2', 'noto-serif-tc-more.woff2', 'LICENSES.txt')):
+        print('字型已涵蓋網站目前用到的所有字，不用重建。（要強制重建請加 --force）')
         return
 
     os.makedirs(OUT, exist_ok=True)
@@ -164,20 +200,7 @@ def main():
         sz = subset_to(fetch(path), latin_cps, os.path.join(OUT, fn), wght=w)
         print('  %s  %.0f KB' % (fn, sz / 1024))
 
-    css = ['/* 自行託管字型（取代 Google Fonts）。由 tools/build-fonts.py 自動產生，請勿手改；要更新請重新執行該腳本。\n'
-           '   授權：三套字型皆為 SIL Open Font License 1.1，全文見 LICENSES.txt。 */\n']
-    for w in (500, 900):                            # 同一個可變字型檔，用兩個 @font-face 各取一個字重（外觀與原本 Google 版一致）
-        for name, chars in (('core', core), ('more', more)):
-            css.append("@font-face{font-family:'Noto Serif TC';font-style:normal;font-weight:%d;font-display:swap;"
-                       "src:url(./noto-serif-tc-%s.woff2) format('woff2');unicode-range:%s}\n"
-                       % (w, name, ranges(ord(c) for c in chars)))
-    css.append("@font-face{font-family:'Cinzel Decorative';font-style:normal;font-weight:700;font-display:swap;"
-               "src:url(./cinzel-decorative-700.woff2) format('woff2');unicode-range:%s}\n" % LATIN)
-    css.append("@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:600;font-display:swap;"
-               "src:url(./cormorant-garamond-600.woff2) format('woff2');unicode-range:%s}\n" % LATIN)
-    css.append("@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:600;font-display:swap;"
-               "src:url(./cormorant-garamond-600-italic.woff2) format('woff2');unicode-range:%s}\n" % LATIN)
-    open(os.path.join(OUT, 'fonts.css'), 'w', encoding='utf-8').write(''.join(css))
+    open(os.path.join(OUT, 'fonts.css'), 'w', encoding='utf-8').write(make_css(core, more))
 
     lic = []
     for title, d in (('Noto Serif TC', 'notoseriftc'), ('Cinzel Decorative', 'cinzeldecorative'),

@@ -19,7 +19,7 @@ ok(d.querySelectorAll('#mx-win .mx-row').length===15,'15 slots');
 // click area
 const click=el=>el.dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
 click(d.querySelector('.mx-tile[data-v="talk"]'));
-ok(d.querySelectorAll('.mx-chip').length===15,'talk area has 15 chips: '+d.querySelectorAll('.mx-chip').length);
+ok(d.querySelectorAll('.mx-chip').length===11,'talk area has 11 chips（v16：準備確認與倒數 4 項搬到小隊組隊）: '+d.querySelectorAll('.mx-chip').length);
 // add chat
 click(d.querySelector('.mx-chip[data-type="chat"]'));
 ok(w.__macroTool.lines.length===1,'line added');

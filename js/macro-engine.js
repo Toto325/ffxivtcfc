@@ -36,10 +36,10 @@ var TGT=[
 var CH=[
   {v:'p',l:'小隊 /p'},{v:'s',l:'說話 /s（20公尺）'},{v:'y',l:'呼喊 /y（100公尺）'},
   {v:'sh',l:'喊話 /sh（整個區域）'},{v:'a',l:'團隊 /a'},{v:'fc',l:'部隊 /fc'},
-  {v:'pt',l:'戰隊 /pt'},{v:'l1',l:'通訊貝1 /l1'},{v:'l2',l:'通訊貝2 /l2'},
+  {v:'pt',l:'戰隊 /pt'},{v:'l',l:'通訊貝（目前使用中）/l'},{v:'l1',l:'通訊貝1 /l1'},{v:'l2',l:'通訊貝2 /l2'},
   {v:'l3',l:'通訊貝3 /l3'},{v:'l4',l:'通訊貝4 /l4'},{v:'l5',l:'通訊貝5 /l5'},
   {v:'l6',l:'通訊貝6 /l6'},{v:'l7',l:'通訊貝7 /l7'},{v:'l8',l:'通訊貝8 /l8'},
-  {v:'cwl1',l:'跨服通訊貝1 /cwl1'},{v:'cwl2',l:'跨服通訊貝2 /cwl2'},
+  {v:'cwl',l:'跨服通訊貝（目前使用中）/cwl'},{v:'cwl1',l:'跨服通訊貝1 /cwl1'},{v:'cwl2',l:'跨服通訊貝2 /cwl2'},
   {v:'cwl3',l:'跨服通訊貝3 /cwl3'},{v:'cwl4',l:'跨服通訊貝4 /cwl4'},
   {v:'cwl5',l:'跨服通訊貝5 /cwl5'},{v:'cwl6',l:'跨服通訊貝6 /cwl6'},
   {v:'cwl7',l:'跨服通訊貝7 /cwl7'},{v:'cwl8',l:'跨服通訊貝8 /cwl8'},
@@ -203,15 +203,15 @@ var EMOTES=[
   {v:'tomestone',l:'神典石'},{v:'dance',l:'跳舞'},{v:'stepdance',l:'踢踏舞'},
   {v:'mogdance',l:'莫古莫古舞'},{v:'yoldance',l:'胡鷹之舞'},{v:'lalihop',l:'啦哩吼舞'},
   {v:'sundance',l:'太陽之舞'},{v:'harvestdance',l:'豐饒之舞'},{v:'balldance',l:'宮廷之舞'},
-  {v:'mandervilledance',l:'紳士之舞'},{v:'bombdance',l:'火盆舞'},{v:'thavnairiandance',l:'薩維奈舞'},
+  {v:'mandervilledance',l:'紳士之舞'},{v:'bombdance',l:'火盆舞'},{v:'thavdance',l:'薩維奈舞'},
   {v:'golddance',l:'黃金之舞'},{v:'edance',l:'東方傳統舞蹈'},{v:'moonlift',l:'日月之舞'},
   {v:'songbird',l:'小黃鶯之舞'},{v:'flamedance',l:'烈焰之舞'},{v:'beesknees',l:'蜜蜂之舞'},
   {v:'mmambo',l:'紳士舞步'},{v:'ladance',l:'公主之舞'},{v:'breakdance',l:'霹靂舞'},
   {v:'lophop',l:'兔兔舞'},{v:'sabotender',l:'優雅仙人掌怪'},{v:'boxstep',l:'方形步'},
   {v:'sidestep',l:'側步'},{v:'heeltoe',l:'趾踵步'},{v:'goobbuedo',l:'古卜步'},
   {v:'popotostep',l:'波波托步'},{v:'getfantasy',l:'幻想舞步'},{v:'runway',l:'伸展台走秀'},
-  {v:'cheerjump',l:'聲援小紅'},{v:'cheerbright',l:'聲援小白'},{v:'cheergreen',l:'聲援小綠'},
-  {v:'cheeron',l:'聲援小藍'},{v:'cheerwave',l:'聲援小黃'},{v:'cheerviolet',l:'聲援小紫'},
+  {v:'cheerjump',l:'聲援小紅'},{v:'cheeronbright',l:'聲援小白'},{v:'cheerjumpgreen',l:'聲援小綠'},
+  {v:'cheeronblue',l:'聲援小藍'},{v:'cheerwave',l:'聲援小黃'},{v:'cheerwaveviolet',l:'聲援小紫'},
   {v:'cheerjumpindigo',l:'應援跳躍：靛'},{v:'cheerlb',l:'應援搖擺：藍'},{v:'cheerlg',l:'應援搖擺：綠'},
   {v:'cheerly',l:'應援搖擺：黃'},{v:'cheeronorange',l:'應援揮舞：橘'},{v:'cheerwavepink',l:'應援揮手：粉'},
   {v:'cheerrw',l:'應援打拍：白'},{v:'cheerrr',l:'應援打拍：紅'},{v:'cheerrv',l:'應援打拍：紫'},
@@ -303,7 +303,7 @@ var ALARM_TTYPE=[{v:'lt',l:'本地時間 lt'},{v:'st',l:'伺服器時間 st'},{v
 
 /* ── Hotbar subcommands ── */
 var HOTBAR_SUBS=[
-  {v:'set',l:'設置技能（將技能/道具/坐騎等放入指定位置）'},
+  {v:'set',l:'設定技能（將技能/道具/坐騎等放入指定位置）'},
   {v:'change',l:'更換（切換到指定編號熱鍵欄）'},
   {v:'copy',l:'複製（複製熱鍵欄內容）'},
   {v:'display',l:'顯示（開關指定熱鍵欄顯示）'},
@@ -348,7 +348,7 @@ var CHATLOG_SUBS=[
 ];
 /* ── 主選單視窗開關清單 ── */
 var WINDOW_LIST=[
-  {v:'alist',l:'技能菜單 /alist',g:'角色／裝備'},
+  {v:'alist',l:'技能選單 /alist',g:'角色／裝備'},
   {v:'gear',l:'角色 /gear',g:'角色／裝備'},
   {v:'armoury',l:'兵裝庫 /armoury',g:'角色／裝備'},
   {v:'bag',l:'物品（背包）/bag',g:'角色／裝備'},
@@ -397,12 +397,12 @@ var WINDOW_LIST=[
   {v:'officialsite',l:'官方網站 /officialsite',g:'系統／設定'},
   {v:'pguide',l:'資訊中心 /pguide',g:'系統／設定'},
   {v:'activehelp',l:'新手指南 /activehelp',g:'系統／設定'},
-  {v:'cconfig',l:'角色設置 /cconfig',g:'系統／設定'},
-  {v:'sconfig',l:'系統設置 /sconfig',g:'系統／設定'},
-  {v:'hudlayout',l:'界面設置 /hudlayout',g:'系統／設定'},
-  {v:'macros',l:'用戶宏 /macros',g:'系統／設定'},
-  {v:'keyconfig',l:'鍵位設置 /keyconfig',g:'系統／設定'},
-  {v:'lcolor',l:'信息顏色 /lcolor',g:'系統／設定'}
+  {v:'cconfig',l:'角色設定 /cconfig',g:'系統／設定'},
+  {v:'sconfig',l:'系統設定 /sconfig',g:'系統／設定'},
+  {v:'hudlayout',l:'介面設定 /hudlayout',g:'系統／設定'},
+  {v:'macros',l:'使用者巨集 /macros',g:'系統／設定'},
+  {v:'keyconfig',l:'按鍵設定 /keyconfig',g:'系統／設定'},
+  {v:'lcolor',l:'訊息顏色 /lcolor',g:'系統／設定'}
 ];
 var CHATLOG_CH=[
   {v:'t',l:'悄悄話 t（Tell，省略時預設）'},{v:'emote',l:'情感動作 emote'},
@@ -429,7 +429,7 @@ var CATS=[
   {id:'pet',    icon:'🐉',label:'召喚獸 / 坐騎',   desc:'坐騎、寵物、召喚獸投影與尺寸'},
   {id:'camera', icon:'📷',label:'鏡頭 / 拍照',     desc:'集體動作、觀景、鏡頭控制'},
   {id:'party',  icon:'👥',label:'小隊 / 社交',     desc:'組隊、邀請、好友黑名單、搜尋玩家'},
-  {id:'status', icon:'👤',label:'狀態 / 身分',     desc:'在線狀態、組隊招募、稱號'},
+  {id:'status', icon:'👤',label:'狀態 / 身分',     desc:'線上狀態、組隊招募、稱號'},
   {id:'display',icon:'🖥',label:'介面 / 顯示',     desc:'UI視窗開關、名牌、熱鍵欄、顯示設定'},
   {id:'hotbar', icon:'📋',label:'熱鍵設定',         desc:'熱鍵欄操作、十字熱鍵、PvP熱鍵'},
   {id:'av',     icon:'🔊',label:'畫面 / 音效',     desc:'圖像預設、音量、背景音樂'},
@@ -459,15 +459,15 @@ var TDEFS={
   pvpaction:{cat:'skill',icon:'🏆',label:'PvP技能 /pvpac',isBlock:true},
   petaction:{cat:'skill',icon:'🐉',label:'召喚獸技能 /pac',isBlock:true},
   companionaction:{cat:'skill',icon:'🐦',label:'搭擋技能 /cac',isBlock:true},
-  item:{cat:'item',icon:'🧪',label:'使用道具 /item',isBlock:true},
+  item:{cat:'item',icon:'🧪',label:'使用道具 /item（遊戲沒有此指令）',isBlock:true},
   emote:{cat:'emote',icon:'✨',label:'情感動作 /emote',kw:EMOTES.map(function(e){return e.l+' /'+e.v;}).join(' ')},
   abilityrotation:{cat:'skill',icon:'🔄',label:'能力技輪換（建構器）',isBlock:true},
   itemsort:{cat:'item',icon:'📦',label:'道具整理（建構器）',isBlock:true},
-  itemsearch:{cat:'item',icon:'🔎',label:'道具檢索 /isearch'},
+  itemsearch:{cat:'item',icon:'🔎',label:'道具檢索 /isearch（不能用在巨集）'},
   recast:{cat:'skill',icon:'⏳',label:'複唱時間 /recast'},
-  aaction:{cat:'skill',icon:'➕',label:'額外技能 /aaction'},
+  aaction:{cat:'skill',icon:'➕',label:'額外技能 /aaction（遊戲已停用）'},
   bluespellbook:{cat:'skill',icon:'📖',label:'青魔法書 /bluespellbook',isBlock:true},
-  apa:{cat:'skill',icon:'🏅',label:'對戰額外技能 /apa'},
+  apa:{cat:'skill',icon:'🏅',label:'對戰額外技能 /apa（遊戲已停用）'},
   /* ── 主選單視窗開關 ── */
   openwindow:{cat:'display',icon:'🗔',label:'開啟選單視窗'},
   /* ── 目標操作 ── */
@@ -553,9 +553,9 @@ var TDEFS={
   autosheathe:{cat:'display',icon:'🔙',label:'自動收回武器 /ashathe'},
   jobhudmode:{cat:'display',icon:'📊',label:'職業量譜模式 /jobhudmode'},
   hudreset:{cat:'display',icon:'↺',label:'重置介面 /hudreset'},
-  uireset:{cat:'display',icon:'🔄',label:'重置介面窗口 /uireset'},
+  uireset:{cat:'display',icon:'🔄',label:'重置介面視窗 /uireset'},
   uiscale:{cat:'display',icon:'🔍',label:'介面縮放 /uiscale'},
-  chatlog:{cat:'display',icon:'💬',label:'消息視窗設定 /chatlog',isBlock:true},
+  chatlog:{cat:'display',icon:'💬',label:'訊息視窗設定 /chatlog',isBlock:true},
   targetring:{cat:'display',icon:'⭕',label:'目標環 /targetring'},
   targetline:{cat:'display',icon:'➖',label:'目標線 /targetline'},
   linkline:{cat:'display',icon:'🔗',label:'聯繫線 /linkline'},
@@ -567,7 +567,7 @@ var TDEFS={
   chotbardisplay:{cat:'hotbar',icon:'👁',label:'一直顯示十字熱鍵欄 /chotbardisplay'},
   chotbartype:{cat:'hotbar',icon:'🕹',label:'十字熱鍵欄操作類型 /chotbartype'},
   /* ── 畫面 / 音效 ── */
-  gpreset:{cat:'av',icon:'🖼',label:'圖像設定預設 /gpreset'},
+  gpreset:{cat:'av',icon:'🖼',label:'圖像設定預設 /gpresets'},
   mastervolume:{cat:'av',icon:'🔈',label:'整體音量 /mastervolume'},
   bgm:{cat:'av',icon:'🎵',label:'背景音樂 /bgm'},
   soundeffects:{cat:'av',icon:'💥',label:'音效 /soundeffects'},
@@ -615,12 +615,12 @@ var TEMPLATES=[
   {id:'aitank',icon:'🤖',label:'人工智慧坦克系統',desc:'讓隊友選擇拉怪方式',
    lines:[
     {type:'mlock',params:{},note:'鎖定巨集防止中斷'},
-    {type:'chat',params:{channel:'p',message:'你好！歡迎使用人工智能坦克系統',se:'<se.1>'},note:'第1行（含音效）'},
+    {type:'chat',params:{channel:'p',message:'你好！歡迎使用人工智慧坦克系統',se:'<se.1>'},note:'第1行（含音效）'},
     {type:'chat',params:{channel:'p',message:'請選擇您的坦克'},note:'第2行'},
     {type:'chat',params:{channel:'p',message:'1.疾跑狂衝，一波到底。'},note:'第3行'},
     {type:'chat',params:{channel:'p',message:'2.穩扎穩打，兩波一停。'},note:'第4行'},
     {type:'chat',params:{channel:'p',message:'3.新手奶媽，一波就行。'},note:'第5行'},
-    {type:'chat',params:{channel:'p',message:'不選擇默認為2，很高興見到你。'},note:'第6行（可自行修改內容）'},
+    {type:'chat',params:{channel:'p',message:'不選擇預設為2，很高興見到你。'},note:'第6行（可自行修改內容）'},
   ]},
   {id:'skill',icon:'⚔',label:'技能使用',desc:'施放技能，可附加通知選項',
    lines:[
@@ -679,9 +679,9 @@ var TEMPLATES=[
     {type:'chat',params:{channel:'s',message:'河狸 / 咖啡時間 / 我就是人趣諸神 / 線軸 / 烏姆·阿拉 / 有咕波果哦 / 燉菜做好了 / 新鮮蔬菜上架了'},note:'第2行'},
   ]},
   {id:'blank',icon:'✦',label:'空白自訂',desc:'從零開始',lines:[]},
-  {id:'target_report',icon:'📍',label:'通報目標血量坐標',desc:'快速通報目標訊息',
+  {id:'target_report',icon:'📍',label:'通報目標血量座標',desc:'快速通報目標訊息',
    lines:[
-    {type:'chat',params:{channel:'p',message:'<t> 【HP：<targethpp>】 <pos>'},note:'通報目標血量與坐標，頻道可自行更改'}
+    {type:'chat',params:{channel:'p',message:'<t> 【HP：<targethpp>】 <pos>'},note:'通報目標血量與座標，頻道可自行更改'}
   ]}
 ];
 
@@ -699,10 +699,10 @@ var PRONS=[
   {s:'<square>',d:'方塊標記'},{s:'<circle>',d:'圓圈標記'},
   {s:'<cross>',d:'叉標記'},{s:'<triangle>',d:'三角標記'},
   {s:'<e1>',d:'PvP敵方1號'},{s:'<e2>',d:'PvP敵方2號'},
-  {s:'<flag>',d:'地圖標記坐標'},
+  {s:'<flag>',d:'地圖標記座標'},
   {s:'<hp>',d:'HP數值'},{s:'<hpp>',d:'HP百分比'},
   {s:'<mp>',d:'MP數值'},{s:'<mpp>',d:'MP百分比'},
-  {s:'<job>',d:'當前職業等級'},{s:'<pos>',d:'當前位置坐標'},
+  {s:'<job>',d:'當前職業等級'},{s:'<pos>',d:'當前位置座標'},
   {s:'<targethpp>',d:'目標HP%'},{s:'<focushpp>',d:'焦點目標HP%'},
   {s:'<targetclass>',d:'目標職業等級'},{s:'<buddyhp>',d:'搭擋HP'},
   {s:'<se.1>',d:'播放音效1'},{s:'<recast."技能名">',d:'技能剩餘冷卻秒數'},
@@ -811,7 +811,7 @@ function buildLinesInner(line){
     }
     case 'itemsearch': return['/isearch "'+(p.itemName||'')+'"'];
     case 'emote':{
-      var en=p.emoteName==='custom'?(p.emoteCustom||''):p.emoteName;
+      var en=p.emoteName==='custom'?(p.emoteCustom||''):(p.emoteName||'bow');
       var out=['/'+en+(p.motionOnly?' motion':'')];
       if(p.addEm){
         var em='/em '+(p.emText||'');
@@ -876,7 +876,7 @@ function buildLinesInner(line){
       else if(act==='target') out.push('/wmark '+(p.waymarkName||'A')+' <t>');
       else out.push('/wmark '+(p.waymarkName||'A'));
       if(p.notify){
-        var n='/'+( p.notifyChannel||'p')+' '+(p.notifyMsg||'場景標記已設置！');
+        var n='/'+( p.notifyChannel||'p')+' '+(p.notifyMsg||'場景標記已設定！');
         if(p.notifySe) n+=seStr(p.notifySe);
         out.push(n);
       }
@@ -1278,7 +1278,7 @@ function buildLinesInner(line){
     case 'chotbardisplay':{var cbd=p.toggle||'toggle';return[cbd==='toggle'?'/chotbardisplay':'/chotbardisplay '+cbd];}
     case 'chotbartype': return['/chotbartype '+(p.type||'hold')];
     /* ── 畫面/音效 新增 ── */
-    case 'gpreset': return['/gpreset '+(p.num||'1')];
+    case 'gpreset': return['/gpresets '+(p.num||'1')];
     case 'mastervolume': return[p.value!==undefined&&p.value!==''?'/mastervolume '+p.value:'/mastervolume'];
     case 'bgm': return[p.value!==undefined&&p.value!==''?'/bgm '+p.value:'/bgm'];
     case 'soundeffects': return[p.value!==undefined&&p.value!==''?'/soundeffects '+p.value:'/soundeffects'];
@@ -1333,10 +1333,16 @@ function getAllOutput(lines,globalCfg){
   miconLines.forEach(function(s){out.push(s);});
   return out;
 }
+/* 舊版資料轉換：過去寫錯的指令名稱（遊戲裡不存在），讀回已存的巨集／分享連結時自動換成正確的 */
+var EMOTE_LEGACY={cheerbright:'cheeronbright',cheergreen:'cheerjumpgreen',cheeron:'cheeronblue',cheerviolet:'cheerwaveviolet',thavnairiandance:'thavdance'};
+function migrateLine(l){
+  if(l&&l.type==='emote'&&l.params&&EMOTE_LEGACY.hasOwnProperty(l.params.emoteName))l.params.emoteName=EMOTE_LEGACY[l.params.emoteName];
+  return l;
+}
 function getTotalLines(lines,globalCfg){return getAllOutput(lines,globalCfg).length;}
 
 /* 編輯行 → 畫面／遊戲裡的「輸出行號」對照（v16）。
-   輸出行號才是遊戲裡實際的第幾行：全局的 /mlock、/merror off 會佔掉最前面的行，一個編輯行可能輸出多行，
+   輸出行號才是遊戲裡實際的第幾行：全域的 /mlock、/merror off 會佔掉最前面的行，一個編輯行可能輸出多行，
    而 /micon 一律被排到整個巨集最後，所以「編輯順序第 N 個」不等於「畫面第 N 行」。
    所有「第 N 行」的文字都應該用這裡算出來的號碼。順序規則必須和 getAllOutput 一致。 */
 function rowMap(lines,globalCfg){
@@ -1366,7 +1372,7 @@ function validate(lines,globalCfg){
   if(total>MAX) W.push({lv:'error',msg:'行數超出上限：目前共 '+total+' 行（最多 '+MAX+' 行）。請刪除部分行或使用「分割巨集」功能。'});
   getAllOutput(lines,globalCfg).forEach(function(s,i){var c=cc(s);if(c>MAX_C)W.push({lv:'error',msg:'第 '+(i+1)+' 行字元超出上限（'+c+'/180）'});});
   var mlockLine=lines.findIndex(function(l){return l.type==='mlock';});
-  if(mlockLine>0&&!globalCfg.mlock) W.push({lv:'warn',msg:'/mlock 在'+LB(mlockLine)+'，前面的行仍可能被中斷。建議移至第1行，或使用上方全局設定。'});
+  if(mlockLine>0&&!globalCfg.mlock) W.push({lv:'warn',msg:'/mlock 在'+LB(mlockLine)+'，前面的行仍可能被中斷。建議移至第1行，或使用上方全域設定。'});
   var miconCount=lines.filter(function(l){return l.type==='micon';}).length;
   if(miconCount>1) W.push({lv:'warn',msg:'巨集中有 '+miconCount+' 個 /micon，只有第一個圖示生效，其餘被忽略。'});
   var hasNorm=lines.some(function(l){return l.type==='hotbar'&&l.params.zone!=='pvp';});
@@ -1389,7 +1395,7 @@ function validate(lines,globalCfg){
     if(miss) W.push({lv:'error',msg:LB(i)+'：'+miss+'。'});
   });
   // 補強（v16）：其他指令的必填欄位留空時，輸出會留下空的引號 "" 或只剩指令本身，原本沒有任何提示
-  var V_SKIP={tell:1,skill:1,generalskill:1,blueaction:1,pvpaction:1,petaction:1,companionaction:1,item:1,statusoff:1,micon:1,emote:1,em:1,custom:1,chatcountdown:1};
+  var V_SKIP={aaction:1,apa:1,itemsearch:1,tell:1,skill:1,generalskill:1,blueaction:1,pvpaction:1,petaction:1,companionaction:1,item:1,statusoff:1,micon:1,emote:1,em:1,custom:1,chatcountdown:1};
   var V_TEXT={chat:1,echo:1,reply:1,em:1,scomment:1};
   lines.forEach(function(l,i){
     if(l.type==='custom'||!TDEFS[l.type]) return;
@@ -1397,6 +1403,12 @@ function validate(lines,globalCfg){
     var lab=TDEFS[l.type].label;
     if(!V_SKIP[l.type]&&outs.some(function(s){return /(^|\s)""(\s|$)/.test(s);}))
       W.push({lv:'error',msg:LB(i)+'：「'+lab+'」的名稱欄位尚未填寫。'});
+    else if(l.type==='item')
+      W.push({lv:'warn',msg:LB(i)+'：遊戲裡沒有「/item」這個指令（遊戲不能在巨集裡使用道具），放進巨集不會有作用。想在巨集上顯示道具圖示，請改用「巨集圖示」。'});
+    else if(l.type==='aaction'||l.type==='apa')
+      W.push({lv:'warn',msg:LB(i)+'：「/'+(l.type==='apa'?'apa':'aaction')+'」依遊戲資料標示「已不再使用」，放進巨集不會有作用。'});
+    else if(l.type==='itemsearch')
+      W.push({lv:'warn',msg:LB(i)+'：「/isearch」依官方說明不能用在巨集裡，放進巨集不會有作用（只能在對話欄直接輸入）。'});
     else if(V_TEXT[l.type]&&outs.length===1&&/^\/[A-Za-z]+ $/.test(outs[0]))
       W.push({lv:'warn',msg:LB(i)+'：「'+lab+'」的內容是空的。'});
   });
@@ -1457,6 +1469,6 @@ return {
   TGT:TGT,
   WINDOW_LIST:WINDOW_LIST,
   cc:cc,dc:dc,tv:tv,seStr:seStr,waitStr:waitStr,
-  buildLines:buildLines,getAllOutput:getAllOutput,getTotalLines:getTotalLines,validate:validate,doSplit:doSplit,rowMap:rowMap,rowLabel:rowLabel
+  buildLines:buildLines,getAllOutput:getAllOutput,getTotalLines:getTotalLines,validate:validate,doSplit:doSplit,rowMap:rowMap,rowLabel:rowLabel,migrateLine:migrateLine
 };
 });
