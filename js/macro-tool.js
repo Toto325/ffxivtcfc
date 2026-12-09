@@ -50,7 +50,12 @@ var AREAS=M.areas,AREA_BY={},TYPE_AREA={},TYPE_GROUP={},AREA_ORD={};
 AREAS.forEach(function(a,i){AREA_BY[a.id]=a;AREA_ORD[a.id]=i;a.groups.forEach(function(g){g.types.forEach(function(t){TYPE_AREA[t]=a.id;TYPE_GROUP[t]=g.name;});});});
 var AREA_ICON={talk:'ph-chat-circle-dots',act:'ph-sword',target:'ph-crosshair',combat:'ph-shield',char:'ph-horse',emote:'ph-smiley',
   party:'ph-users-three',social:'ph-handshake',status:'ph-user-circle',ui:'ph-browsers',av:'ph-speaker-high',sys:'ph-gear-six'};
+/* 變體（見 tools/build-macro-meta.js 的 VARIANTS）：一個類型裡意義不同的指令，各自成為一張卡片（一張卡片＝一個指令） */
+var VAR_BY_TYPE={};
+AREAS.forEach(function(a){a.groups.forEach(function(g){(g.items||[]).forEach(function(it){if(typeof it==='object')(VAR_BY_TYPE[it.type]=VAR_BY_TYPE[it.type]||[]).push(it);});});});
 var TAGS=M.tags,TAG_TYPES={},TAG_FACET={};
+/* 變體各自帶的標籤（例如「喊話」只屬於 /y、/sh）也算進該類型，這樣在「想做的事」選到它時才找得到 */
+Object.keys(VAR_BY_TYPE).forEach(function(t){VAR_BY_TYPE[t].forEach(function(it){(it.tags||[]).forEach(function(g){if(TAGS[t].indexOf(g)<0)TAGS[t].push(g);});});});
 Object.keys(TAGS).forEach(function(t){TAGS[t].forEach(function(g){(TAG_TYPES[g]=TAG_TYPES[g]||[]).push(t);});});
 Object.keys(M.facets).forEach(function(f){M.facets[f].forEach(function(g){TAG_FACET[g]=f;});});
 var STARTER_TAGS=['溝通','倒數','拍照','表演','一鍵切換','整理','顯示隱藏','提醒','音量','技能','目標','組隊','互動','設定','生產','副本'];
@@ -1110,15 +1115,19 @@ function colorize(t){
   return s;
 }
 function cmdOf(t){var m=/^\/[A-Za-z0-9_]+/.exec(defaultText(t));return m?m[0]:'';}
-/* 一張卡片其實包含好幾個指令（用下拉選單切換）時，卡片上直接列出來，使用者才找得到 */
-var COVERS={
-  chat:{code:'/s /y /sh /p /a /fc /pt /l /cwl /b',tip:'說話 /s、呼喊 /y、喊話 /sh、小隊 /p、團隊 /a、部隊 /fc、戰隊 /pt、通訊貝 /l /l1～/l8、跨服通訊貝 /cwl /cwl1～/cwl8、新人頻道 /b（也可寫 /n、/novice）、默語 /e（在欄位中用「頻道」選單切換）'},
-  targeting:{code:'/ta /tpc /tnpc /tenemy /bt /nt /tlt /tle',tip:'選中目標 /ta、最近的玩家 /tpc、NPC /tnpc、敵人 /tenemy、攻擊自己的敵人 /bt、下一個 /nt、上一個目標 /tlt、上一個敵人 /tle、上一個 /previoustarget'}
-};
+/* 變體（見 tools/build-macro-meta.js 的 VARIANTS）：一個類型裡意義不同的指令，在分類／標籤／搜尋裡各自成為一張卡片。
+   原則：一張卡片 ＝ 一個指令。 */
+function expandType(t,sel){
+  var v=VAR_BY_TYPE[t];if(!v)return[t];
+  var pick=(sel&&sel.length)?v.filter(function(it){return(it.tags||[]).some(function(g){return sel.indexOf(g)>=0;});}):[];
+  return pick.length?pick:v;   /* 標籤有點中特定指令（例如「喊話」）就只列那幾個，否則全列 */
+}
+function itemChip(it,withArea){return typeof it==='string'?chipHTML(it,withArea):chipHTML(it.type,withArea,{params:it.params,name:it.name,code:it.code});}
+function chipsFor(types,withArea,sel){return types.map(function(t){return expandType(t,sel).map(function(it){return itemChip(it,withArea);}).join('');}).join('');}
 function chipHTML(t,withArea,o){
   o=o||{};
-  var sl=splitLabel(t),a=TYPE_AREA[t],g=TYPE_GROUP[t],cv=COVERS[t],code=o.code||(cv&&cv.code)||sl.c||cmdOf(t);
-  return '<button type="button" class="mx-chip a-'+a+'" data-act="chip" data-type="'+t+'"'+(o.params?' data-params="'+esc(JSON.stringify(o.params))+'"':'')+' title="'+esc((!o.code&&cv)?TDEFS[t].label+'：'+cv.tip:TDEFS[t].label)+'">'
+  var sl=splitLabel(t),a=TYPE_AREA[t],g=TYPE_GROUP[t],code=o.code||sl.c||cmdOf(t);
+  return '<button type="button" class="mx-chip a-'+a+'" data-act="chip" data-type="'+t+'"'+(o.params?' data-params="'+esc(JSON.stringify(o.params))+'"':'')+' title="'+esc(o.name?o.name+'（'+TDEFS[t].label+'）':TDEFS[t].label)+'">'
     +'<span class="mx-ib"><i class="ph '+(GROUP_ICON[g]||AREA_ICON[a])+'"></i></span>'
     +'<span class="mx-chip-t"><b>'+esc(o.name||sl.n)+'</b><span class="mx-chip-s"><code>'+esc(code||'建構器')+'</code>'+(withArea?'<em class="mx-chip-a">'+esc(AREA_BY[a].label)+'</em>':'')+'</span></span></button>';
 }
@@ -1160,12 +1169,24 @@ function tagNav(){
   }
   return h+'</div>';
 }
+/* 這一行對應到分類裡的哪一張「變體」卡片（編輯畫面上方的路徑要和分類一致）；沒有對應就回傳 null */
+function variantOfLine(l){
+  var v=VAR_BY_TYPE[l.type];if(!v)return null;
+  var p=l.params||{},key=l.type==='chat'?(p.channel||'p'):l.type==='targeting'?(p.targetCmd||'/bt'):null;
+  if(key==null)return null;
+  var k2=l.type==='chat'?key.replace(/^(l|cwl)$/,'$11').replace(/^(l|cwl)\d$/,'$11'):key;   /* /l、/l3 → 通訊貝 1～8 那張卡；/cwl、/cwl5 → 跨服通訊貝 */
+  for(var i=0;i<v.length;i++){var pm=v[i].params,want=pm.channel!=null?pm.channel:pm.targetCmd;if(want===k2||want===key)return{it:v[i],code:l.type==='chat'?'/'+key:key};}
+  return null;
+}
+function variantGroup(id,type){var a=AREAS.filter(function(x){return TYPE_AREA[type]===x.id;})[0];if(!a)return null;for(var i=0;i<a.groups.length;i++){var its=a.groups[i].items||[];for(var j=0;j<its.length;j++)if(typeof its[j]==='object'&&its[j].id===id)return a.groups[i].name;}return null;}
 function navHTML(){
   var l=ui.sel!=null?getLine(ui.sel):null;
   if(l&&!ui.replacing){
-    var a=TYPE_AREA[l.type],g=TYPE_GROUP[l.type];
+    var a=TYPE_AREA[l.type],g=TYPE_GROUP[l.type],vl=variantOfLine(l),title=TDEFS[l.type].label;
+    if(l.type==='chat'&&(l.params||{}).channel==='e'){g='私人訊息';title='默語（僅自己） /e';}   /* 頻道選 /e ＝ 默語那張卡 */
+    else if(vl){g=variantGroup(vl.it.id,l.type)||g;title=vl.it.name.replace(/（1～8）/,'')+(/\d/.test(vl.code)&&/(l|cwl)\d$/.test(vl.code)?vl.code.replace(/^\/(l|cwl)(\d)$/,function(m,a1,n){return n;}):'')+' '+vl.code;}
     return '<div class="mx-slim a-'+a+'"><span class="mx-ib"><i class="ph '+(GROUP_ICON[g]||AREA_ICON[a])+'"></i></span>'
-      +'<span class="mx-slim-path">'+esc(AREA_BY[a].label)+'<i class="ph ph-caret-right"></i>'+esc(g)+'<i class="ph ph-caret-right"></i><b>'+esc(TDEFS[l.type].label)+'</b></span>'
+      +'<span class="mx-slim-path">'+esc(AREA_BY[a].label)+'<i class="ph ph-caret-right"></i>'+esc(g)+'<i class="ph ph-caret-right"></i><b>'+esc(title)+'</b></span>'
       +'<span class="mx-slim-n"'+(rowOfLine(l.id).icon&&!rowOfLine(l.id).body?' title="圖示指令一律排在整個巨集的最後一行"':'')+'>'+E.rowLabel(rowOfLine(l.id))+'</span><span class="mx-sp"></span>'
       +'<button type="button" class="mx-btn" data-act="replace" title="把這一行換成其他指令"><i class="ph ph-arrows-left-right"></i>更換類型</button>'
       +'<button type="button" class="mx-btn on" data-act="back"><i class="ph ph-plus"></i>新增其他行</button>'+trashBtn()+'</div>';
@@ -1188,18 +1209,25 @@ function areaBody(){
   }
   var a=AREA_BY[ui.area];
   return a.groups.map(function(g){
-    return '<div class="mx-grp"><div class="mx-grp-t"><i class="ph '+(GROUP_ICON[g.name]||AREA_ICON[a.id])+'"></i>'+esc(g.name)+'<small>'+g.types.length+'</small></div><div class="mx-chips">'+g.types.map(function(t){return chipHTML(t,false);}).join('')+'</div></div>';
+    return '<div class="mx-grp"><div class="mx-grp-t"><i class="ph '+(GROUP_ICON[g.name]||AREA_ICON[a.id])+'"></i>'+esc(g.name)+'<small>'+(g.items||g.types).length+'</small></div><div class="mx-chips">'+(g.items||g.types).map(function(it){return itemChip(it,false);}).join('')+'</div></div>';
   }).join('');
 }
 function tagResults(){
   var sel=ui.tags;
   if(!sel.length)return '<div class="mx-empty-t"><i class="ph ph-tag"></i>在上方選一個詞，符合的指令會出現在這裡。<br>想不到要用哪一個也沒關係，多選幾個看看。</div>';
-  var res=scoreTypes(sel);
-  return '<div class="mx-sect"><i class="ph ph-tag"></i>找到 '+res.length+' 個相關指令<small>排在前面的最符合</small></div><div class="mx-chips mx-res">'+res.map(function(t){return chipHTML(t,true);}).join('')+'</div>';
+  var res=scoreTypes(sel),n=0;res.forEach(function(t){n+=expandType(t,sel).length;});
+  return '<div class="mx-sect"><i class="ph ph-tag"></i>找到 '+n+' 個相關指令<small>排在前面的最符合</small></div><div class="mx-chips mx-res">'+chipsFor(res,true,sel)+'</div>';
 }
 function hitName(h){
-  var n=splitLabel(h.type).n;
-  if(h.params&&h.params.channel){for(var i=0;i<CH.length;i++)if(CH[i].v===h.params.channel){n=n+' · '+CH[i].l.replace(/\s*\/.*$/,'').replace(/（.*）/,'');break;}}
+  var n=splitLabel(h.type).n,v=VAR_BY_TYPE[h.type];
+  /* 「目錄型」卡片（296 個情感動作、55 個選單視窗）：搜尋結果顯示各自的名稱，而不是全部都叫「情感動作」「開啟選單視窗」 */
+  if(h.params&&h.type==='emote'&&h.params.emoteName){for(var e=0;e<E.EMOTES.length;e++)if(E.EMOTES[e].v===h.params.emoteName)return E.EMOTES[e].l.replace(/\s*\/[A-Za-z0-9_]+\s*/,'').trim()||n;}
+  if(h.params&&h.type==='openwindow'&&h.params.winCmd&&E.WINDOW_LIST){for(var w=0;w<E.WINDOW_LIST.length;w++)if(E.WINDOW_LIST[w].v===h.params.winCmd)return E.WINDOW_LIST[w].l.replace(/\s*\/[A-Za-z0-9_+]+\s*/,'').trim()||n;}
+  if(v&&h.params){
+    for(var i=0;i<v.length;i++){var pm=v[i].params,ok=true;for(var k in pm)if(h.params[k]!==pm[k]){ok=false;break;}if(ok)return v[i].name;}
+    if(h.params.channel){for(var j=0;j<CH.length;j++)if(CH[j].v===h.params.channel)return CH[j].l.replace(/\s*\/.*$/,'').replace(/（.*）/,'');}
+    if(h.params.targetCmd){for(var m=0;m<v.length;m++)if(v[m].params.targetCmd===h.params.targetCmd)return v[m].name;}
+  }
   return n;
 }
 function hitSample(h){try{return buildLines({id:0,type:h.type,params:h.params||{},repeat:1})[0].replace(/\s+$/,'');}catch(e){return h.cmd;}}
@@ -1214,7 +1242,7 @@ function searchBody(){
   if(ex.length)h+='<div class="mx-sect"><i class="ph ph-keyboard"></i>指令完全相符</div><div class="mx-chips">'+mk(ex)+'</div>';
   if(pf.length)h+='<div class="mx-sect"><i class="ph ph-keyboard"></i>相近指令<small>'+esc(q.charAt(0)==='/'?q:'/'+q)+' 開頭</small></div><div class="mx-chips">'+mk(pf)+'</div>';
   var others=searchTypes(q).filter(function(t){return !seen[t];}).slice(0,12);
-  if(others.length)h+='<div class="mx-sect"><i class="ph ph-magnifying-glass"></i>名稱或標籤相符</div><div class="mx-chips">'+others.map(function(t){return chipHTML(t,true);}).join('')+'</div>';
+  if(others.length)h+='<div class="mx-sect"><i class="ph ph-magnifying-glass"></i>名稱或標籤相符</div><div class="mx-chips">'+chipsFor(others,true,null)+'</div>';
   if(!h)h='<div class="mx-empty-t"><i class="ph ph-magnifying-glass"></i>找不到符合的指令。<br>可以改試「想做的事」標籤，或輸入完整指令後按 Enter 直接加入。</div>';
   return h;
 }

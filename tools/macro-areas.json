@@ -4,15 +4,159 @@
   {
    "id": "talk",
    "label": "聊天通報",
-   "count": 11,
+   "count": 20,
    "groups": [
     {
-     "name": "發言",
+     "name": "附近發言",
      "types": [
-      "chat",
+      "chat"
+     ],
+     "items": [
+      {
+       "id": "chat:s",
+       "type": "chat",
+       "name": "說話",
+       "code": "/s",
+       "params": {
+        "channel": "s"
+       },
+       "tags": [
+        "說話"
+       ]
+      },
+      {
+       "id": "chat:y",
+       "type": "chat",
+       "name": "呼喊",
+       "code": "/y",
+       "params": {
+        "channel": "y"
+       },
+       "tags": [
+        "喊話"
+       ]
+      },
+      {
+       "id": "chat:sh",
+       "type": "chat",
+       "name": "喊話",
+       "code": "/sh",
+       "params": {
+        "channel": "sh"
+       },
+       "tags": [
+        "喊話"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "隊伍與社群頻道",
+     "types": [
+      "chat"
+     ],
+     "items": [
+      {
+       "id": "chat:p",
+       "type": "chat",
+       "name": "小隊",
+       "code": "/p",
+       "params": {
+        "channel": "p"
+       },
+       "tags": [
+        "小隊",
+        "通知隊友"
+       ]
+      },
+      {
+       "id": "chat:a",
+       "type": "chat",
+       "name": "團隊",
+       "code": "/a",
+       "params": {
+        "channel": "a"
+       },
+       "tags": [
+        "組隊"
+       ]
+      },
+      {
+       "id": "chat:fc",
+       "type": "chat",
+       "name": "部隊",
+       "code": "/fc",
+       "params": {
+        "channel": "fc"
+       },
+       "tags": []
+      },
+      {
+       "id": "chat:pt",
+       "type": "chat",
+       "name": "戰隊",
+       "code": "/pt",
+       "params": {
+        "channel": "pt"
+       },
+       "tags": [
+        "PvP"
+       ]
+      },
+      {
+       "id": "chat:l1",
+       "type": "chat",
+       "name": "通訊貝（1～8）",
+       "code": "/l1～/l8",
+       "params": {
+        "channel": "l1"
+       },
+       "tags": []
+      },
+      {
+       "id": "chat:cwl1",
+       "type": "chat",
+       "name": "跨服通訊貝（1～8）",
+       "code": "/cwl1～/cwl8",
+       "params": {
+        "channel": "cwl1"
+       },
+       "tags": []
+      },
+      {
+       "id": "chat:b",
+       "type": "chat",
+       "name": "新人頻道",
+       "code": "/b",
+       "params": {
+        "channel": "b"
+       },
+       "tags": [
+        "新人"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "私人訊息",
+     "types": [
       "echo",
       "tell",
-      "reply",
+      "reply"
+     ],
+     "items": [
+      "echo",
+      "tell",
+      "reply"
+     ]
+    },
+    {
+     "name": "其他發言",
+     "types": [
+      "qchat",
+      "chatcountdown"
+     ],
+     "items": [
       "qchat",
       "chatcountdown"
      ]
@@ -22,11 +166,20 @@
      "types": [
       "cl",
       "cth"
+     ],
+     "items": [
+      "cl",
+      "cth"
      ]
     },
     {
      "name": "隨機與提醒",
      "types": [
+      "random",
+      "dice",
+      "alarm"
+     ],
+     "items": [
       "random",
       "dice",
       "alarm"
@@ -49,11 +202,24 @@
       "petaction",
       "companionaction",
       "bluespellbook"
+     ],
+     "items": [
+      "skill",
+      "generalskill",
+      "blueaction",
+      "pvpaction",
+      "petaction",
+      "companionaction",
+      "bluespellbook"
      ]
     },
     {
      "name": "輪換與複唱",
      "types": [
+      "abilityrotation",
+      "recast"
+     ],
+     "items": [
       "abilityrotation",
       "recast"
      ]
@@ -62,6 +228,9 @@
      "name": "道具",
      "types": [
       "itemsort"
+     ],
+     "items": [
+      "itemsort"
      ]
     }
    ]
@@ -69,12 +238,125 @@
   {
    "id": "target",
    "label": "目標標記",
-   "count": 7,
+   "count": 15,
    "groups": [
     {
-     "name": "目標操作",
+     "name": "選中目標",
      "types": [
-      "targeting",
+      "targeting"
+     ],
+     "items": [
+      {
+       "id": "targeting:bt",
+       "type": "targeting",
+       "name": "選中敵視目標（最常用）",
+       "code": "/bt",
+       "params": {
+        "targetCmd": "/bt"
+       },
+       "tags": [
+        "選怪"
+       ]
+      },
+      {
+       "id": "targeting:ta",
+       "type": "targeting",
+       "name": "選中指定目標",
+       "code": "/ta",
+       "params": {
+        "targetCmd": "/ta"
+       },
+       "tags": []
+      },
+      {
+       "id": "targeting:tpc",
+       "type": "targeting",
+       "name": "選中最近玩家",
+       "code": "/tpc",
+       "params": {
+        "targetCmd": "/tpc"
+       },
+       "tags": []
+      },
+      {
+       "id": "targeting:tnpc",
+       "type": "targeting",
+       "name": "選中最近 NPC",
+       "code": "/tnpc",
+       "params": {
+        "targetCmd": "/tnpc"
+       },
+       "tags": []
+      },
+      {
+       "id": "targeting:tenemy",
+       "type": "targeting",
+       "name": "選中最近敵人",
+       "code": "/tenemy",
+       "params": {
+        "targetCmd": "/tenemy"
+       },
+       "tags": [
+        "選怪"
+       ]
+      },
+      {
+       "id": "targeting:nt",
+       "type": "targeting",
+       "name": "選中下一個目標",
+       "code": "/nt",
+       "params": {
+        "targetCmd": "/nt"
+       },
+       "tags": [
+        "攻擊順序"
+       ]
+      },
+      {
+       "id": "targeting:previoustarget",
+       "type": "targeting",
+       "name": "選中上一個目標",
+       "code": "/previoustarget",
+       "params": {
+        "targetCmd": "/previoustarget"
+       },
+       "tags": [
+        "攻擊順序"
+       ]
+      },
+      {
+       "id": "targeting:tlt",
+       "type": "targeting",
+       "name": "重新選中上次目標",
+       "code": "/tlt",
+       "params": {
+        "targetCmd": "/tlt"
+       },
+       "tags": []
+      },
+      {
+       "id": "targeting:tle",
+       "type": "targeting",
+       "name": "重新選中前次敵人",
+       "code": "/tle",
+       "params": {
+        "targetCmd": "/tle"
+       },
+       "tags": [
+        "選怪"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "目標關聯",
+     "types": [
+      "assist",
+      "focustarget",
+      "facetarget",
+      "lockon"
+     ],
+     "items": [
       "assist",
       "focustarget",
       "facetarget",
@@ -84,6 +366,10 @@
     {
      "name": "標記",
      "types": [
+      "marking",
+      "waymark"
+     ],
+     "items": [
       "marking",
       "waymark"
      ]
@@ -103,11 +389,23 @@
       "autotarget",
       "targetself",
       "groundclick"
+     ],
+     "items": [
+      "autolockon",
+      "autofacetarget",
+      "autotarget",
+      "targetself",
+      "groundclick"
      ]
     },
     {
      "name": "戰鬥",
      "types": [
+      "levelsync",
+      "statusoff",
+      "duelswitch"
+     ],
+     "items": [
       "levelsync",
       "statusoff",
       "duelswitch"
@@ -118,11 +416,22 @@
      "types": [
       "actionerror",
       "recasterror"
+     ],
+     "items": [
+      "actionerror",
+      "recasterror"
      ]
     },
     {
      "name": "魔素板",
      "types": [
+      "magiaright",
+      "magialeft",
+      "magiaattack",
+      "magiadefense",
+      "magiaauto"
+     ],
+     "items": [
       "magiaright",
       "magialeft",
       "magiaattack",
@@ -143,6 +452,11 @@
       "automove",
       "follow",
       "battlemode"
+     ],
+     "items": [
+      "automove",
+      "follow",
+      "battlemode"
      ]
     },
     {
@@ -151,11 +465,23 @@
       "gearset",
       "visor",
       "fashion"
+     ],
+     "items": [
+      "gearset",
+      "visor",
+      "fashion"
      ]
     },
     {
      "name": "坐騎與寵物",
      "types": [
+      "mount",
+      "minion",
+      "petsize",
+      "petmirage",
+      "ridepillion"
+     ],
+     "items": [
       "mount",
       "minion",
       "petsize",
@@ -176,11 +502,22 @@
       "emote",
       "em",
       "emotelog"
+     ],
+     "items": [
+      "emote",
+      "em",
+      "emotelog"
      ]
     },
     {
      "name": "拍照",
      "types": [
+      "gpose",
+      "facecamera",
+      "idlingcamera",
+      "tiltcamera"
+     ],
+     "items": [
       "gpose",
       "facecamera",
       "idlingcamera",
@@ -205,11 +542,27 @@
       "leader",
       "leave",
       "psort"
+     ],
+     "items": [
+      "partycmd",
+      "join",
+      "decline",
+      "invite",
+      "kick",
+      "leader",
+      "leave",
+      "psort"
      ]
     },
     {
      "name": "準備確認與倒數",
      "types": [
+      "countdown_sys",
+      "readycheck",
+      "ready",
+      "notready"
+     ],
+     "items": [
       "countdown_sys",
       "readycheck",
       "ready",
@@ -228,11 +581,20 @@
      "types": [
       "trade",
       "check"
+     ],
+     "items": [
+      "trade",
+      "check"
      ]
     },
     {
      "name": "搜尋與好友",
      "types": [
+      "search",
+      "friendlist",
+      "blacklist"
+     ],
+     "items": [
       "search",
       "friendlist",
       "blacklist"
@@ -242,11 +604,19 @@
      "name": "鑲嵌",
      "types": [
       "meldrequest"
+     ],
+     "items": [
+      "meldrequest"
      ]
     },
     {
      "name": "新人頻道",
      "types": [
+      "nnetwork",
+      "nnetworkinvitation",
+      "nnetworkleave"
+     ],
+     "items": [
       "nnetwork",
       "nnetworkinvitation",
       "nnetworkleave"
@@ -268,11 +638,23 @@
       "scomment",
       "bstatus",
       "title"
+     ],
+     "items": [
+      "busy",
+      "away",
+      "roleplaying",
+      "scomment",
+      "bstatus",
+      "title"
      ]
     },
     {
      "name": "招募中",
      "types": [
+      "lfp",
+      "lfm"
+     ],
+     "items": [
       "lfp",
       "lfm"
      ]
@@ -294,11 +676,27 @@
       "hudreset",
       "uireset",
       "jobhudmode"
+     ],
+     "items": [
+      "openwindow",
+      "hud",
+      "chatlog",
+      "uiscale",
+      "hudreset",
+      "uireset",
+      "jobhudmode"
      ]
     },
     {
      "name": "名牌與目標線",
      "types": [
+      "nameplatedisp",
+      "nameplatetype",
+      "targetring",
+      "targetline",
+      "linkline"
+     ],
+     "items": [
       "nameplatedisp",
       "nameplatetype",
       "targetring",
@@ -314,11 +712,26 @@
       "legacymark",
       "autosheathe",
       "battleeffect"
+     ],
+     "items": [
+      "displayhead",
+      "displayarms",
+      "legacymark",
+      "autosheathe",
+      "battleeffect"
      ]
     },
     {
      "name": "熱鍵欄",
      "types": [
+      "hotbar",
+      "pvphotbar",
+      "chotbar",
+      "pvpchotbar",
+      "chotbardisplay",
+      "chotbartype"
+     ],
+     "items": [
       "hotbar",
       "pvphotbar",
       "chotbar",
@@ -338,6 +751,9 @@
      "name": "圖像",
      "types": [
       "gpreset"
+     ],
+     "items": [
+      "gpreset"
      ]
     },
     {
@@ -348,11 +764,27 @@
       "mountbgm",
       "voice",
       "performsounds"
+     ],
+     "items": [
+      "mastervolume",
+      "bgm",
+      "mountbgm",
+      "voice",
+      "performsounds"
      ]
     },
     {
      "name": "音效",
      "types": [
+      "soundeffects",
+      "soundeffectsself",
+      "soundeffectsparty",
+      "soundeffectsother",
+      "systemsounds",
+      "systemsoundsspeaker",
+      "ambientsounds"
+     ],
+     "items": [
       "soundeffects",
       "soundeffectsself",
       "soundeffectsparty",
@@ -376,11 +808,24 @@
       "mlock",
       "merror_line",
       "wait_line"
+     ],
+     "items": [
+      "micon",
+      "mlock",
+      "merror_line",
+      "wait_line"
      ]
     },
     {
      "name": "遊戲系統",
      "types": [
+      "playtime",
+      "logout",
+      "shutdown",
+      "instance",
+      "patchnote"
+     ],
+     "items": [
       "playtime",
       "logout",
       "shutdown",
@@ -392,11 +837,20 @@
      "name": "自訂",
      "types": [
       "custom"
+     ],
+     "items": [
+      "custom"
      ]
     },
     {
      "name": "遊戲不支援（保留給舊資料）",
      "types": [
+      "item",
+      "itemsearch",
+      "aaction",
+      "apa"
+     ],
+     "items": [
       "item",
       "itemsearch",
       "aaction",
