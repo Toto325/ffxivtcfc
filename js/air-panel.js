@@ -133,10 +133,21 @@ app.buildAir = function () {
 <div class="sub-search-opts">
   <div class="sub-search-opt"><label class="sub-lbl" for="air-loot-sort"><i class="ph ph-arrows-down-up"></i>結果排序依據</label><select id="air-loot-sort" class="sub-sel"><option value="exp">EXP 效率（預設）</option><option value="time">最短耗時</option><option value="total">最高經驗值</option><option value="coverage" disabled>物品覆蓋效率（先選必須獲得物品）</option><option value="count" disabled>物品數量效率（先選必須獲得物品）</option></select></div>
   <div class="sub-search-opt"><label class="sub-lbl" for="air-max-stops"><i class="ph ph-map-pin-line"></i>站數上限</label><select id="air-max-stops" class="sub-sel"><option value="5">不限（最多5站）</option><option value="1">只算1站</option><option value="2">最多2站</option><option value="3">最多3站</option><option value="4">最多4站</option></select></div>
+  <div class="sub-search-opt" id="air-exp-opt"><label class="sub-lbl" for="air-exp-btn"><i class="ph ph-trend-up"></i>經驗值範圍</label>
+    <div class="wl-dd craft-dd explore-dd sub-exp-dd" id="air-exp-dd">
+      <button type="button" class="wl-dd-btn" id="air-exp-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="air-exp-pop"><span id="air-exp-btn-txt">不限</span><i class="ph ph-caret-down"></i></button>
+      <div class="wl-dd-list sub-exp-pop" id="air-exp-pop" role="dialog" aria-label="整趟路線經驗值範圍" hidden>
+        <div class="sub-exp-pop-row"><label class="sub-lbl" for="air-exp-min">最少</label><input type="number" id="air-exp-min" class="sub-inp" min="0" step="1000" inputmode="numeric" placeholder="不限"></div>
+        <div class="sub-exp-pop-row"><label class="sub-lbl" for="air-exp-max">最多</label><input type="number" id="air-exp-max" class="sub-inp" min="0" step="1000" inputmode="numeric" placeholder="不限"></div>
+        <div class="sub-exp-pop-hint">整趟路線（所有站加總）的經驗值，留空＝不限</div>
+        <div class="sub-exp-pop-acts"><button type="button" id="air-exp-next-btn" class="sub-owned-mini-btn" title="把「最少」設為升到下一級所需的經驗值"><i class="ph ph-arrow-fat-up"></i>下一級所需</button><button type="button" id="air-exp-clear-btn" class="sub-owned-mini-btn"><i class="ph ph-x-circle"></i>清除</button></div>
+      </div>
+    </div>
+  </div>
 </div>
 ${app.exploreUi.searchRowHtml('air-search-btn')}
 <div class="sub-filters-section">
-  <button id="air-filters-hdr" class="sub-filters-hdr" type="button"><i class="ph ph-funnel"></i><span>篩選條件</span><span class="sub-filters-tag" id="air-exp-tag" hidden></span><i class="ph ph-caret-down fh-caret"></i></button>
+  <button id="air-filters-hdr" class="sub-filters-hdr" type="button"><i class="ph ph-funnel"></i><span>篩選條件</span><i class="ph ph-caret-down fh-caret"></i></button>
   <div id="air-filters-panel" class="sub-filters-panel">
 <div class="sub-opts-row">
   <div class="sub-segrow">
@@ -145,7 +156,6 @@ ${app.exploreUi.searchRowHtml('air-search-btn')}
   </div>
   <label class="sub-chk-lbl sub-chip-lbl"><input type="checkbox" id="air-letter"><i class="ph ph-text-aa"></i>只顯示目的地編號</label>
 </div>
-<div class="sub-opts-row sub-time-exp">
 <div class="sub-opts-row" id="air-dur-row">
   <label class="sub-lbl sub-lbl-lead" for="air-days"><i class="ph ph-timer"></i>天</label><input type="number" id="air-days" class="sub-inp" value="0" min="0">
   <label class="sub-lbl" for="air-hrs">小時</label><input type="number" id="air-hrs" class="sub-inp" value="0" min="0" max="23">
@@ -166,15 +176,6 @@ ${app.exploreUi.searchRowHtml('air-search-btn')}
     <input type="datetime-local" id="air-target-native" class="sub-native-dt" tabindex="-1" aria-hidden="true">
   </span>
   <span class="sub-target-hint" id="air-target-hint"></span>
-</div>
-  <span class="sub-exp-grp" id="air-exp-row">
-    <label class="sub-lbl sub-lbl-lead" for="air-exp-min"><i class="ph ph-trend-up"></i>經驗值範圍</label>
-    <input type="number" id="air-exp-min" class="sub-inp sub-exp-inp" min="0" step="1000" inputmode="numeric" placeholder="最少" aria-label="整趟路線經驗值下限">
-    <span class="sub-exp-sep" aria-hidden="true">～</span>
-    <input type="number" id="air-exp-max" class="sub-inp sub-exp-inp" min="0" step="1000" inputmode="numeric" placeholder="最多" aria-label="整趟路線經驗值上限">
-    <button type="button" id="air-exp-next-btn" class="sub-owned-mini-btn" title="把「最少」設為升到下一級所需的經驗值"><i class="ph ph-arrow-fat-up"></i>下一級所需</button>
-    <span class="sub-exp-badge" data-tip="整趟路線（所有站加總）的經驗值範圍。\n兩格都可以留空＝不限；只填「最多」就是經驗值上限。"><i class="ph ph-info"></i></span>
-  </span>
 </div>
 <div class="sub-filter-row">
   <div class="sub-filter-col"><label class="sub-lbl sub-lbl-is-inc"><i class="ph ph-plus-circle"></i>必須包含目的地</label><div class="sub-multisel-wrap" id="air-inc-wrap"></div></div>
@@ -541,11 +542,23 @@ app.exploreUi.enhanceAll(root);
   }));
 
 /* ── 經驗值範圍（整趟路線總經驗）：兩格都可留空＝不限；只填「最多」＝上限 ── */
-const expMinEl=root.querySelector('#air-exp-min'),expMaxEl=root.querySelector('#air-exp-max'),expTagEl=root.querySelector('#air-exp-tag'),expNextBtn=root.querySelector('#air-exp-next-btn');
+const expMinEl=root.querySelector('#air-exp-min'),expMaxEl=root.querySelector('#air-exp-max'),expNextBtn=root.querySelector('#air-exp-next-btn');
 const readExpRange=()=>{const n=el=>Math.max(0,Math.floor(Number(el&&el.value))||0);return{min:n(expMinEl),max:n(expMaxEl)};};
 const expRangeText=r=>r.min&&r.max?`${r.min.toLocaleString()}～${r.max.toLocaleString()}`:r.max?`≤ ${r.max.toLocaleString()}`:r.min?`≥ ${r.min.toLocaleString()}`:'';
-/* 「篩選條件」標題旁的小標籤：有設定時顯示；精簡模式把篩選區收起來時也看得到，避免忘記自己套用了條件 */
-const updateExpTag=()=>{if(!expTagEl)return;const t=expRangeText(readExpRange());expTagEl.hidden=!t;expTagEl.innerHTML=t?`<i class="ph ph-trend-up"></i>經驗 ${t}`:'';};
+/* 開關浮層：做法與其他下拉選單一致（開一個、其餘關閉；點外面或按 Esc 關閉） */
+const expDd=root.querySelector('#air-exp-dd'),expBtn=root.querySelector('#air-exp-btn'),expBtnTxt=root.querySelector('#air-exp-btn-txt'),expPop=root.querySelector('#air-exp-pop'),expClearBtn=root.querySelector('#air-exp-clear-btn');
+/* 按鈕文字＝目前狀態：沒設定顯示「不限」，有設定顯示「≤ 30,000」並亮起金色；
+   這個控制項放在搜尋鈕上方、永遠看得到，所以不需要另外的提示標籤 */
+const updateExpTag=()=>{const t=expRangeText(readExpRange());if(expBtnTxt)expBtnTxt.textContent=t||'不限';if(expDd)expDd.classList.toggle('is-active',!!t);};
+const closeExpPop=()=>{if(!expPop)return;expPop.hidden=true;if(expDd)expDd.classList.remove('open');if(expBtn)expBtn.setAttribute('aria-expanded','false');};
+if(expBtn&&expPop)expBtn.addEventListener('click',e=>{
+  e.stopPropagation();
+  const was=!expPop.hidden;
+  document.querySelectorAll('.explore-dd .wl-dd-list').forEach(l=>{l.hidden=true;l.parentNode.classList.remove('open');});
+  if(!was){expPop.hidden=false;expDd.classList.add('open');expBtn.setAttribute('aria-expanded','true');}
+});
+document.addEventListener('click',e=>{if(root.isConnected&&expDd&&!expDd.contains(e.target))closeExpPop();});
+document.addEventListener('keydown',e=>{if(root.isConnected&&e.key==='Escape'&&expPop&&!expPop.hidden){closeExpPop();e.stopPropagation();}},true);
 let expRerunT=null;
 /* 稍微延遲再重新搜尋：長按 ＋／－ 連續調整時，不會每跳一次就跑一次計算 */
 const rerunIfSearched=()=>{clearTimeout(expRerunT);expRerunT=setTimeout(()=>{if(hasSearched){const b=root.querySelector('#air-search-btn');if(b)b.click();}},450);};
@@ -553,6 +566,7 @@ const rerunIfSearched=()=>{clearTimeout(expRerunT);expRerunT=setTimeout(()=>{if(
 if(expNextBtn)expNextBtn.addEventListener('click',()=>{const need=(AIR_RANKS[airRank]||[])[0];if(!need||!expMinEl)return;expMinEl.value=need;updateExpTag();rerunIfSearched();});
 /* 空結果提示裡的「取消經驗值範圍」按鈕：放寬由玩家自己決定，不會自動改動結果 */
 root.addEventListener('click',e=>{if(!(e.target.closest&&e.target.closest('[data-exp-relax]')))return;if(expMinEl)expMinEl.value='';if(expMaxEl)expMaxEl.value='';updateExpTag();const b=root.querySelector('#air-search-btn');if(b)b.click();});
+if(expClearBtn)expClearBtn.addEventListener('click',()=>{if(expMinEl)expMinEl.value='';if(expMaxEl)expMaxEl.value='';updateExpTag();rerunIfSearched();});
 updateExpTag();
 
 

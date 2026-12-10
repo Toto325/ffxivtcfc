@@ -1903,18 +1903,15 @@ html[data-nav-mode="top"] .news-outer,
 .explore-dd .wl-dd-opt.is-disabled:hover,.explore-dd .wl-dd-opt.is-disabled:focus-visible{background:transparent;color:var(--main)}
 
 /* ── 經驗值範圍篩選（潛水艇／飛空艇共用）──
-   放在「篩選條件」展開區內，預設空白＝不限；不佔用主畫面。 */
+   跟「結果排序依據」「站數上限」同一排：外觀沿用自製下拉，點開是一個小浮層（最少／最多）。
+   沒設定時顯示「不限」，有設定時按鈕亮起金色並顯示範圍。 */
 .sub-stepper-inp.sub-stepper-inp-exp{width:84px !important}
-.sub-mogship .sub-exp-grp{display:inline-flex;align-items:center;flex-wrap:wrap;gap:8px 10px}
-/* 時間設定（剩餘時長／指定收成時間）與經驗值範圍同一個容器：
-   寬度夠就並排；不夠時經驗值範圍整組掉到時間設定的「下面」，不會插在時間控制中間 */
-.sub-mogship .sub-time-exp{gap:10px 28px}
-.sub-mogship .sub-time-exp > .sub-opts-row{margin:0}
-.sub-mogship .sub-exp-grp .sub-exp-sep{color:var(--dim);user-select:none}
-.sub-mogship .sub-exp-grp .sub-owned-mini-btn:disabled{opacity:.4;cursor:not-allowed}
-.sub-mogship .sub-exp-grp .sub-owned-mini-btn:disabled:hover{color:inherit;background:rgba(0,0,0,.35);border-color:var(--tb)}
-/* 「篩選條件」標題旁的提示標籤：只有套用中才顯示 */
-.sub-filters-tag{display:inline-flex;align-items:center;gap:4px;padding:1px 9px;border:1px solid rgba(197,160,89,.55);border-radius:999px;background:rgba(197,160,89,.16);color:var(--gold-bright);font-size:11px;letter-spacing:.3px;line-height:1.6;white-space:nowrap}
-.sub-filters-tag[hidden]{display:none}
-.sub-mogship .sub-filters-hdr .sub-filters-tag .ph{font-size:12px;color:inherit}
+.sub-mogship .sub-exp-pop{width:256px;min-width:0;padding:11px 13px;display:flex;flex-direction:column;gap:10px;overflow:visible}
+.sub-mogship .sub-exp-pop[hidden]{display:none}
+.sub-mogship .sub-exp-pop-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.sub-mogship .sub-exp-pop-hint{font-size:11.5px;line-height:1.5;color:var(--dim);white-space:normal}
+.sub-mogship .sub-exp-pop-acts{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
+.sub-mogship .sub-exp-pop-acts .sub-owned-mini-btn:disabled{opacity:.4;cursor:not-allowed}
+.sub-mogship .sub-exp-pop-acts .sub-owned-mini-btn:disabled:hover{color:inherit;background:rgba(0,0,0,.35);border-color:var(--tb)}
+.sub-mogship .sub-exp-dd.is-active .wl-dd-btn{border-color:var(--gold-bright);background:linear-gradient(180deg,rgba(197,160,89,.3),rgba(197,160,89,.12));color:var(--gold-bright);font-weight:600}
 .sub-exp-relax-wrap{margin-top:10px;display:flex;justify-content:center}
