@@ -136,7 +136,7 @@ app.buildAir = function () {
 </div>
 ${app.exploreUi.searchRowHtml('air-search-btn')}
 <div class="sub-filters-section">
-  <button id="air-filters-hdr" class="sub-filters-hdr" type="button"><i class="ph ph-funnel"></i><span>篩選條件</span><i class="ph ph-caret-down fh-caret"></i></button>
+  <button id="air-filters-hdr" class="sub-filters-hdr" type="button"><i class="ph ph-funnel"></i><span>篩選條件</span><span class="sub-filters-tag" id="air-exp-tag" hidden></span><i class="ph ph-caret-down fh-caret"></i></button>
   <div id="air-filters-panel" class="sub-filters-panel">
 <div class="sub-opts-row">
   <div class="sub-segrow">
@@ -165,6 +165,14 @@ ${app.exploreUi.searchRowHtml('air-search-btn')}
     <input type="datetime-local" id="air-target-native" class="sub-native-dt" tabindex="-1" aria-hidden="true">
   </span>
   <span class="sub-target-hint" id="air-target-hint"></span>
+</div>
+<div class="sub-opts-row sub-exp-row" id="air-exp-row">
+  <label class="sub-lbl sub-lbl-lead" for="air-exp-min"><i class="ph ph-trend-up"></i>經驗值範圍</label>
+  <input type="number" id="air-exp-min" class="sub-inp sub-exp-inp" min="0" step="1000" inputmode="numeric" placeholder="最少" aria-label="整趟路線經驗值下限">
+  <span class="sub-exp-sep" aria-hidden="true">～</span>
+  <input type="number" id="air-exp-max" class="sub-inp sub-exp-inp" min="0" step="1000" inputmode="numeric" placeholder="最多" aria-label="整趟路線經驗值上限">
+  <button type="button" id="air-exp-next-btn" class="sub-owned-mini-btn" title="把「最少」設為升到下一級所需的經驗值"><i class="ph ph-arrow-fat-up"></i>下一級所需</button>
+  <span class="sub-exp-badge" data-tip="整趟路線（所有站加總）的經驗值範圍。\n兩格都可以留空＝不限；只填「最多」就是經驗值上限。"><i class="ph ph-info"></i></span>
 </div>
 <div class="sub-filter-row">
   <div class="sub-filter-col"><label class="sub-lbl sub-lbl-is-inc"><i class="ph ph-plus-circle"></i>必須包含目的地</label><div class="sub-multisel-wrap" id="air-inc-wrap"></div></div>
@@ -201,6 +209,8 @@ app.exploreUi.enhanceAll(root);
     const letterChk = root.querySelector('#air-letter'); if (letterChk) letterChk.checked = !!savedFilter.letterOnly;
     const sortSel0 = root.querySelector('#air-loot-sort'); if (sortSel0 && savedFilter.sortBy && sortSel0.querySelector(`option[value="${savedFilter.sortBy}"]`)) sortSel0.value = savedFilter.sortBy;
     const stopSel0 = root.querySelector('#air-max-stops'); if (stopSel0 && savedFilter.maxStops && stopSel0.querySelector(`option[value="${savedFilter.maxStops}"]`)) stopSel0.value = String(savedFilter.maxStops);
+    const eMin0 = root.querySelector('#air-exp-min'); if (eMin0 && savedFilter.expMin) eMin0.value = savedFilter.expMin;
+    const eMax0 = root.querySelector('#air-exp-max'); if (eMax0 && savedFilter.expMax) eMax0.value = savedFilter.expMax;
   }
 
   /* ── 路線搜尋的「擁有部件」模式（架構比照 sub-panel.js）── */
@@ -420,6 +430,7 @@ app.exploreUi.enhanceAll(root);
     const expEl = root.querySelector('#air-exp-next');
     if (expEl) {
       const expToNext = (AIR_RANKS[airRank] || [])[0];
+      { const nb = root.querySelector('#air-exp-next-btn'); if (nb) nb.disabled = !expToNext; }
       expEl.innerHTML=expToNext?`<i class="ph ph-arrow-fat-up"></i>下一級 <b>${expToNext.toLocaleString()}</b> 經驗值`:(AIR_RANKS[airRank]?'<i class="ph ph-crown"></i>已達最高等級':'');
     }
     const expBadge = root.querySelector('#air-exp-badge');
@@ -525,12 +536,25 @@ app.exploreUi.enhanceAll(root);
     if (hasSearched) root.querySelector('#air-search-btn')?.click();
   }));
 
+/* ── 經驗值範圍（整趟路線總經驗）：兩格都可留空＝不限；只填「最多」＝上限 ── */
+const expMinEl=root.querySelector('#air-exp-min'),expMaxEl=root.querySelector('#air-exp-max'),expTagEl=root.querySelector('#air-exp-tag'),expNextBtn=root.querySelector('#air-exp-next-btn');
+const readExpRange=()=>{const n=el=>Math.max(0,Math.floor(Number(el&&el.value))||0);return{min:n(expMinEl),max:n(expMaxEl)};};
+const expRangeText=r=>r.min&&r.max?`${r.min.toLocaleString()}～${r.max.toLocaleString()}`:r.max?`≤ ${r.max.toLocaleString()}`:r.min?`≥ ${r.min.toLocaleString()}`:'';
+/* 「篩選條件」標題旁的小標籤：有設定時顯示；精簡模式把篩選區收起來時也看得到，避免忘記自己套用了條件 */
+const updateExpTag=()=>{if(!expTagEl)return;const t=expRangeText(readExpRange());expTagEl.hidden=!t;expTagEl.innerHTML=t?`<i class="ph ph-trend-up"></i>經驗 ${t}`:'';};
+const rerunIfSearched=()=>{if(hasSearched){const b=root.querySelector('#air-search-btn');if(b)b.click();}};
+[expMinEl,expMaxEl].forEach(el=>{if(!el)return;el.addEventListener('input',updateExpTag);el.addEventListener('change',()=>{updateExpTag();rerunIfSearched();});});
+if(expNextBtn)expNextBtn.addEventListener('click',()=>{const need=(AIR_RANKS[airRank]||[])[0];if(!need||!expMinEl)return;expMinEl.value=need;updateExpTag();rerunIfSearched();});
+/* 空結果提示裡的「取消經驗值範圍」按鈕：放寬由玩家自己決定，不會自動改動結果 */
+root.addEventListener('click',e=>{if(!(e.target.closest&&e.target.closest('[data-exp-relax]')))return;if(expMinEl)expMinEl.value='';if(expMaxEl)expMaxEl.value='';updateExpTag();const b=root.querySelector('#air-search-btn');if(b)b.click();});
+updateExpTag();
+
 
   const ensureAirWorker = () => {
     if (this._airWorkerFailed) return null;
     if (this._airWorker) return this._airWorker;
     try {
-      const w = new Worker('js/air-worker.js?v=3');
+      const w = new Worker('js/air-worker.js?v=4');
       w.addEventListener('error', ev => { console.warn('[XIV] air_worker 執行失敗，改回主執行緒計算：', ev.message); this._airWorkerFailed = true; this._airWorker = null; });
       this._airWorker = w; return w;
     } catch (err) { console.warn('[XIV] 瀏覽器不支援 Worker 或載入失敗，改回主執行緒計算：', err); this._airWorkerFailed = true; return null; }
@@ -559,7 +583,9 @@ app.exploreUi.enhanceAll(root);
     const SORT_APPLY = { exp: ['epm', -1], time: ['time', 1], total: ['exp', -1], coverage: ['itemEff', -1], count: ['itemEff', -1] };
     const sortApply = SORT_APPLY[sortChoice] || SORT_APPLY.exp;
     sortKey = sortApply[0]; sortDir = sortApply[1];
-    const searchOpts = { maxStops, sortBy: ({ exp: 'epm', time: 'time', total: 'exp' })[sortChoice] || 'epm' };
+    const expRange = readExpRange();
+    if (expRange.min && expRange.max && expRange.min > expRange.max) { res.innerHTML = '<div class="sub-empty">經驗值範圍的「最少」不能大於「最多」，請修正後再搜尋</div>'; return; }
+    const searchOpts = { maxStops, sortBy: ({ exp: 'epm', time: 'time', total: 'exp' })[sortChoice] || 'epm', expMin: expRange.min, expMax: expRange.max };
     airSetSearchOpts(searchOpts);
 
     const timeMode = root.querySelector('#air-time-mode-target')?.checked ? 'target' : 'dur';
@@ -644,7 +670,7 @@ app.exploreUi.enhanceAll(root);
     renderRoutes = (routes) => {
       currentRoutes = routes;
       mogship.classList.toggle('sub-letter', letterOnly && !mogship.classList.contains('sub-compact'));
-      if (!routes.length) { res.innerHTML = '<div class="sub-empty">未找到符合條件的路線</div>'; return; }
+      if (!routes.length) { res.innerHTML = expRangeText(expRange) ? `<div class="sub-empty">經驗值範圍（${expRangeText(expRange)}）內沒有符合目前條件的路線。可能是範圍太窄，或與其他條件（時間、站數上限、目的地…）互相衝突。<div class="sub-exp-relax-wrap"><button type="button" class="sub-owned-mini-btn" data-exp-relax="1"><i class="ph ph-x-circle"></i>取消經驗值範圍並重新搜尋</button></div></div>` : '<div class="sub-empty">未找到符合條件的路線</div>'; return; }
       const st = getStats(); const curStats = st ? { sur: st.sur, ret: st.ret, fav: st.fav } : { sur: 0, ret: 0, fav: 0 };
       const hasBuild = routes.some(r => r.build);
       const lootSortSel = root.querySelector('#air-loot-sort');
@@ -837,7 +863,7 @@ app.exploreUi.enhanceAll(root);
       const SORT_NAME = { exp: 'EXP 效率', time: '最短耗時', total: '最高經驗值', coverage: '物品覆蓋效率', count: '物品數量效率' };
       const poolByLoot = !!(mustLootIds.length && SORT_LOOT_NAME[sortChoice]);
       const truncated = !poolByLoot && routes.length >= 200;
-      res.insertAdjacentHTML('afterbegin', `<div class="sub-target-hint">共 ${routes.length} 筆結果${truncated ? `（已達 200 筆上限，保留的是依「${SORT_NAME[sortChoice]}」排在最前面的 200 筆）` : ''}。欄位標題（卡片式為排序鈕）可再排序，只會重排目前這些結果。</div>`);
+      res.insertAdjacentHTML('afterbegin', `<div class="sub-target-hint">共 ${routes.length} 筆結果${expRangeText(expRange) ? `（已套用經驗值範圍 ${expRangeText(expRange)}）` : ''}${truncated ? `（已達 200 筆上限，保留的是依「${SORT_NAME[sortChoice]}」排在最前面的 200 筆）` : ''}。欄位標題（卡片式為排序鈕）可再排序，只會重排目前這些結果。</div>`);
     };
 
     const handleOwnedResult = (result) => {
@@ -902,6 +928,8 @@ app.exploreUi.enhanceAll(root);
         letterOnly,
         sortBy: root.querySelector('#air-loot-sort')?.value || 'exp',
         maxStops: root.querySelector('#air-max-stops')?.value || '5',
+        expMin: root.querySelector('#air-exp-min')?.value || '',
+        expMax: root.querySelector('#air-exp-max')?.value || '',
         time: {
           days: root.querySelector('#air-days')?.value,
           hrs: root.querySelector('#air-hrs')?.value,
@@ -923,6 +951,7 @@ app.exploreUi.enhanceAll(root);
     letterOnly = false;
     const sortSel1 = root.querySelector('#air-loot-sort'); if (sortSel1) sortSel1.value = 'exp';
     const stopSel1 = root.querySelector('#air-max-stops'); if (stopSel1) stopSel1.value = '5';
+    if (expMinEl) expMinEl.value = ''; if (expMaxEl) expMaxEl.value = ''; updateExpTag();
     updateLootSortVisibility();
     saveFilterState();
   });

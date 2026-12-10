@@ -12,10 +12,19 @@ const SECTOR_MAP=new Map(SUB_SECTORS.map(s=>[s[0],s]));
  * 由 sub-panel.js 在每次搜尋前設定（主執行緒），Worker 則在每則訊息開頭
  * 由 d.opts 設定（見 sub-worker.js）。預設值＝改版前的行為（EXP 效率、最多 5 站）。
  * 排序必須在「只保留前 200 筆」之前套用，所以不能只靠畫面端重排。 */
-var SUB_SEARCH_OPTS = { maxStops: 5, sortBy: 'epm' };
+var SUB_SEARCH_OPTS = { maxStops: 5, sortBy: 'epm', expMin: 0, expMax: 0 };
 function subSetSearchOpts(o) {
   var m = parseInt(o && o.maxStops, 10);
-  SUB_SEARCH_OPTS = { maxStops: (m >= 1 && m <= 5) ? m : 5, sortBy: (o && o.sortBy) || 'epm' };
+  var eMin = Math.max(0, parseInt(o && o.expMin, 10) || 0), eMax = Math.max(0, parseInt(o && o.expMax, 10) || 0);
+  /* expMin／expMax：整趟路線的總經驗值範圍（0＝不限）。在「只保留前 200 筆」之前、組合一產生就套用，
+     才不會被前 200 名擠掉符合條件的路線。 */
+  SUB_SEARCH_OPTS = { maxStops: (m >= 1 && m <= 5) ? m : 5, sortBy: (o && o.sortBy) || 'epm', expMin: eMin, expMax: eMax };
+}
+function subExpOutOfRange(secs) {
+  var lo = SUB_SEARCH_OPTS.expMin, hi = SUB_SEARCH_OPTS.expMax;
+  if (!lo && !hi) return false;
+  var t = 0; for (var i = 0; i < secs.length; i++) t += secs[i][6];
+  return (lo && t < lo) || (hi && t > hi);
 }
 function subSortRoutes(arr) {
   var k = SUB_SEARCH_OPTS.sortBy;
@@ -97,6 +106,7 @@ function subFindRoutes(rank,stats,mustInc,mustExcl,mustIncMaps,mustExclMaps,must
     optional.sort((a,b)=>b[6]-a[6]);const topOpt=optional.slice(0,SUB_SEARCH_OPTS.maxStops<=2?optional.length:25);const maxExtra=Math.max(0,SUB_SEARCH_OPTS.maxStops-required.length);
     for(let n=0;n<=Math.min(maxExtra,topOpt.length);n++){subCombos(topOpt,n).forEach(combo=>{
       const secs=[...required,...combo];if(!secs.length)return;
+      if(subExpOutOfRange(secs))return; // 經驗值範圍篩選（提早剪枝，省下排列計算）
       /* 提早剪枝：不管走哪種順序，這批目的地至少要花多少航行距離，用「起家
          到批次裡最遠目的地的直線距離」當下限（含每站自身的探索距離）；連這個
          下限都超過玩家的航行距離，這個組合注定不合格，不用浪費資源去跑全
@@ -320,6 +330,7 @@ function subEnumerateCandidates(rank, mustInc, mustExcl, mustIncMaps, mustExclMa
     const maxExtra = Math.max(0, SUB_SEARCH_OPTS.maxStops - required.length);
     for (let n = 0; n <= Math.min(maxExtra, topOpt.length); n++) { subCombos(topOpt, n).forEach(combo => {
       const secs = [...required, ...combo]; if (!secs.length) return;
+      if (subExpOutOfRange(secs)) return; // 經驗值範圍篩選
       const best = subBestOrderFast(homeId, secs.map(s => s[0]));
       const totalExp = secs.reduce((s, x) => s + x[6], 0);
       const totalTank = secs.reduce((s, x) => s + (SUB_TANK[x[0]] || 0), 0);

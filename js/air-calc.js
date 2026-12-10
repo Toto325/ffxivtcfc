@@ -14,10 +14,18 @@ const AIR_SECTOR_MAP=new Map(AIR_SECTORS.map(s=>[s[0],s]));
  * 由 air-panel.js 在每次搜尋前設定（主執行緒），Worker 則在每則訊息開頭
  * 由 d.opts 設定（見 air-worker.js）。預設值＝改版前的行為（EXP 效率、最多 5 站）。
  * 排序必須在「只保留前 200 筆」之前套用，所以不能只靠畫面端重排。 */
-var AIR_SEARCH_OPTS = { maxStops: 5, sortBy: 'epm' };
+var AIR_SEARCH_OPTS = { maxStops: 5, sortBy: 'epm', expMin: 0, expMax: 0 };
 function airSetSearchOpts(o) {
   var m = parseInt(o && o.maxStops, 10);
-  AIR_SEARCH_OPTS = { maxStops: (m >= 1 && m <= 5) ? m : 5, sortBy: (o && o.sortBy) || 'epm' };
+  var eMin = Math.max(0, parseInt(o && o.expMin, 10) || 0), eMax = Math.max(0, parseInt(o && o.expMax, 10) || 0);
+  /* expMin／expMax：整趟路線的總經驗值範圍（0＝不限），在「只保留前 200 筆」之前套用。 */
+  AIR_SEARCH_OPTS = { maxStops: (m >= 1 && m <= 5) ? m : 5, sortBy: (o && o.sortBy) || 'epm', expMin: eMin, expMax: eMax };
+}
+function airExpOutOfRange(secs) {
+  var lo = AIR_SEARCH_OPTS.expMin, hi = AIR_SEARCH_OPTS.expMax;
+  if (!lo && !hi) return false;
+  var t = 0; for (var i = 0; i < secs.length; i++) t += secs[i][5];
+  return (lo && t < lo) || (hi && t > hi);
 }
 function airSortRoutes(arr) {
   var k = AIR_SEARCH_OPTS.sortBy;
@@ -97,6 +105,7 @@ function airFindRoutes(rank,stats,mustInc,mustExcl,mustLootIds,desiredMin,useTim
   optional.sort((a,b)=>b[5]-a[5]);const topOpt=optional.slice(0,AIR_SEARCH_OPTS.maxStops<=2?optional.length:25);const maxExtra=Math.max(0,AIR_SEARCH_OPTS.maxStops-required.length);
   for(let n=0;n<=Math.min(maxExtra,topOpt.length);n++){airCombos(topOpt,n).forEach(combo=>{
     const secs=[...required,...combo];if(!secs.length)return;
+    if(airExpOutOfRange(secs))return; // 經驗值範圍篩選
     /* 提早剪枝，架構與原因比照 sub-calc.js 的 subFindRoutes。 */
     const survRLower=secs.reduce((s,x)=>s+(x[7]||0),0);
     const lowerBoundR=survRLower+Math.max(0,...secs.map(x=>{const e=(AIR_DIST[AIR_HOME]||{})[x[0]];return e?e[1]:0;}));
@@ -274,6 +283,7 @@ function airEnumerateCandidates(rank, mustInc, mustExcl, lootFilterIds) {
   const maxExtra = Math.max(0, AIR_SEARCH_OPTS.maxStops - required.length);
   for (let n = 0; n <= Math.min(maxExtra, topOpt.length); n++) { airCombos(topOpt, n).forEach(combo => {
     const secs = [...required, ...combo]; if (!secs.length) return;
+    if (airExpOutOfRange(secs)) return; // 經驗值範圍篩選
     const best = airBestOrderFast(secs.map(s => s[0]));
     const totalExp = secs.reduce((s, x) => s + x[5], 0);
     const totalTank = secs.reduce((s, x) => s + x[13], 0);
