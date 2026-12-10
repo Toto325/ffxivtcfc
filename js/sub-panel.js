@@ -543,15 +543,8 @@ ${app.exploreUi.searchRowHtml('sub-search-btn')}
   <label class="sub-chk-lbl sub-seg-lbl"><input type="radio" name="sub-time-mode" id="sub-time-mode-target"><i class="ph ph-calendar-check"></i>指定收成時間</label>
   </div>
   <label class="sub-chk-lbl sub-chip-lbl"><input type="checkbox" id="sub-letter"><i class="ph ph-text-aa"></i>只顯示目的地字母</label>
-  <span class="sub-exp-grp" id="sub-exp-row">
-    <label class="sub-lbl sub-lbl-lead" for="sub-exp-min"><i class="ph ph-trend-up"></i>經驗值範圍</label>
-    <input type="number" id="sub-exp-min" class="sub-inp sub-exp-inp" min="0" step="1000" inputmode="numeric" placeholder="最少" aria-label="整趟路線經驗值下限">
-    <span class="sub-exp-sep" aria-hidden="true">～</span>
-    <input type="number" id="sub-exp-max" class="sub-inp sub-exp-inp" min="0" step="1000" inputmode="numeric" placeholder="最多" aria-label="整趟路線經驗值上限">
-    <button type="button" id="sub-exp-next-btn" class="sub-owned-mini-btn" title="把「最少」設為升到下一級所需的經驗值"><i class="ph ph-arrow-fat-up"></i>下一級所需</button>
-    <span class="sub-exp-badge" data-tip="整趟路線（所有站加總）的經驗值範圍。\n兩格都可以留空＝不限；只填「最多」就是經驗值上限。"><i class="ph ph-info"></i></span>
-  </span>
 </div>
+<div class="sub-opts-row sub-time-exp">
 <div class="sub-opts-row" id="sub-dur-row">
   <label class="sub-lbl sub-lbl-lead" for="sub-days"><i class="ph ph-timer"></i>天</label><input type="number" id="sub-days" class="sub-inp" value="0" min="0">
   <label class="sub-lbl" for="sub-hrs">小時</label><input type="number" id="sub-hrs" class="sub-inp" value="0" min="0" max="23">
@@ -572,6 +565,15 @@ ${app.exploreUi.searchRowHtml('sub-search-btn')}
     <input type="datetime-local" id="sub-target-native" class="sub-native-dt" tabindex="-1" aria-hidden="true">
   </span>
   <span class="sub-target-hint" id="sub-target-hint"></span>
+</div>
+  <span class="sub-exp-grp" id="sub-exp-row">
+    <label class="sub-lbl sub-lbl-lead" for="sub-exp-min"><i class="ph ph-trend-up"></i>經驗值範圍</label>
+    <input type="number" id="sub-exp-min" class="sub-inp sub-exp-inp" min="0" step="1000" inputmode="numeric" placeholder="最少" aria-label="整趟路線經驗值下限">
+    <span class="sub-exp-sep" aria-hidden="true">～</span>
+    <input type="number" id="sub-exp-max" class="sub-inp sub-exp-inp" min="0" step="1000" inputmode="numeric" placeholder="最多" aria-label="整趟路線經驗值上限">
+    <button type="button" id="sub-exp-next-btn" class="sub-owned-mini-btn" title="把「最少」設為升到下一級所需的經驗值"><i class="ph ph-arrow-fat-up"></i>下一級所需</button>
+    <span class="sub-exp-badge" data-tip="整趟路線（所有站加總）的經驗值範圍。\n兩格都可以留空＝不限；只填「最多」就是經驗值上限。"><i class="ph ph-info"></i></span>
+  </span>
 </div>
 <div class="sub-filter-row">
   <div class="sub-filter-col"><label class="sub-lbl sub-lbl-is-inc"><i class="ph ph-plus-circle"></i>必須包含目的地</label><div class="sub-multisel-wrap" id="sub-inc-wrap"></div></div>
