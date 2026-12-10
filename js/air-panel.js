@@ -144,6 +144,14 @@ ${app.exploreUi.searchRowHtml('air-search-btn')}
   <label class="sub-chk-lbl sub-seg-lbl"><input type="radio" name="air-time-mode" id="air-time-mode-target"><i class="ph ph-calendar-check"></i>指定收成時間</label>
   </div>
   <label class="sub-chk-lbl sub-chip-lbl"><input type="checkbox" id="air-letter"><i class="ph ph-text-aa"></i>只顯示目的地編號</label>
+  <span class="sub-exp-grp" id="air-exp-row">
+    <label class="sub-lbl sub-lbl-lead" for="air-exp-min"><i class="ph ph-trend-up"></i>經驗值範圍</label>
+    <input type="number" id="air-exp-min" class="sub-inp sub-exp-inp" min="0" step="1000" inputmode="numeric" placeholder="最少" aria-label="整趟路線經驗值下限">
+    <span class="sub-exp-sep" aria-hidden="true">～</span>
+    <input type="number" id="air-exp-max" class="sub-inp sub-exp-inp" min="0" step="1000" inputmode="numeric" placeholder="最多" aria-label="整趟路線經驗值上限">
+    <button type="button" id="air-exp-next-btn" class="sub-owned-mini-btn" title="把「最少」設為升到下一級所需的經驗值"><i class="ph ph-arrow-fat-up"></i>下一級所需</button>
+    <span class="sub-exp-badge" data-tip="整趟路線（所有站加總）的經驗值範圍。\n兩格都可以留空＝不限；只填「最多」就是經驗值上限。"><i class="ph ph-info"></i></span>
+  </span>
 </div>
 <div class="sub-opts-row" id="air-dur-row">
   <label class="sub-lbl sub-lbl-lead" for="air-days"><i class="ph ph-timer"></i>天</label><input type="number" id="air-days" class="sub-inp" value="0" min="0">
@@ -165,14 +173,6 @@ ${app.exploreUi.searchRowHtml('air-search-btn')}
     <input type="datetime-local" id="air-target-native" class="sub-native-dt" tabindex="-1" aria-hidden="true">
   </span>
   <span class="sub-target-hint" id="air-target-hint"></span>
-</div>
-<div class="sub-opts-row sub-exp-row" id="air-exp-row">
-  <label class="sub-lbl sub-lbl-lead" for="air-exp-min"><i class="ph ph-trend-up"></i>經驗值範圍</label>
-  <input type="number" id="air-exp-min" class="sub-inp sub-exp-inp" min="0" step="1000" inputmode="numeric" placeholder="最少" aria-label="整趟路線經驗值下限">
-  <span class="sub-exp-sep" aria-hidden="true">～</span>
-  <input type="number" id="air-exp-max" class="sub-inp sub-exp-inp" min="0" step="1000" inputmode="numeric" placeholder="最多" aria-label="整趟路線經驗值上限">
-  <button type="button" id="air-exp-next-btn" class="sub-owned-mini-btn" title="把「最少」設為升到下一級所需的經驗值"><i class="ph ph-arrow-fat-up"></i>下一級所需</button>
-  <span class="sub-exp-badge" data-tip="整趟路線（所有站加總）的經驗值範圍。\n兩格都可以留空＝不限；只填「最多」就是經驗值上限。"><i class="ph ph-info"></i></span>
 </div>
 <div class="sub-filter-row">
   <div class="sub-filter-col"><label class="sub-lbl sub-lbl-is-inc"><i class="ph ph-plus-circle"></i>必須包含目的地</label><div class="sub-multisel-wrap" id="air-inc-wrap"></div></div>
@@ -299,6 +299,8 @@ app.exploreUi.enhanceAll(root);
   mkStepper(root.querySelector('#air-hrs'), { step: 1, min: 0, max: 23, wrap: true });
   mkStepper(root.querySelector('#air-mins'), { step: 1, min: 0, max: 59, wrap: true });
   mkStepper(root.querySelector('#air-target-min'), { step: 1, min: 0, max: 59, wrap: true });
+  /* 經驗值範圍：沿用同一套「－ 數字 ＋」元件（不使用瀏覽器原生的灰白上下箭頭）；經驗值位數多，欄位加寬 */
+  ['#air-exp-min', '#air-exp-max'].forEach(q => { const el = root.querySelector(q); mkStepper(el, { step: 1000, min: 0 }); if (el) el.classList.add('sub-stepper-inp-exp'); });
 
   /* ── 「指定收成時間」模式：完全比照潛水艇版本的邏輯與元件 ── */
   const durRow = root.querySelector('#air-dur-row');
@@ -542,7 +544,9 @@ const readExpRange=()=>{const n=el=>Math.max(0,Math.floor(Number(el&&el.value))|
 const expRangeText=r=>r.min&&r.max?`${r.min.toLocaleString()}～${r.max.toLocaleString()}`:r.max?`≤ ${r.max.toLocaleString()}`:r.min?`≥ ${r.min.toLocaleString()}`:'';
 /* 「篩選條件」標題旁的小標籤：有設定時顯示；精簡模式把篩選區收起來時也看得到，避免忘記自己套用了條件 */
 const updateExpTag=()=>{if(!expTagEl)return;const t=expRangeText(readExpRange());expTagEl.hidden=!t;expTagEl.innerHTML=t?`<i class="ph ph-trend-up"></i>經驗 ${t}`:'';};
-const rerunIfSearched=()=>{if(hasSearched){const b=root.querySelector('#air-search-btn');if(b)b.click();}};
+let expRerunT=null;
+/* 稍微延遲再重新搜尋：長按 ＋／－ 連續調整時，不會每跳一次就跑一次計算 */
+const rerunIfSearched=()=>{clearTimeout(expRerunT);expRerunT=setTimeout(()=>{if(hasSearched){const b=root.querySelector('#air-search-btn');if(b)b.click();}},450);};
 [expMinEl,expMaxEl].forEach(el=>{if(!el)return;el.addEventListener('input',updateExpTag);el.addEventListener('change',()=>{updateExpTag();rerunIfSearched();});});
 if(expNextBtn)expNextBtn.addEventListener('click',()=>{const need=(AIR_RANKS[airRank]||[])[0];if(!need||!expMinEl)return;expMinEl.value=need;updateExpTag();rerunIfSearched();});
 /* 空結果提示裡的「取消經驗值範圍」按鈕：放寬由玩家自己決定，不會自動改動結果 */

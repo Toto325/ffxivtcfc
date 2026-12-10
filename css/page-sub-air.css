@@ -1904,15 +1904,14 @@ html[data-nav-mode="top"] .news-outer,
 
 /* ── 經驗值範圍篩選（潛水艇／飛空艇共用）──
    放在「篩選條件」展開區內，預設空白＝不限；不佔用主畫面。 */
-.sub-mogship .sub-exp-inp{width:104px;min-width:0}
-.sub-mogship .sub-exp-row .sub-exp-sep{color:var(--dim);user-select:none}
-.sub-mogship .sub-exp-row .sub-owned-mini-btn:disabled{opacity:.4;cursor:not-allowed}
-.sub-mogship .sub-exp-row .sub-owned-mini-btn:disabled:hover{color:inherit;background:rgba(0,0,0,.35);border-color:var(--tb)}
+.sub-stepper-inp.sub-stepper-inp-exp{width:84px !important}
+.sub-mogship .sub-exp-grp{display:inline-flex;align-items:center;flex-wrap:wrap;gap:8px 10px;margin-left:6px}
+.sub-mogship .sub-exp-grp .sub-exp-sep{color:var(--dim);user-select:none}
+.sub-mogship .sub-exp-grp .sub-owned-mini-btn:disabled{opacity:.4;cursor:not-allowed}
+.sub-mogship .sub-exp-grp .sub-owned-mini-btn:disabled:hover{color:inherit;background:rgba(0,0,0,.35);border-color:var(--tb)}
+@media (max-width:640px){.sub-mogship .sub-exp-grp{margin-left:0}}
 /* 「篩選條件」標題旁的提示標籤：只有套用中才顯示 */
 .sub-filters-tag{display:inline-flex;align-items:center;gap:4px;padding:1px 9px;border:1px solid rgba(197,160,89,.55);border-radius:999px;background:rgba(197,160,89,.16);color:var(--gold-bright);font-size:11px;letter-spacing:.3px;line-height:1.6;white-space:nowrap}
 .sub-filters-tag[hidden]{display:none}
 .sub-mogship .sub-filters-hdr .sub-filters-tag .ph{font-size:12px;color:inherit}
 .sub-exp-relax-wrap{margin-top:10px;display:flex;justify-content:center}
-@media (max-width:480px){
-  .sub-mogship .sub-exp-inp{width:92px}
-}
