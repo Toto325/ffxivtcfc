@@ -1830,6 +1830,15 @@ function bindFieldEvents(el){
         inp.value=inp.dataset.orig!==undefined?inp.dataset.orig:inp.value;
       },150);
     });
+    /* 點箭頭／框內空白處也能展開或收合（原本只有點到文字輸入區才會展開） */
+    var btn=wrap.querySelector('.emote-combo-btn');
+    if(btn){
+      btn.addEventListener('mousedown',function(e){ if(e.target!==inp) e.preventDefault(); });   /* 防止已展開時先觸發 blur 又被重新打開 */
+      btn.addEventListener('click',function(e){
+        if(e.target===inp) return;
+        if(wrap.classList.contains('open')) inp.blur(); else inp.focus();
+      });
+    }
     dd.addEventListener('mousedown',function(e){
       var item=e.target.closest('.wl-dd-opt');
       if(!item) return;

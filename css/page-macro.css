@@ -554,7 +554,8 @@ html[data-theme="light"] #macro-root.tool-layout .mf-unit{color:rgb(106,94,79)} 
 
 /* ═══ 12. 情感動作下拉：改用與頻道、目標等相同的 wl-dd 元件（原本是另一套 sub-combo：直角、銀藍發光、emoji 圖示） ═══ */
 /* 按鈕本體沿用 .wl-dd-btn（深／淺色主題、圓角、邊框、hover 都跟著全站下拉走），這裡只處理「裡面放了輸入框」的細節 */
-#macro-root .emote-combo-btn{cursor:text}
+#macro-root .emote-combo-btn{cursor:pointer}
+#macro-root .emote-combo .emote-combo-inp{cursor:text}
 #macro-root .emote-combo .emote-combo-inp,#macro-root .emote-combo .emote-combo-inp:focus{flex:1 1 auto;min-width:0;width:100%;padding:0;margin:0;border:0;border-radius:0;background:transparent;box-shadow:none;outline:0;color:inherit;font:inherit}
 #macro-root .emote-combo .emote-combo-inp::placeholder{color:var(--dim);opacity:.8}
 #macro-root .emote-combo-btn .ph{pointer-events:none}

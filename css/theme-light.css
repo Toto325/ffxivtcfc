@@ -2257,9 +2257,10 @@ html:where([data-theme="light"])[data-nav-mode="top"] .nav-subitem:focus-visible
    這裡只處理 page-macro.css 裡「寫死的顏色」（白色半透明底、黑色輸入框底、深色彈窗底、亮金色文字…）。 */
 html[data-theme="light"] #macro-root{
   --mx-line:rgba(126,89,50,.34);
-  --mx-fill:rgba(255,251,242,.6);
-  --mx-fill-h:rgba(126,89,50,.1);
-  --mx-input:rgba(255,252,246,.92);
+  /* 改用與潛水艇／飛空艇等頁相同的「棕色半透明」底，原本偏白（rgba(255,251,242,…)）會比其他頁亮一截 */
+  --mx-fill:rgba(112,77,38,.09);
+  --mx-fill-h:rgba(112,77,38,.15);
+  --mx-input:rgba(112,77,38,.12);
   --mx-pop:#f7efdf;
   --mx-ink:#3a3128;
   --mx-ink2:rgba(58,49,40,.62);
@@ -2293,7 +2294,7 @@ html[data-theme="light"] #macro-root .mx-ed-out>span,html[data-theme="light"] #m
 html[data-theme="light"] #macro-root .mx-grp-t small,html[data-theme="light"] #macro-root .ccd-meta-label,html[data-theme="light"] #macro-root .ipr-t,html[data-theme="light"] #macro-root .ar-num,html[data-theme="light"] #macro-root .ccd-num,html[data-theme="light"] #macro-root .inline-pro code,html[data-theme="light"] #macro-root .mx-f,html[data-theme="light"] #macro-root .mf-lbl,
 html[data-theme="light"] #macro-root .mf-hint,html[data-theme="light"] #macro-root .mf-sep,html[data-theme="light"] #macro-root .mx-pg-t,html[data-theme="light"] #macro-root .mx-gem,html[data-theme="light"] #macro-root .mx-act button,html[data-theme="light"] #macro-root .mx-slim-path .ph,html[data-theme="light"] #macro-root.mx-sm .mx-strip b small,
 html[data-theme="light"] #macro-root .is-sel-common,html[data-theme="light"] #macro-root .is-sel-all,html[data-theme="light"] #macro-root .is-sel-none,html[data-theme="light"] #macro-root .job-ctrl-row button,html[data-theme="light"] #macro-root .is-add-cond,html[data-theme="light"] #macro-root .ar-add,html[data-theme="light"] #macro-root .ccd-add{color:var(--gold)}
-html[data-theme="light"] #macro-root .mx-tpl-b code,html[data-theme="light"] #macro-root .mx-ed-out,html[data-theme="light"] #macro-root .mx-win,html[data-theme="light"] #macro-root .mx-panel{background:rgba(255,251,242,.55)}
+html[data-theme="light"] #macro-root .mx-tpl-b code,html[data-theme="light"] #macro-root .mx-ed-out,html[data-theme="light"] #macro-root .mx-win,html[data-theme="light"] #macro-root .mx-panel{background:rgba(112,77,38,.063)}
 html[data-theme="light"] #macro-root .mx-ed-out,html[data-theme="light"] #macro-root .mx-win{border-color:rgba(126,89,50,.28)}
 html[data-theme="light"] #macro-root .mx-tpl-b code{border-color:rgba(126,89,50,.22);color:var(--mx-ink)}
 html[data-theme="light"] #macro-root .mx-ed-out code,html[data-theme="light"] #macro-root .mx-txt,html[data-theme="light"] #macro-root .mf-check,html[data-theme="light"] #macro-root .is-area-lbl,html[data-theme="light"] #macro-root .job-chk-lbl,html[data-theme="light"] #macro-root .mx-warn{color:var(--mx-ink)}
