@@ -2272,7 +2272,8 @@ html[data-theme="light"] #macro-root{
 html[data-theme="light"] #macro-root .mx-dim,html[data-theme="light"] #macro-root .mx-chip-a,html[data-theme="light"] #macro-root .mx-pg-t small{color:var(--mx-ink3)}
 html[data-theme="light"] #macro-root .mx-ib{background:radial-gradient(circle at 35% 28%,rgba(255,255,255,.7),transparent 62%),#f3e9d3}
 html[data-theme="light"] #macro-root .mx-btn,html[data-theme="light"] #macro-root .mx-chip,html[data-theme="light"] #macro-root .mx-tpl,html[data-theme="light"] #macro-root .mx-pi,html[data-theme="light"] #macro-root .mx-ibtn,html[data-theme="light"] #macro-root .inline-pro,
-html[data-theme="light"] :where(#macro-root) :where(button){background:var(--mx-fill)}
+/* 排除下拉選項 .wl-dd-opt：它們應該平常透明、滑過才變色（與深色模式及其他頁一致） */
+html[data-theme="light"] :where(#macro-root) :where(button:not(.wl-dd-opt)){background:var(--mx-fill)}
 html[data-theme="light"] #macro-root .mx-btn.on:hover{background:#6e4a22}
 html[data-theme="light"] #macro-root .mx-btn.on,html[data-theme="light"] #macro-root .mx-tile.on,html[data-theme="light"] #macro-root .mx-tag.on,html[data-theme="light"] #macro-root .mx-tg.on,html[data-theme="light"] #macro-root .mx-pg.on,html[data-theme="light"] #macro-root .mx-tools button.on,html[data-theme="light"] #macro-root .mx-pi.copied,
 html[data-theme="light"] #macro-root.mx-sm .mx-strip-copy{background:var(--gold-deep);border-color:var(--gold-deep);color:var(--mx-on)}
