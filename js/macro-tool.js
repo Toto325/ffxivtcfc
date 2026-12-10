@@ -248,7 +248,7 @@ function renderFields(line){
     case 'skill': case 'generalskill': case 'blueaction':
     case 'pvpaction': case 'petaction': case 'companionaction':
       return renderSkillFields(line,line.type);
-    case 'item': return fHint('⚠ 遊戲裡沒有「/item」這個指令：遊戲不能在巨集裡使用道具（官方論壇與遊戲資料都沒有）。這個項目只為了讓舊的巨集能正常載入而保留，建議刪除。想在巨集上顯示道具圖示，請用「巨集圖示」並選道具類別。')+renderItemFields(line);
+    case 'item': return fHint('<i class="ph ph-warning"></i> 遊戲裡沒有「/item」這個指令：遊戲不能在巨集裡使用道具（官方論壇與遊戲資料都沒有）。這個項目只為了讓舊的巨集能正常載入而保留，建議刪除。想在巨集上顯示道具圖示，請用「巨集圖示」並選道具類別。')+renderItemFields(line);
     case 'itemsearch': return fHint('/isearch 在背包、雇員物品、兵裝庫、陸行鳥鞍囊、收藏櫃、投影台中，完整搜尋含有指定關鍵字的道具。無法用於巨集內（僅能在對話欄直接輸入）。')+
       fRow('關鍵字',fInp(id,'itemName','道具名稱關鍵字（如：恢復藥）',p.itemName));
     case 'emote': return renderEmoteFields(line);
@@ -692,7 +692,7 @@ function renderChatCountdownFields(line){
           '<input class="mf-inp ccd-text msg-inp" data-id="'+id+'" data-idx="'+i+'" placeholder="訊息內容" value="'+esc(m.text||'')+'">'+
           '<div class="inline-pro-row">'+chips+'</div>'+
         '</div>'+
-        '<button class="ccd-del" data-id="'+id+'" data-idx="'+i+'" title="刪除此行">✕</button>'+
+        '<button class="ccd-del" data-id="'+id+'" data-idx="'+i+'" title="刪除此行"><i class="ph ph-x"></i></button>'+
       '</div>'+
       '<div class="ccd-meta-row">'+
         '<span class="ccd-meta-item"><span class="ccd-meta-label">頻道</span>'+
@@ -847,7 +847,7 @@ function renderSkillFields(line,type){
     (type!=='companionaction'&&!p.groundOff?fRow('目標',fTgt(id,'target',p.target||'<t>')):'')+
     (type!=='companionaction'?fRow('',fChk(id,'groundOff','地面關（gtoff，僅地面目標技能適用，勾選後直接對所指位置發動，忽略目標欄位）',p.groundOff)):'')+
     fRow('等待秒數',fInp(id,'inlineWait','0',p.inlineWait,'number','min="0" max="60"'),'秒（0＝不等待，加在行末 &lt;wait.X&gt;）')+
-    (type==='skill'?'<div class="mf-combat-warn">⚠ 職業技能巨集可能干擾 GCD 循環，建議只用於低頻技能或非高強度戰鬥</div>':'')+
+    (type==='skill'?'<div class="mf-combat-warn"><i class="ph ph-warning"></i> 職業技能巨集可能干擾 GCD 循環，建議只用於低頻技能或非高強度戰鬥</div>':'')+
     fSep('附加選項（每勾選一項增加一行輸出）')+
     fRow('',fChk(id,'preAnnounce','施放前預告（先在頻道發出訊息，等待後再施放）',p.preAnnounce))+
     (p.preAnnounce?
@@ -901,10 +901,10 @@ function renderAbilityRotation(line){
   var skills=p.skills;
   var skillInputs=skills.map(function(s,i){
     return '<div class="ar-skill-row"><span class="ar-num">'+(i+1)+'</span>'+
-      '<input class="mf-inp ar-skill" data-id="'+id+'" data-ar-idx="'+i+'" placeholder="技能名稱（與遊戲完全一致）" value="'+esc(s)+'">'+'<button class="ar-del" data-id="'+id+'" data-ar-idx="'+i+'">✕</button></div>';
+      '<input class="mf-inp ar-skill" data-id="'+id+'" data-ar-idx="'+i+'" placeholder="技能名稱（與遊戲完全一致）" value="'+esc(s)+'">'+'<button class="ar-del" data-id="'+id+'" data-ar-idx="'+i+'"><i class="ph ph-x"></i></button></div>';
   }).join('');
   return fHint('將多個能力技（不佔 GCD 的技能）排在一起。反覆按下此巨集，會依序嘗試施放每個技能，冷卻中的會跳過（建議搭配全域 /merror off 或在上方勾選）。')+
-    '<div class="mf-combat-warn">⚠ 此功能需要技能均為「能力技」（不佔 GCD 的瞬發技），若放入佔 GCD 的技能會影響循環。</div>'+
+    '<div class="mf-combat-warn"><i class="ph ph-warning"></i> 此功能需要技能均為「能力技」（不佔 GCD 的瞬發技），若放入佔 GCD 的技能會影響循環。</div>'+
     fRow('目標',fTgt(id,'target',p.target||'<t>'))+
     fRow('等待秒數',fInp(id,'inlineWait','0',p.inlineWait,'number','min="0" max="60"'),'秒（一般能力技不需等待）')+
     fSep('技能列表（按上至下順序排列）')+
@@ -994,7 +994,7 @@ function renderItemsortFields(line){
         IS_C.map(function(x){return'<option value="'+x.v+'"'+(x.v===c.criterion?' selected':'')+'>'+x.l+'</option>';}).join('')+
       '</select>'+
       (cdef&&cdef.o?'<select class="mf-sel is-ord-sel" data-id="'+id+'" data-ci="'+ci+'"><option value="des"'+(c.order==='des'?' selected':'')+'>降序（高→低）</option><option value="asc"'+(c.order==='asc'?' selected':'')+'>升序（低→高）</option></select>':'<span class="mf-unit">（無升降序）</span>')+
-      '<button class="is-del-cond" data-id="'+id+'" data-ci="'+ci+'">✕</button>'+
+      '<button class="is-del-cond" data-id="'+id+'" data-ci="'+ci+'"><i class="ph ph-x"></i></button>'+
     '</div>';
   }).join('');
   return fHint('按設定條件整理指定區域的物品。每個區域依照排序條件的順序（上方優先）重新排列。注意：勾選「雇員物品」或「陸行鳥鞍囊」時，該視窗必須已經開啟才會生效（可在巨集最前面加一行開啟該視窗的指令）。')+
@@ -1032,7 +1032,7 @@ function renderHudFields(line){
 ════════════════════════════════════════════════ */
 
 function emoteComboOptions(){
-  return [{v:'custom',l:'✏️ 自訂輸入情感動作指令名'}].concat(
+  return [{v:'custom',l:'自訂輸入情感動作指令名'}].concat(
     EMOTES.map(function(e){return{v:e.v,l:e.l+'（'+e.v+'）'};}));
 }
 function emoteComboLabel(val){
@@ -1045,16 +1045,19 @@ function emoteComboDropdownHTML(query,currentVal){
     if(!q) return true;
     return o.l.toLowerCase().indexOf(q)>=0||o.v.toLowerCase().indexOf(q)>=0;
   });
-  if(!filtered.length) return '<div class="sub-combo-empty">沒有符合的情感動作，換個關鍵字試試？</div>';
+  if(!filtered.length) return '<div class="emote-combo-empty">沒有符合的情感動作，換個關鍵字試試？</div>';
+  /* 選項用跟頻道、目標…下拉完全相同的元件（wl-dd-opt），選中的是 .on（金色＋勾） */
   return filtered.map(function(o){
-    return '<div class="sub-combo-item'+(o.v===currentVal?' selected':'')+'" data-value="'+esc(o.v)+'">'+esc(o.l)+'</div>';
+    return '<button type="button" role="option" class="wl-dd-opt'+(o.v===currentVal?' on':'')+'" data-value="'+esc(o.v)+'">'
+      +(o.v==='custom'?'<span><i class="ph ph-pencil-simple"></i> '+esc(o.l)+'</span>':'<span>'+esc(o.l)+'</span>')+'</button>';
   }).join('');
 }
 function fEmoteCombo(id,key,curVal){
   var label=emoteComboLabel(curVal||'');
-  return '<div class="sub-combo-wrap emote-combo" data-id="'+id+'" data-key="'+key+'">'
-    +'<input type="text" class="sub-combo-inp emote-combo-inp" data-id="'+id+'" data-key="'+key+'" value="'+esc(label)+'" autocomplete="off" placeholder="🔍 打字搜尋或選擇情感動作…">'
-    +'<div class="sub-combo-dd emote-combo-dd" data-id="'+id+'" data-key="'+key+'" style="display:none"></div>'
+  /* 外觀與頻道、目標等下拉相同（wl-dd 元件），差別只在可以打字搜尋：按鈕裡面放一個輸入框 */
+  return '<div class="wl-dd mx-dd emote-combo" data-id="'+id+'" data-key="'+key+'">'
+    +'<div class="wl-dd-btn emote-combo-btn"><input type="text" class="emote-combo-inp" data-id="'+id+'" data-key="'+key+'" value="'+esc(label)+'" autocomplete="off" placeholder="搜尋或選擇情感動作…"><i class="ph ph-caret-down"></i></div>'
+    +'<div class="wl-dd-list emote-combo-dd" data-id="'+id+'" data-key="'+key+'" style="display:none"></div>'
   +'</div>';
 }
 function typeComboDropdownHTML(query,currentType){
@@ -1124,9 +1127,11 @@ function expandType(t,sel){
 }
 function itemChip(it,withArea){return typeof it==='string'?chipHTML(it,withArea):chipHTML(it.type,withArea,{params:it.params,name:it.name,code:it.code});}
 function chipsFor(types,withArea,sel){return types.map(function(t){return expandType(t,sel).map(function(it){return itemChip(it,withArea);}).join('');}).join('');}
+/* 「目錄型」卡片（一張卡片＋選擇器）：副標標明數量，而不是顯示一個會誤導的指令（原本寫 /emote、/bag，實際輸出的是選到的那個） */
+var CATALOG={emote:function(){return(E.EMOTES.length-1)+' 種動作（/bow、/wave…）';},openwindow:function(){return(E.WINDOW_LIST||[]).length+' 個視窗（/bag、/gear…）';}};
 function chipHTML(t,withArea,o){
   o=o||{};
-  var sl=splitLabel(t),a=TYPE_AREA[t],g=TYPE_GROUP[t],code=o.code||sl.c||cmdOf(t);
+  var sl=splitLabel(t),a=TYPE_AREA[t],g=TYPE_GROUP[t],code=o.code||(CATALOG[t]?CATALOG[t]():(sl.c||cmdOf(t)));
   return '<button type="button" class="mx-chip a-'+a+'" data-act="chip" data-type="'+t+'"'+(o.params?' data-params="'+esc(JSON.stringify(o.params))+'"':'')+' title="'+esc(o.name?o.name+'（'+TDEFS[t].label+'）':TDEFS[t].label)+'">'
     +'<span class="mx-ib"><i class="ph '+(GROUP_ICON[g]||AREA_ICON[a])+'"></i></span>'
     +'<span class="mx-chip-t"><b>'+esc(o.name||sl.n)+'</b><span class="mx-chip-s"><code>'+esc(code||'建構器')+'</code>'+(withArea?'<em class="mx-chip-a">'+esc(AREA_BY[a].label)+'</em>':'')+'</span></span></button>';
@@ -1808,7 +1813,8 @@ function bindFieldEvents(el){
     }
     function openDD(query){
       dd.innerHTML=emoteComboDropdownHTML(query,curVal());
-      dd.style.display='block';
+      dd.style.display='block';wrap.classList.add('open');
+      var on=dd.querySelector('.wl-dd-opt.on');if(on&&!query)dd.scrollTop=Math.max(0,on.offsetTop-dd.clientHeight/2+16);   /* 打開時捲到目前選的那一項 */
     }
     inp.addEventListener('focus',function(){
       inp.dataset.orig=inp.value;
@@ -1820,12 +1826,12 @@ function bindFieldEvents(el){
     inp.addEventListener('blur',function(){
       setTimeout(function(){
         if(!document.body.contains(dd)) return;
-        dd.style.display='none';
+        dd.style.display='none';wrap.classList.remove('open');
         inp.value=inp.dataset.orig!==undefined?inp.dataset.orig:inp.value;
       },150);
     });
     dd.addEventListener('mousedown',function(e){
-      var item=e.target.closest('.sub-combo-item');
+      var item=e.target.closest('.wl-dd-opt');
       if(!item) return;
       e.preventDefault();
       var line=lines.find(function(l){return l.id===id;});

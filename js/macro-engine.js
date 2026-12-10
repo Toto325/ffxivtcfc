@@ -186,7 +186,7 @@ var EMOTES=[
   {v:'confirm',l:'確認'},{v:'reprimand',l:'提醒'},{v:'study',l:'認真看書'},
   {v:'insist',l:'堅持主張'},{v:'consider',l:'疑問'},{v:'wasshoi',l:'嘿喲'},
   {v:'spectacles',l:'托眼鏡'},{v:'visage',l:'用觸控板記錄'},{v:'water',l:'澆水'},
-  {v:'tomescroll',l:'摩挲神典石祈求'},{v:'twirl',l:'旋轉展示服裝'},{v:'winded',l:'單膝跪地'},
+  {v:'tomescroll',l:'摩挲神典石祈求'},{v:'twirl',l:'轉圈'},{v:'winded',l:'單膝跪地'},
   {v:'spirit',l:'觀戰'},{v:'sheathe',l:'收回武器'},{v:'draw',l:'亮出武器'},
   {v:'divinearm',l:'神兵：臂'},{v:'divinedisk',l:'神兵：盤'},{v:'divinetiara',l:'神兵：冠'},
   {v:'unbound',l:'象徵自由的姿勢'},{v:'wave',l:'揮手'},{v:'clap',l:'拍手'},
@@ -195,7 +195,7 @@ var EMOTES=[
   {v:'guard',l:'巡視'},{v:'blownaway',l:'被震飛'},{v:'stomp',l:'跺地洩憤'},
   {v:'wringhands',l:'搓手'},{v:'sweep',l:'掃地'},{v:'pantomime',l:'默劇'},
   {v:'vexed',l:'疑惑'},{v:'reference',l:'比對文獻'},{v:'hildy',l:'紳士風度'},
-  {v:'fistbump',l:'對拳'},{v:'linkpearl',l:'通訊珠'},{v:'pen',l:'用羽毛筆寫字'},
+  {v:'fistbump',l:'對拳'},{v:'linkpearl',l:'通訊珠'},{v:'pen',l:'用羽毛筆記錄'},
   {v:'read',l:'看書'},{v:'heart',l:'比心'},{v:'hum',l:'哼歌'},
   {v:'ritualprayer',l:'祝禱'},{v:'toast',l:'乾杯'},{v:'bigfan',l:'扇大團扇'},
   {v:'blowbubbles',l:'吹泡泡'},{v:'earwiggle',l:'搖兔兔耳'},{v:'flowershower',l:'花雨'},
@@ -493,7 +493,7 @@ var TDEFS={
   follow:{cat:'move',icon:'👣',label:'跟隨 /follow'},
   battlemode:{cat:'move',icon:'⚔',label:'拔刀/收刀 /bm'},
   gearset:{cat:'move',icon:'🗡',label:'裝備套裝 /gs',isBlock:true},
-  visor:{cat:'move',icon:'⛑',label:'頭部裝備 /visor'},
+  visor:{cat:'move',icon:'⛑',label:'頭盔面罩（開／關）/visor'},
   fashion:{cat:'move',icon:'👒',label:'時尚配件 /fashion'},
   /* ── 召喚獸 / 坐騎 ── */
   mount:{cat:'pet',icon:'🐴',label:'乘坐坐騎 /mount'},
@@ -552,13 +552,13 @@ var TDEFS={
   displayarms:{cat:'display',icon:'🗡',label:'顯示武器 /displayarms'},
   autosheathe:{cat:'display',icon:'🔙',label:'自動收回武器 /ashathe'},
   jobhudmode:{cat:'display',icon:'📊',label:'職業量譜模式 /jobhudmode'},
-  hudreset:{cat:'display',icon:'↺',label:'重置介面 /hudreset'},
-  uireset:{cat:'display',icon:'🔄',label:'重置介面視窗 /uireset'},
+  hudreset:{cat:'display',icon:'↺',label:'重置目前 HUD 配置 /hudreset'},
+  uireset:{cat:'display',icon:'🔄',label:'重置全部 HUD 配置與視窗 /uireset'},
   uiscale:{cat:'display',icon:'🔍',label:'介面縮放 /uiscale'},
   chatlog:{cat:'display',icon:'💬',label:'訊息視窗設定 /chatlog',isBlock:true},
   targetring:{cat:'display',icon:'⭕',label:'目標環 /targetring'},
   targetline:{cat:'display',icon:'➖',label:'目標線 /targetline'},
-  linkline:{cat:'display',icon:'🔗',label:'聯繫線 /linkline'},
+  linkline:{cat:'display',icon:'🔗',label:'仇恨線 /linkline'},
   /* ── 熱鍵設定 ── */
   hotbar:{cat:'hotbar',icon:'📋',label:'熱鍵欄 /hotbar',isBlock:true},
   pvphotbar:{cat:'hotbar',icon:'⚔',label:'對戰熱鍵欄 /pvphotbar',isBlock:true},
@@ -595,7 +595,7 @@ var TDEFS={
   /* ── 巨集設定 ── */
   micon:{cat:'macro',icon:'🖼',label:'巨集圖示 /micon'},
   mlock:{cat:'macro',icon:'🔒',label:'巨集鎖定 /mlock'},
-  merror_line:{cat:'macro',icon:'⚠',label:'錯誤提示設定 /merror'},
+  merror_line:{cat:'macro',icon:'⚠',label:'巨集錯誤提示 /merror'},
   wait_line:{cat:'macro',icon:'⏱',label:'等待（獨立行）/wait'},
   /* ── 自訂行 ── */
   custom:{cat:'custom',icon:'✎',label:'自訂行（自由輸入）'}

@@ -2104,7 +2104,7 @@
  },
  "visor": {
   "cat": "move",
-  "label": "頭部裝備 /visor",
+  "label": "頭盔面罩（開／關）/visor",
   "isBlock": false,
   "fields": [],
   "hintOnly": true,
@@ -4020,7 +4020,7 @@
  },
  "hudreset": {
   "cat": "display",
-  "label": "重置介面 /hudreset",
+  "label": "重置目前 HUD 配置 /hudreset",
   "isBlock": false,
   "fields": [],
   "hintOnly": true,
@@ -4032,7 +4032,7 @@
  },
  "uireset": {
   "cat": "display",
-  "label": "重置介面視窗 /uireset",
+  "label": "重置全部 HUD 配置與視窗 /uireset",
   "isBlock": false,
   "fields": [],
   "hintOnly": true,
@@ -4155,7 +4155,7 @@
  },
  "linkline": {
   "cat": "display",
-  "label": "聯繫線 /linkline",
+  "label": "仇恨線 /linkline",
   "isBlock": false,
   "fields": [
    {
@@ -5056,7 +5056,7 @@
  },
  "merror_line": {
   "cat": "macro",
-  "label": "錯誤提示設定 /merror",
+  "label": "巨集錯誤提示 /merror",
   "isBlock": false,
   "fields": [
    {

@@ -551,3 +551,32 @@ html[data-theme="light"] #macro-root.tool-layout .mf-unit{color:rgb(106,94,79)} 
 /* 11. 卡片副標（指令清單）太長時用「…」收尾，完整內容在滑鼠提示 */
 #macro-root .mx-chip-s code{min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #macro-root .mx-chip-t{min-width:0}
+
+/* ═══ 12. 情感動作下拉：改用與頻道、目標等相同的 wl-dd 元件（原本是另一套 sub-combo：直角、銀藍發光、emoji 圖示） ═══ */
+/* 按鈕本體沿用 .wl-dd-btn（深／淺色主題、圓角、邊框、hover 都跟著全站下拉走），這裡只處理「裡面放了輸入框」的細節 */
+#macro-root .emote-combo-btn{cursor:text}
+#macro-root .emote-combo .emote-combo-inp,#macro-root .emote-combo .emote-combo-inp:focus{flex:1 1 auto;min-width:0;width:100%;padding:0;margin:0;border:0;border-radius:0;background:transparent;box-shadow:none;outline:0;color:inherit;font:inherit}
+#macro-root .emote-combo .emote-combo-inp::placeholder{color:var(--dim);opacity:.8}
+#macro-root .emote-combo-btn .ph{pointer-events:none}
+#macro-root .emote-combo.open .emote-combo-btn{border-color:var(--gold)}
+#macro-root .emote-combo.open .emote-combo-btn .ph{transform:rotate(180deg)}
+#macro-root .emote-combo{width:100%;max-width:420px}
+#macro-root .emote-combo .wl-dd-list{width:100%;max-width:none}
+#macro-root .emote-combo .wl-dd-opt span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#macro-root .emote-combo .wl-dd-opt .ph{margin-right:2px}
+#macro-root .emote-combo-empty{padding:12px 10px;color:var(--dim);font-size:12.5px}
+#macro-root .mf-combat-warn .ph,#macro-root .mf-hint .ph-warning{margin-right:3px;vertical-align:-2px}
+
+/* ═══ 13. 編輯畫面裡的小按鈕（全選／全不選、新增…）：同樣功能只有一種外觀 ═══
+   這些類別原本分屬不同時期的元件，有的有立體感（is-sel-*、ar-add、is-add-cond），有的是扁平的（job-sel-*、ccd-add、inline-pro.more），
+   這裡統一套用與 v17 相同的「完整凸起」配方（深色／淺色各一組，hover、按下、停用都一致）。 */
+html #macro-root.noble-inner-frame.tool-layout :is(.ar-add,.is-sel-common,.is-sel-all,.is-sel-none,.is-add-cond,.job-sel-all,.job-sel-none,.ccd-add,.inline-pro.more){
+  background:var(--aff-bg);border:1px solid var(--aff-bd);box-shadow:var(--aff-sh);color:inherit;
+  transition:background .15s,border-color .15s,box-shadow .15s,transform .08s}
+html #macro-root.noble-inner-frame.tool-layout :is(.ar-add,.is-sel-common,.is-sel-all,.is-sel-none,.is-add-cond,.job-sel-all,.job-sel-none,.ccd-add,.inline-pro.more):hover:not(:disabled){
+  background:var(--aff-bg-h);border-color:var(--aff-bd-h);box-shadow:var(--aff-sh-h)}
+html #macro-root.noble-inner-frame.tool-layout :is(.ar-add,.is-sel-common,.is-sel-all,.is-sel-none,.is-add-cond,.job-sel-all,.job-sel-none,.ccd-add,.inline-pro.more):active:not(:disabled){
+  transform:translateY(1px);box-shadow:var(--aff-press) !important}
+/* 刪除小鈕：保留紅色，補上同樣的立體感 */
+html #macro-root.noble-inner-frame.tool-layout :is(.ar-del,.ccd-del,.is-del-cond){box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 1px 3px rgba(0,0,0,.45);transition:background .15s,border-color .15s}
+html #macro-root.noble-inner-frame.tool-layout :is(.ar-del,.ccd-del,.is-del-cond):hover{background:rgba(255,80,60,.12);border-color:rgba(255,100,80,.6)}
