@@ -4,6 +4,17 @@
     {
       "author": "CHCOOBOO",
       "uid": "chcooboo",
+      "floor": 405,
+      "segments": [
+        {
+          "type": "text",
+          "value": "本週（12/18）時尚品鑑簡單80分攻略如下（三選二）\n\n頭部：睹博者之冠（ギャンブラークラウン、Gambler's Crown），在同一裝備上打上五顆魔晶石（成就獎勵）\n\n先將任意製作職業練到25級並解鎖禁斷功能，在三主城買自帶4個洞的棉布僧袍（コットンカウル、Cotton Cowl），然後打入五顆魔晶石即可\n\n上衣：尼絨外袍（ブリオー、Woolen Bliaud），三主城防具商人（法職44級）\n\n手：獸爪指甲（クロウ・オブ・ビースト、Claws of the Beast），金碟兌換\n\n計分方式請參考https://forum.gamer.com.tw/Co.php?bsn=17608&sn=123986\n\n參考攻略https://twitter.com/shintoreo/status/2133835939504074820"
+        }
+      ]
+    },
+    {
+      "author": "CHCOOBOO",
+      "uid": "chcooboo",
       "floor": 404,
       "segments": [
         {
@@ -20,17 +31,6 @@
         {
           "type": "text",
           "value": "本週（12/4）時尚品鑑簡單80分攻略如下\n\n武器染色：魔花綠（モルボルグリーン、Morbol Green），繁中要解北部森林鳥人族（可交易）\n\n頭＋手染色：鮮血紅（ブラッドレッド、Blood Red），三主城雜貨商\n\n上衣染色：煤煙黑（スートブラック、Soot Black），繁中要解北部森林鳥人族（可交易）\n\n褲子染色：素雪白（スノウホワイト、Snow White），繁中要解北部森林鳥人族（可交易）\n\n計分方式請參考https://forum.gamer.com.tw/Co.php?bsn=17608&sn=123986\n\n參考攻略https://arisagamearisa.com/ff14/fashionreport462#index_id4"
-        }
-      ]
-    },
-    {
-      "author": "CHCOOBOO",
-      "uid": "chcooboo",
-      "floor": 394,
-      "segments": [
-        {
-          "type": "text",
-          "value": "本週（11/27）時尚品鑑簡單80分攻略如下，2金 or 1金＋2染色\n\n衣：獅心夾克（レオンハート・ジャケット、Leonhart Jacket），老手禮\n\n褲：青麻精準軟甲褲（ラミーレンジャートラウザー、Ramie Trousers of Aiming），伊修加德防具店（54級遠敏）\n\n頭染色：孔雀藍（ピーコックブルー、Peacock Blue），繁中要解蜥蜴人族購買（可交易）\n\n手染色：綠松藍（ターコイズグリーン、Turquoise Green），繁中要解妖精族購買（可交易）\n\n計分方式請參考https://forum.gamer.com.tw/Co.php?bsn=17608&sn=123986\n\n參考攻略https://twitter.com/396Zack/status/2126234888164798878"
         }
       ]
     }
