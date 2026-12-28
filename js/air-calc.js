@@ -74,11 +74,20 @@ function airBestOrderFast(ids){
  * 舊寫法 totalDist/spd+720 只在最後捨去，會比遊戲多出 ~(每段 0.5 分)，站數越多差越大。
  * 驗證：速度 98 時 05→07→08→06 與 07→08→06 兩組玩家實測，舊算法差 4、2 分，
  * 新算法差 1、0 分。order 為出發順序（航區 id 陣列）。 */
+/* 單段航行分鐘（與遊戲函式匯出的 300 航段 × 46 速度共 13800 筆完全一致）：
+ *   r＝兩點座標直線距離
+ *   基礎分鐘＝floor( round(r) × 0.855 )
+ *   航行分鐘＝floor( 基礎分鐘 × 70 ÷ 速度 ) */
+function airTravelMinutes(a,b,spd){
+  const p=AIR_XY[a],q=AIR_XY[b];
+  const base=Math.floor(Math.round(Math.hypot(p[0]-q[0],p[1]-q[1]))*855/1000);
+  return Math.floor(base*70/spd);
+}
 function airTripMinutes(order,spd){
   let t=720,prev=AIR_HOME;
   for(const id of order){
     const e=(AIR_DIST[prev]||{})[id];const sec=AIR_SECTOR_MAP.get(id);
-    t+=Math.floor((e?e[0]:0)/spd)+Math.floor((sec?sec[6]:0)/spd);
+    t+=airTravelMinutes(prev,id,spd)+Math.floor((sec?sec[6]:0)/spd);
     prev=id;
   }
   return t;

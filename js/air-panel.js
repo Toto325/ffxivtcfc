@@ -574,7 +574,7 @@ updateExpTag();
     if (this._airWorkerFailed) return null;
     if (this._airWorker) return this._airWorker;
     try {
-      const w = new Worker('js/air-worker.js?v=4');
+      const w = new Worker('js/air-worker.js?v=8');
       w.addEventListener('error', ev => { console.warn('[XIV] air_worker 執行失敗，改回主執行緒計算：', ev.message); this._airWorkerFailed = true; this._airWorker = null; });
       this._airWorker = w; return w;
     } catch (err) { console.warn('[XIV] 瀏覽器不支援 Worker 或載入失敗，改回主執行緒計算：', err); this._airWorkerFailed = true; return null; }
